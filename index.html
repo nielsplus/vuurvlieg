@@ -79,6 +79,7 @@ nav a:hover strong,nav a:focus-visible strong{color:var(--glow)}
       <li><a href="/profiel/" data-shape="profile"><strong data-t="p"></strong><span data-t="pd"></span></a></li>
       <li><a href="/lumen/" data-shape="lumen"><strong>Lumen</strong><span data-t="ld"></span></a></li>
       <li><a href="/experimenten/" data-shape="exp"><strong data-t="e"></strong><span data-t="ed"></span></a></li>
+      <li><a href="/school/"><strong data-t="s"></strong><span data-t="sd"></span></a></li>
     </ul></nav>
   </div>
 </div>
@@ -87,8 +88,8 @@ nav a:hover strong,nav a:focus-visible strong{color:var(--glow)}
 
 <script>
 const TXT={
-nl:{p:"Profiel",pd:"Wie ik ben en waaraan ik heb gewerkt",ld:"Agentic AI in kaart, in zes niveaus",e:"Experimenten",ed:"Kleine dingen die ik zelf bouw en test"},
-en:{p:"Profile",pd:"Who I am and what I have worked on",ld:"Agentic AI, mapped in six levels",e:"Experiments",ed:"Small things I build and test myself"}};
+nl:{p:"Profiel",pd:"Wie ik ben en waaraan ik heb gewerkt",ld:"Agentic AI in kaart, in zes niveaus",e:"Experimenten",ed:"Kleine dingen die ik zelf bouw en test",s:"School",sd:"Oefentoetsen per niveau en vak"},
+en:{p:"Profile",pd:"Who I am and what I have worked on",ld:"Agentic AI, mapped in six levels",e:"Experiments",ed:"Small things I build and test myself",s:"School",sd:"Practice tests by level and subject (in Dutch)"}};
 
 let lang="en";
 try{const u=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("vuurvlieg-lang");lang=[u,s].find(l=>l==="nl"||l==="en")||"en"}catch(e){}
