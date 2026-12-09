@@ -39,12 +39,17 @@
         {
           "id": "wiskunde",
           "titel": "Wiskunde",
-          "omschrijving": "Hoofdstuk 2 Vlakke meetkunde.",
+          "omschrijving": "Hoofdstuk 2 Vlakke meetkunde en hoofdstuk 3 Lineaire formules.",
           "toetsen": [
             {
               "titel": "Vlakke meetkunde 2.4 t/m 2.6",
               "omschrijving": "Omtrek en oppervlakte van een cirkel, sectoren, parallellogram, trapezium en vlieger. Rondes van 10 vragen met uitleg.",
               "href": "/school/toetsen/vwo-wiskunde-vlakke-meetkunde/"
+            },
+            {
+              "titel": "Lineaire formules 3.1 t/m 3.5",
+              "omschrijving": "Grafiek en formule van een lijn, lineaire verbanden, de balansmethode en vergelijkingen oplossen (met haakjes, breuken en snijpunten). Rondes van 10 vragen met uitleg.",
+              "href": "/school/toetsen/vwo-wiskunde-lineaire-formules/"
             }
           ]
         }

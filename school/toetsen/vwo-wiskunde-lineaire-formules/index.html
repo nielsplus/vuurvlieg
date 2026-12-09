@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Lineaire formules | VWO Wiskunde | vuurvlieg.com</title>
+<style>
+:root{--bg:#eef1f6;--card:#ffffff;--ink:#1c2333;--muted:#586177;--line:#d5dbe6;--accent:#2f5fd0;--accent-ink:#ffffff;--ok:#1a7f48;--okbg:#e2f3ea;--bad:#b83227;--badbg:#fbe6e3;--svg:#1c2333;--mbody:#c9d1df;--mface:#fbfaf3;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121722;--card:#1b2232;--ink:#e8ecf5;--muted:#9aa4ba;--line:#2e3850;--accent:#7ea2ff;--accent-ink:#0f1626;--ok:#5fd394;--okbg:#17352a;--bad:#ff8f84;--badbg:#3b1f1d;--svg:#e8ecf5;--mbody:#38425a;--mface:#e9e6d8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121722;--card:#1b2232;--ink:#e8ecf5;--muted:#9aa4ba;--line:#2e3850;--accent:#7ea2ff;--accent-ink:#0f1626;--ok:#5fd394;--okbg:#17352a;--bad:#ff8f84;--badbg:#3b1f1d;--svg:#e8ecf5;--mbody:#38425a;--mface:#e9e6d8;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:520px;margin:0 auto;padding:16px 16px 40px}
+h1{font-size:30px;line-height:1.15;margin:12px 0 4px;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:20px;line-height:1.3;margin:0 0 12px;text-wrap:balance}
+h3{font-size:16px;margin:18px 0 6px}
+p{margin:0 0 10px}
+.sub{color:var(--muted);margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.menu{display:grid;gap:10px;margin-top:14px}
+.mode{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-height:64px}
+.mode b{display:block;font-size:17px}
+.mode span{color:var(--muted);font-size:14px}
+.lbl{font-size:13px;color:var(--muted);margin-top:16px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:14px;color:var(--muted)}
+.link{background:none;border:0;padding:8px 0;color:var(--accent);font-size:14px;min-height:44px}
+a.link{display:inline-flex;align-items:center;text-decoration:none}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.opts{display:grid;gap:8px}
+.ans{min-height:48px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px;font-size:16px;text-align:left}
+.ans.c{text-align:center}
+.ans.right{background:var(--okbg);border-color:var(--ok)}
+.ans.wrong{background:var(--badbg);border-color:var(--bad)}
+.ans:disabled{cursor:default}
+.primary{width:100%;min-height:50px;margin-top:10px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:16px}
+.primary:disabled{opacity:.45;cursor:default}
+.ghost{width:100%;min-height:48px;margin-top:8px;border:1px solid var(--line);background:var(--card);border-radius:10px;font-size:15px}
+.fb{margin-top:12px;padding:12px 14px;border-radius:10px;font-size:15px}
+.fb.ok{background:var(--okbg);border:1px solid var(--ok)}
+.fb.bad{background:var(--badbg);border:1px solid var(--bad)}
+.fb b{display:block;margin-bottom:2px}
+.small{font-size:13px;color:var(--muted);margin-top:8px}
+.big{font-size:44px;font-weight:800;line-height:1.1;margin:4px 0 6px}
+.numrow{display:flex;align-items:center;gap:10px}
+.numrow input{flex:1;min-width:0;min-height:50px;font:inherit;font-size:20px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.numrow input.right{border-color:var(--ok);background:var(--okbg)}
+.numrow input.wrong{border-color:var(--bad);background:var(--badbg)}
+.unit{font-size:18px;font-weight:700}
+svg.fig{width:100%;height:auto;display:block;margin:0 0 12px;background:color-mix(in srgb,var(--bg) 55%,var(--card));border-radius:10px}
+.w{stroke:var(--svg);stroke-width:3;fill:none;stroke-linecap:round}
+.sv{stroke:var(--svg);stroke-width:2.5;fill:none;stroke-linecap:round}
+.t{fill:var(--svg);font:600 13px system-ui,sans-serif}
+.mbody{fill:var(--mbody);stroke:var(--svg);stroke-width:1.5}
+.mface{fill:var(--mface);stroke:var(--svg);stroke-width:1.2}
+.mt{stroke:#1c2333;stroke-width:1.2}
+.mn{fill:#1c2333;font:600 13px system-ui,sans-serif}
+.needle{stroke:#1c2333;stroke-width:2.2;stroke-linecap:round}
+.term{fill:#1c2333;stroke:#1c2333}
+.termr{fill:#d43a2f;stroke:#7a1c15;stroke-width:1.5}
+.lead{stroke:#d43a2f;stroke-width:5;stroke-linecap:round}
+.mat{fill:color-mix(in srgb,var(--accent) 25%,var(--card));stroke:var(--svg);stroke-width:2}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 10px}
+.tbl td,.tbl th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
+ul.pts{margin:0 0 10px;padding-left:20px}
+ul.pts li{margin:3px 0}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+(function(){
+var app=document.getElementById('app');
+var S={mode:null,qs:[],i:0,score:0,done:false,answered:false,ok:false,wrong:[],pick:null};
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function nl(x){return String(+(+x).toFixed(4)).replace('.',',');}
+function rnd(x,d){return +(+x).toFixed(d);}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function m(x){return nl(x).replace('-','−');}
+function par(x){return x<0?'('+m(x)+')':m(x);}
+function N(prompt,ans,dec,unit,explain,svg){
+  var tail=dec===0?' Rond af op gehelen.':dec===1?' Rond af op één decimaal.':dec===2?' Rond af op twee decimalen.':'';
+  return {type:'num',prompt:prompt+tail,unit:unit,ans:dec==null?rnd(ans,4):rnd(ans,dec),dec:dec,explain:explain,svg:svg||''};
+}
+function sgnb(b){return b>0?' + '+m(b):b<0?' − '+m(-b):'';}
+function Fd(a,b,xv,yv){xv=xv||'x';yv=yv||'y';var c=a===1?xv:a===-1?'−'+xv:(a<0?'−':'')+nl(Math.abs(a))+xv;return yv+' = '+c+sgnb(b);}
+function Frev(a,b,xv,yv){xv=xv||'x';yv=yv||'y';return yv+' = '+m(b)+(a<0?' − ':' + ')+(Math.abs(a)===1?'':nl(Math.abs(a)))+xv;}
+function Ff(p,q,b){if(q<0){p=-p;q=-q;}var c;if(q===1){c=p===1?'x':p===-1?'−x':(p<0?'−':'')+Math.abs(p)+'x';}else{c=(p<0?'−':'')+'('+Math.abs(p)+'/'+q+')x';}return 'y = '+c+sgnb(b);}
+function Pt(x,y){return '('+m(x)+', '+m(y)+')';}
+function uniq(arr,correct,n){var out=[],seen={};seen[correct]=1;arr.forEach(function(s){if(!seen[s]&&out.length<n){seen[s]=1;out.push(s);}});return out;}
+function qMC(p){
+  var idx=shuffle(p[1].map(function(_,i){return i;}));
+  return {type:'mc',prompt:p[0],opts:idx.map(function(i){return p[1][i];}),answer:idx.indexOf(0),explain:p[2]};
+}
+function mcF(prompt,correct,wrongs,explain,svg){var q=qMC([prompt,[correct].concat(uniq(wrongs,correct,3)),explain]);q.svg=svg||'';return q;}
+
+/* ---------- tekeningen ---------- */
+function gridSVG(p,q,b){
+  var x0=-4,x1=6,y0=-5,y1=8,Z=22,pad=24,W=(x1-x0)*Z,H=(y1-y0)*Z;
+  function X(x){return pad+(x-x0)*Z;}function Y(y){return pad+(y1-y)*Z;}
+  var s='<svg class="fig" viewBox="0 0 '+(W+2*pad)+' '+(H+2*pad)+'" role="img" aria-label="Rooster met een rechte lijn">',i;
+  for(i=x0;i<=x1;i++){s+='<line x1="'+X(i)+'" y1="'+Y(y0)+'" x2="'+X(i)+'" y2="'+Y(y1)+'" style="stroke:var(--line);stroke-width:1"/>';}
+  for(i=y0;i<=y1;i++){s+='<line x1="'+X(x0)+'" y1="'+Y(i)+'" x2="'+X(x1)+'" y2="'+Y(i)+'" style="stroke:var(--line);stroke-width:1"/>';}
+  s+='<line x1="'+X(x0)+'" y1="'+Y(0)+'" x2="'+X(x1)+'" y2="'+Y(0)+'" style="stroke:var(--svg);stroke-width:2"/>';
+  s+='<line x1="'+X(0)+'" y1="'+Y(y0)+'" x2="'+X(0)+'" y2="'+Y(y1)+'" style="stroke:var(--svg);stroke-width:2"/>';
+  var tx='style="font-size:10px;font-weight:400"';
+  for(i=x0;i<=x1;i++){if(i!==0){s+='<text class="t" '+tx+' x="'+X(i)+'" y="'+(Y(0)+13)+'" text-anchor="middle">'+(i<0?'−'+(-i):i)+'</text>';}}
+  for(i=y0;i<=y1;i++){if(i!==0){s+='<text class="t" '+tx+' x="'+(X(0)-5)+'" y="'+(Y(i)+3)+'" text-anchor="end">'+(i<0?'−'+(-i):i)+'</text>';}}
+  s+='<text class="t" x="'+(X(x1)+4)+'" y="'+(Y(0)+4)+'">x</text><text class="t" x="'+(X(0)+6)+'" y="'+(Y(y1)-4)+'">y</text>';
+  var lo=x0,hi=x1;
+  if(p>0){lo=Math.max(lo,(y0-b)*q/p);hi=Math.min(hi,(y1-b)*q/p);}else{lo=Math.max(lo,(y1-b)*q/p);hi=Math.min(hi,(y0-b)*q/p);}
+  function yy(x){return b+p/q*x;}
+  s+='<line x1="'+X(lo)+'" y1="'+Y(yy(lo))+'" x2="'+X(hi)+'" y2="'+Y(yy(hi))+'" style="stroke:var(--accent);stroke-width:2.5;stroke-linecap:round"/>';
+  s+='<circle cx="'+X(0)+'" cy="'+Y(b)+'" r="4.5" style="fill:var(--accent)"/><circle cx="'+X(q)+'" cy="'+Y(b+p)+'" r="4.5" style="fill:var(--accent)"/>';
+  return s+'</svg>';
+}
+function tableHTML(ts,vs,tn,vn){
+  return '<div style="overflow-x:auto;margin:8px 0"><table class="tbl"><tr><th>'+tn+'</th>'+ts.map(function(t){return '<td>'+t+'</td>';}).join('')+'</tr><tr><th>'+vn+'</th>'+vs.map(function(v){return '<td>'+v+'</td>';}).join('')+'</tr></table></div>';
+}
+
+/* ---------- meerkeuze ---------- */
+var P31=[
+ ['Wat is de grafiek van een lineaire formule?',['Een rechte lijn','Een parabool','Een kromme lijn','Een cirkel'],'De grafiek van een lineaire formule is een lijn.'],
+ ['Hoeveel punten heb je minimaal nodig om de grafiek van een lineaire formule te tekenen?',['Twee','Eén','Drie','Vier'],'Het is een rechte lijn, dus twee punten zijn genoeg. Je zet ze in een tabel.'],
+ ['Welke formule is een lineaire formule?',['y = 3x + 8','y = x² + 1','y = 5/x','y = x³ − 2'],'Lineair betekent: de vorm y = ax + b, zonder x² of 1/x.'],
+ ['Welke x neem je in de tabel in elk geval?',['x = 0','x = 1','x = −1','x = 10'],'Neem x = 0: dan lees je meteen het snijpunt met de y-as af.'],
+ ['Hoe controleer je of een punt op de lijn y = 3x − 7 ligt?',['Vul de x-coördinaat in en kijk of je de y-coördinaat krijgt','Vul de y-coördinaat in en kijk of x gelijk is aan 3','Vul x = 0 in','Teken altijd eerst de grafiek'],'Vul x van het punt in de formule in. Komt er precies de y-coördinaat uit, dan ligt het punt op de lijn.'],
+ ['Wat betekent het teken ≠ ?',['Is niet gelijk aan','Is ongeveer gelijk aan','Is groter dan','Is evenwijdig aan'],'≠ betekent: is niet gelijk aan.'],
+ ['Wat betekent het als je zegt: de lijn y = 3x − 7?',['De grafiek van de formule y = 3x − 7','Alleen het punt (0, −7)','De x-as','De tabel van de formule'],'In plaats van de grafiek van de formule zeggen we ook wel: de lijn.']
+];
+var P32=[
+ ['Welke vorm heeft de formule bij een lineair verband tussen x en y?',['y = ax + b','y = ax² + b','y = a/x + b','y = a · bˣ'],'Bij een lineair verband hoort een formule van de vorm y = ax + b.'],
+ ['Wat is a in de formule y = ax + b?',['De richtingscoëfficiënt van de lijn','Het snijpunt met de y-as','De x-coördinaat van het snijpunt met de x-as','Het aantal punten op de lijn'],'a is de richtingscoëfficiënt (rc). Die bepaalt de richting van de lijn.'],
+ ['In welk punt snijdt de lijn y = ax + b de y-as?',['(0, b)','(b, 0)','(0, a)','(a, 0)'],'Op de y-as is x = 0, dus y = b. Het snijpunt is (0, b).'],
+ ['Een lijn heeft een positieve richtingscoëfficiënt. Wat geldt dan?',['De lijn is stijgend','De lijn is dalend','De lijn is horizontaal','De lijn is verticaal'],'Positieve rc: stijgend. Negatieve rc: dalend.'],
+ ['Een lijn heeft een negatieve richtingscoëfficiënt. Wat geldt dan?',['De lijn is dalend','De lijn is stijgend','De lijn is horizontaal','De lijn is verticaal'],'Negatieve rc: dalend.'],
+ ['Hoe bereken je a als je twee roosterpunten op de lijn kiest?',['a = verticaal / horizontaal','a = horizontaal / verticaal','a = verticaal × horizontaal','a = verticaal − horizontaal'],'Ga je 1 naar rechts, dan ga je a omhoog. Dus a = verticaal gedeeld door horizontaal.'],
+ ['Wat geldt voor twee lijnen met dezelfde richtingscoëfficiënt?',['Ze zijn evenwijdig','Ze snijden elkaar altijd op de y-as','Ze staan loodrecht op elkaar','Ze zijn dezelfde lijn'],'Lijnen met dezelfde rc zijn evenwijdig. Omgekeerd hebben evenwijdige (niet-verticale) lijnen dezelfde rc.'],
+ ['Wat geldt voor een verticale lijn?',['Hij heeft geen richtingscoëfficiënt','De richtingscoëfficiënt is 0','De richtingscoëfficiënt is 1','De richtingscoëfficiënt is negatief'],'Ga je 1 naar rechts, dan kom je niet meer op de lijn. Een verticale lijn heeft dus geen rc.'],
+ ['Wat is de eerste stap bij het opstellen van de formule van een lijn?',['Stel y = ax + b','Bereken a','Teken de lijn','Bereken b'],'Werkschema: 1 stel y = ax + b, 2 zoek het snijpunt met de y-as (b), 3 kies twee roosterpunten (a), 4 schrijf de formule op.']
+];
+var P33=[
+ ['Een lijn is getekend met een horizontale t-as en een verticale K-as. Welke vorm heeft de formule?',['K = at + b','t = aK + b','K = a · b · t','at = K + b'],'De verticale as staat links van het is-teken: K = at + b.'],
+ ['Wat betekent b in een formule als K = at + b?',['De beginwaarde: de waarde van K bij t = 0','De toename van K per eenheid t','De waarde van t bij K = 0','Het aantal waarden van t'],'b is het getal waar de lijn de verticale as snijdt: de beginwaarde.'],
+ ['Wat betekent a in een formule als K = at + b?',['De verandering van K bij 1 eenheid t erbij','De waarde van K bij t = 0','De waarde van t bij K = 0','Het snijpunt met de t-as'],'a is de richtingscoëfficiënt: hoeveel K verandert als t met 1 toeneemt.'],
+ ['Waar let je goed op als je een formule opstelt bij een grafiek met andere letters?',['Op de letters bij de assen en de getallen bij de assen','Op niets, het is altijd x en y','Dat één hokje altijd 1 is','Dat a altijd positief is'],'De assen kunnen andere letters en een andere schaal hebben. Bij één hokje hoort niet altijd 1.'],
+ ['Een klusbedrijf rekent B = 15k + 40 (k = aantal kwartier). Waarom mag je geen negatief getal voor k invullen?',['Een aantal kwartier kan niet negatief zijn','Dan krijg je een kommagetal','Dan is a negatief','Dan klopt de formule altijd niet'],'In de praktijk kan een tijd niet negatief zijn.'],
+ ['In een tabel neemt t steeds met 1 toe en y steeds met hetzelfde getal. Wat voor verband is dat?',['Een lineair verband','Een kwadratisch verband','Een omgekeerd evenredig verband','Een exponentieel verband'],'Gelijke toename van y bij gelijke stappen van t: lineair verband.']
+];
+
+/* ---------- 3.1 ---------- */
+var K31=['y','ligt','p','q','a0','bz','yas','taxi','gelijk'];
+function qPunten(k){
+  k=k||pick(K31);var a,b,x,y,a1,b1,a2,b2,k0,yes;
+  if(k==='y'){a=pick([-3,-2,-1,1,2,3,0.5,-0.5,1.5,-1.5]);b=ri(-8,8);x=ri(-6,6);y=a*x+b;
+    return N('Gegeven is de formule '+Fd(a,b)+'. Bereken y voor x = '+m(x)+'.',y,null,'','Vul x = '+m(x)+' in: y = '+m(a)+' · '+par(x)+sgnb(b)+' = '+m(a*x)+sgnb(b)+' = '+m(y)+'.');}
+  if(k==='ligt'){a=pick([-3,-2,2,3,0.5,-0.5,1.5]);b=ri(-8,8);x=ri(-5,5);yes=Math.random()<0.5;y=a*x+b+(yes?0:pick([-3,-2,-1,1,2,3]));
+    return mcF('Ligt het punt A'+Pt(x,y)+' op de lijn '+Fd(a,b)+'?',yes?'Ja':'Nee',[yes?'Nee':'Ja'],'Vul x = '+m(x)+' in: y = '+m(a)+' · '+par(x)+sgnb(b)+' = '+m(a*x+b)+'. '+(yes?'Dat is gelijk aan '+m(y)+', dus het punt ligt op de lijn.':'Dat is niet gelijk aan '+m(y)+', dus het punt ligt niet op de lijn.'));}
+  if(k==='p'){a=pick([0.25,-0.25,0.5,-0.5,0.75,-0.75,2,-2,3,-3]);b=ri(-6,6);x=ri(-3,3)*4;y=a*x+b;
+    return N('Het punt A('+m(x)+', p) ligt op de grafiek van '+Fd(a,b)+'. Bereken p.',y,null,'','Vul x = '+m(x)+' in: p = '+m(a)+' · '+par(x)+sgnb(b)+' = '+m(a*x)+sgnb(b)+' = '+m(y)+'.');}
+  if(k==='q'){a=pick([-4,-3,-2,2,3,4,5]);b=ri(-8,10);x=ri(-5,6);y=a*x+b;
+    return N('Het punt B('+m(x)+', q) ligt op de grafiek van '+Fd(a,b)+'. Bereken q.',y,null,'','Vul x = '+m(x)+' in: q = '+m(a)+' · '+par(x)+sgnb(b)+' = '+m(y)+'.');}
+  if(k==='a0'){a=pick([-5,-4,-3,-2,2,3,4,5]);x=ri(2,6);y=a*x;
+    return N('Het punt C('+x+', '+m(y)+') ligt op de lijn y = ax. Zoek uit welk getal a is.',a,null,'','y = ax, dus '+m(y)+' = a · '+x+'. Dus a = '+m(y)+' : '+x+' = '+m(a)+'.');}
+  if(k==='bz'){a=pick([-5,-3,-2,2,3,4]);b=ri(-9,9);x=ri(-5,5);y=a*x+b;
+    return N('Het punt D('+m(x)+', '+m(y)+') ligt op de lijn y = '+m(a)+'x + b. Zoek uit welk getal b is.',b,null,'','Vul x = '+m(x)+' en y = '+m(y)+' in: '+m(y)+' = '+m(a)+' · '+par(x)+' + b, dus '+m(y)+' = '+m(a*x)+' + b. Dus b = '+m(y)+' − '+par(a*x)+' = '+m(b)+'.');}
+  if(k==='yas'){do{a=ri(-6,6);b=ri(-8,8);}while(a===0||b===0||Math.abs(a)===Math.abs(b));
+    return mcF('In welk punt snijdt de lijn '+Fd(a,b)+' de y-as?',Pt(0,b),[Pt(b,0),Pt(0,a),Pt(a,0),Pt(a,b)],'Op de y-as is x = 0. Dan is y = b = '+m(b)+'. Het snijpunt is '+Pt(0,b)+'.');}
+  if(k==='taxi'){a=pick([1.5,2,2.5,3]);b=pick([5,8,10,12]);x=ri(3,15);y=a*x+b;
+    return N('Een taxibedrijf berekent de prijs P in euro’s voor een rit van k km met de formule '+Fd(a,b,'k','P')+'. Hoeveel betaal je voor een rit van '+x+' km?',y,null,'euro','Vul k = '+x+' in: P = '+m(a)+' · '+x+' + '+m(b)+' = '+m(a*x)+' + '+m(b)+' = '+m(y)+' euro.');}
+  a1=pick([1.5,2]);a2=a1+pick([0.5,1]);b2=pick([3,4,5]);k0=ri(4,12);b1=b2+(a2-a1)*k0;
+  return N('Taxibedrijf Kolthof rekent P = '+m(a1)+'k + '+m(b1)+' en taxibedrijf Oosting rekent P = '+m(a2)+'k + '+m(b2)+' (P in euro’s, k in km). Bij welk aantal kilometers zijn ze even duur?',k0,null,'km','Gelijk stellen: '+m(a1)+'k + '+m(b1)+' = '+m(a2)+'k + '+m(b2)+'. Dan is '+m(b1-b2)+' = '+m(a2-a1)+'k, dus k = '+m(b1-b2)+' : '+m(a2-a1)+' = '+m(k0)+' km. Controle: bij '+k0+' km kost het beide '+m(a1*k0+b1)+' euro.');
+}
+
+/* ---------- 3.2 ---------- */
+var K32=['ab','rc','snijy','evenw','zelfdey','graf','twee_a','twee_f','evpunt','assen'];
+function formAny(a,b){return Math.random()<0.5?Fd(a,b):Frev(a,b);}
+function qLijn(k){
+  k=k||pick(K32);var a,b,x1,x2,y1,y2,dx,f,p,q,c,y0;
+  if(k==='ab'){do{a=ri(-9,9);b=ri(-9,9);}while(!a||!b||a===b||Math.abs(a)===Math.abs(b));
+    return mcF('Welke formule krijg je als je in y = ax + b neemt a = '+m(a)+' en b = '+m(b)+'?',Fd(a,b),[Fd(b,a),Fd(-a,b),Fd(a,-b),Fd(-a,-b)],'Vul a = '+m(a)+' en b = '+m(b)+' in: '+Fd(a,b)+'.');}
+  if(k==='rc'){a=pick([-4,-3,-2,2,3,5,0.5,-0.5,1.5,-1.5,-0.2,0.2]);b=ri(-8,8)||3;f=Math.random()<0.5;
+    return N('Wat is de richtingscoëfficiënt van de lijn '+(f?Fd(a,b):Frev(a,b))+'?',a,null,'','In y = ax + b is a de richtingscoëfficiënt. Schrijf eventueel eerst om naar '+Fd(a,b)+'. Dus rc = '+m(a)+'.');}
+  if(k==='snijy'){a=pick([-4,-3,-2,2,3,5,0.5,-1.5]);b=ri(-9,9)||4;f=Math.random()<0.5;
+    return N('De grafiek van '+(f?Fd(a,b):Frev(a,b))+' snijdt de y-as in het punt (0, …). Welk getal staat op de plaats van de puntjes?',b,null,'','Het snijpunt met de y-as is (0, b). Hier is b = '+m(b)+'.');}
+  if(k==='evenw'){a=pick([-4,-3,-2,2,3,4,5,-0.5,0.5]);b=ri(-8,8);
+    return mcF('Welke formule hoort bij een lijn die evenwijdig is aan de lijn '+Fd(a,b)+'?',Fd(a,b+ri(1,5)*pick([-1,1])),[Fd(-a,b),Fd(a+1,b),Fd(a*2,b),Fd(b,a),Fd(a-1,b+2)],'Evenwijdige lijnen hebben dezelfde richtingscoëfficiënt. Hier rc = '+m(a)+'.');}
+  if(k==='zelfdey'){a=pick([-4,-3,-2,2,3,4,5]);b=ri(-8,8)||2;
+    return mcF('Welke formule hoort bij een lijn die de y-as in hetzelfde punt snijdt als de lijn '+Fd(a,b)+'?',Fd(a+pick([1,2,-1,-2].filter(function(d){return a+d!==0;})),b),[Fd(a,b+1),Fd(a,-b),Fd(b,a),Fd(a,b+3)],'Hetzelfde snijpunt met de y-as betekent hetzelfde getal b = '+m(b)+'.');}
+  if(k==='graf'){
+    var C=[[1,1],[2,1],[3,1],[-1,1],[-2,1],[-3,1],[1,2],[-1,2],[3,2],[-3,2],[2,3],[-2,3],[3,4],[-3,4],[1,3]];
+    do{c=pick(C);p=c[0];q=c[1];b=ri(-3,4);}while(b+p<-4||b+p>7);
+    return mcF('Stel de formule op van de lijn in de figuur. Eén hokje is 1 bij 1; de twee gekleurde punten liggen op roosterpunten.',Ff(p,q,b),[Ff(-p,q,b),Ff(q,p,b),Ff(p,q,-b),Ff(p+q,q,b),Ff(p,q,b+1)],'De lijn snijdt de y-as in (0, '+m(b)+'), dus b = '+m(b)+'. Van het ene punt naar het andere ga je '+q+' naar rechts en '+m(p)+' omhoog, dus a = '+m(p)+'/'+q+'. De formule is '+Ff(p,q,b)+'.',gridSVG(p,q,b));}
+  if(k==='twee_a'||k==='twee_f'){a=pick([-3,-2,-1,1,2,3]);b=ri(-5,5);x1=ri(-4,3);dx=ri(1,4);x2=x1+dx;y1=a*x1+b;y2=a*x2+b;
+    var base='De lijn m gaat door de punten '+Pt(x1,y1)+' en '+Pt(x2,y2)+'.';
+    var ex='Van het eerste naar het tweede punt ga je '+dx+' naar rechts en '+m(y2-y1)+' omhoog, dus a = '+m(y2-y1)+' : '+dx+' = '+m(a)+'.';
+    if(k==='twee_a'){return N(base+' Bereken de richtingscoëfficiënt van m.',a,null,'',ex);}
+    return mcF(base+' Welke formule hoort bij m?',Fd(a,b),[Fd(a,-b),Fd(-a,b),Fd(b,a),Fd(a,y1)],ex+' Daarna: '+m(y1)+' = '+m(a)+' · '+par(x1)+' + b geeft b = '+m(b)+'. Dus '+Fd(a,b)+'.');}
+  if(k==='evpunt'){a=pick([-5,-3,-2,2,3,4,5]);b=ri(-9,9);x1=ri(-6,6);y1=ri(-9,12);var nb=y1-a*x1;
+    return mcF('De lijnen l en m zijn evenwijdig. Van l is de formule '+Fd(a,b)+'. De lijn m gaat door het punt A'+Pt(x1,y1)+'. Welke formule hoort bij m?',Fd(a,nb),[Fd(a,y1+a*x1),Fd(a,b),Fd(a,y1),Fd(-a,nb)],'m heeft dezelfde rc als l, dus y = '+m(a)+'x + b. Door A: '+m(a)+' · '+par(x1)+' + b = '+m(y1)+', dus b = '+m(nb)+'. Dus '+Fd(a,nb)+'.');}
+  var Q=pick([[6,3],[4,2],[4,8],[8,4],[2,6],[5,10],[10,5],[4,6]]);a=-Q[1]/Q[0];
+  return N('De lijn l snijdt de x-as in het punt A('+Q[0]+', 0) en de y-as in het punt B(0, '+Q[1]+'). Bereken de richtingscoëfficiënt van l.',a,null,'','Van A naar B ga je '+Q[0]+' naar links en '+Q[1]+' omhoog. Dus a = verticaal / horizontaal = '+Q[1]+' / −'+Q[0]+' = '+m(a)+'. (Lijn dalend, dus negatieve rc.)');
+}
+
+/* ---------- 3.3 ---------- */
+var CTX=[
+ {f:'B = 15k + 40',i:'Een computerbedrijf berekent het bedrag B in euro’s voor een klus van k kwartier met de formule B = 15k + 40.',n:'15',nb:'40',a:['Per kwartier komt er € 15 bij','De klus duurt 15 kwartier','Het vaste bedrag is € 15','Het bedrag daalt met € 15 per kwartier'],b:['Het vaste bedrag (voorrijkosten) is € 40','Per kwartier komt er € 40 bij','De klus duurt 40 kwartier','De prijs per kwartier is € 40']},
+ {f:'H = −0,4t + 10',i:'Een piloot laat zijn vliegtuig dalen volgens H = −0,4t + 10. H is de hoogte in km en t het aantal minuten dat het vliegtuig aan het dalen is.',n:'−0,4',nb:'10',a:['De hoogte neemt per minuut met 0,4 km af','De hoogte neemt per uur met 0,4 km af','De hoogte neemt per minuut met 10 km af','Het vliegtuig vliegt op 0,4 km hoogte'],b:['De hoogte bij het begin van de daling is 10 km','De hoogte neemt per minuut met 10 km af','Het vliegtuig is na 10 minuten geland','Het vliegtuig daalt 10 minuten']},
+ {f:'B = 0,5k + 15',i:'Koeriersdienst Eulink berekent het bedrag B in euro’s voor een rit van k kilometer met B = 0,5k + 15.',n:'0,5',nb:'15',a:['Per kilometer komt er € 0,50 bij','Het vaste bedrag is € 0,50','Per kilometer komt er € 15 bij','Een rit van 1 km kost € 15'],b:['Het vaste bedrag is € 15, ook bij 0 km','De prijs per kilometer is € 15','Je rijdt minstens 15 km','Het bedrag is € 15 per kilometer']}
+];
+var K33=['tab_a','tab_b','tab_pred','pred','wanneer','rise','dal','bet_a','bet_b','pas'];
+function tabData(){
+  var c1=Math.random()<0.5,ts,d,s,N1,nm;
+  if(c1){ts=[0,1,2,3,4];d=pick([-25,-20,-15,-10,-5]);s=ri(120,180)*5;N1='B';nm='bouwmarkten';}
+  else{ts=[0,3,6,9,12];d=pick([1500,2250,3000,4500]);s=ri(30,50)*1000;N1='A';nm='artsen';}
+  var st=ts[1]-ts[0],vs=ts.map(function(t){return s+d/1*t*(c1?1:1/3);});
+  var per=c1?d:d/3;vs=ts.map(function(t){return s+per*t;});
+  return {ts:ts,vs:vs,per:per,s:s,N1:N1,nm:nm,c1:c1,st:st};
+}
+function qVerb(k){
+  k=k||pick(K33);var T,a,b,t,y,c,w,i;
+  if(k==='tab_a'||k==='tab_b'||k==='tab_pred'){
+    T=tabData();var tb=tableHTML(T.ts,T.vs,'t',T.N1);var intro='In de tabel is '+T.N1+' het aantal '+T.nm+' in Nederland en t de tijd in jaren. ';
+    var ex1='Per '+(T.st===1?'jaar':T.st+' jaar')+' verandert '+T.N1+' met '+m(T.vs[1]-T.vs[0])+', dus per jaar met '+m(T.vs[1]-T.vs[0])+' : '+T.st+' = '+m(T.per)+'.';
+    if(k==='tab_a'){return N(intro+'Met hoeveel verandert '+T.N1+' per jaar? (Een daling geef je met een min.)',T.per,null,'',ex1,tb);}
+    if(k==='tab_b'){return mcF(intro+'Welke formule van de vorm '+T.N1+' = at + b hoort bij de tabel?',Fd(T.per,T.s,'t',T.N1),[Fd(-T.per,T.s,'t',T.N1),Fd(T.s,T.per,'t',T.N1),Fd(T.per,-T.s,'t',T.N1),Fd(T.per*T.st,T.s,'t',T.N1)],ex1+' Bij t = 0 hoort '+T.N1+' = '+m(T.s)+', dus b = '+m(T.s)+'. De formule is '+Fd(T.per,T.s,'t',T.N1)+'.',tb);}
+    t=T.c1?ri(5,12):ri(15,24);y=T.s+T.per*t;
+    return N(intro+'De tabel hoort bij een lineaire formule. Bereken met de formule '+T.N1+' voor t = '+t+'.',y,null,'',ex1+' De formule is '+Fd(T.per,T.s,'t',T.N1)+'. Voor t = '+t+': '+m(T.per)+' · '+t+sgnb(T.s)+' = '+m(y)+'.',tb);}
+  if(k==='pred'){var Y0=pick([1950,2000,2011]);a=pick([1500,1250,2000,3000]);b=ri(30,50)*1000;var Y=Y0+ri(6,40);t=Y-Y0;y=a*t+b;
+    return N('Het aantal artsen A in Nederland volgt de formule '+Fd(a,b,'t','A')+' met t in jaren en t = 0 in '+Y0+'. Hoeveel artsen zijn er volgens de formule in '+Y+'?',y,null,'','t = '+Y+' − '+Y0+' = '+t+'. A = '+m(a)+' · '+t+' + '+m(b)+' = '+m(a*t)+' + '+m(b)+' = '+m(y)+'.');}
+  if(k==='wanneer'){c=pick([[-0.4,25],[-0.5,18],[-0.25,36],[-0.2,40],[-0.8,10],[-0.3,30]]);a=c[0];t=c[1];b=-a*t;
+    return N('De hoogte H in km van een dalend vliegtuig is '+Fd(a,b,'t','H')+', met t in minuten. Na hoeveel minuten is het vliegtuig op de grond (H = 0)?',t,null,'minuten','H = 0 geeft '+m(a)+'t + '+m(b)+' = 0. Dus '+m(b)+' = '+m(-a)+'t, dus t = '+m(b)+' : '+m(-a)+' = '+m(t)+' minuten.');}
+  if(k==='rise'){c=pick([['t','K'],['s','R'],['q','K'],['k','B']]);var h=pick([4,5,10,20]);a=pick([2,2.5,5,0.5,1.5,-2,-3,-1.5]);var v=a*h;b=pick([25,50,100,200]);
+    return mcF('Een lijn is getekend in een assenstelsel met een horizontale '+c[0]+'-as en een verticale '+c[1]+'-as. De lijn snijdt de '+c[1]+'-as in het punt (0, '+b+'). Van dit punt naar een tweede punt ga je '+h+' naar rechts en '+m(Math.abs(v))+' '+(v>0?'omhoog':'omlaag')+'. Welke formule hoort bij de lijn?',Fd(a,b,c[0],c[1]),[Fd(h/v,b,c[0],c[1]),Fd(-a,b,c[0],c[1]),Fd(a,-b,c[0],c[1]),Fd(b,a,c[0],c[1])],'b = '+b+' (snijpunt met de '+c[1]+'-as). a = verticaal / horizontaal = '+m(v)+' / '+h+' = '+m(a)+'. Dus '+Fd(a,b,c[0],c[1])+'.');}
+  if(k==='dal'){var hs=pick([8,9,10,11,12]),mm=pick([200,250,300,350,400]);a=-mm/1000;
+    return mcF('Een piloot begint op '+hs+' km hoogte te dalen en daalt '+mm+' meter per minuut. Welke formule geeft de hoogte H in km na t minuten?',Fd(a,hs,'t','H'),[Fd(-mm,hs,'t','H'),Fd(-a,hs,'t','H'),Fd(a,-hs,'t','H'),Fd(hs,a,'t','H')],mm+' meter = '+m(mm/1000)+' km. De hoogte neemt per minuut met '+m(mm/1000)+' af, dus a = '+m(a)+'. De beginhoogte is '+hs+' km, dus b = '+hs+'. Dus '+Fd(a,hs,'t','H')+'.');}
+  if(k==='bet_a'){c=pick(CTX);return mcF(c.i+' Wat is de praktische betekenis van het getal '+c.n+' in de formule?',c.a[0],c.a.slice(1),'In '+c.f+' is '+c.n+' het getal bij de variabele: de verandering per eenheid.');}
+  if(k==='bet_b'){c=pick(CTX);return mcF(c.i+' Wat is de praktische betekenis van het getal '+c.nb+' in de formule?',c.b[0],c.b.slice(1),'In '+c.f+' is '+c.nb+' de beginwaarde: het getal bij 0 (het snijpunt met de verticale as).');}
+  a=pick([0.4,0.5,0.6,0.8]);b=pick([10,15,20]);var up=Math.random()<0.5;
+  if(up){var X=pick([5,10,15]);return mcF('Koeriersdienst Eulink berekent B = '+m(a)+'k + '+m(b)+' (B in euro’s, k in km). Eulink verhoogt het vaste bedrag met '+X+' euro. Wat wordt de nieuwe formule?',Fd(a,b+X,'k','B'),[Fd(a+X,b,'k','B'),Fd(a,b-X,'k','B'),Fd(a+X/10,b,'k','B'),Fd(a*X,b,'k','B')],'Het vaste bedrag is b = '+m(b). replace('b = '+m(b),'het getal zonder k')+'. Dat wordt '+m(b)+' + '+X+' = '+m(b+X)+'. De nieuwe formule is '+Fd(a,b+X,'k','B')+'.');}
+  return mcF('Koeriersdienst Eulink berekent B = '+m(a)+'k + '+m(b)+' (B in euro’s, k in km). Eulink verhoogt de kilometerprijs met 10 cent. Wat wordt de nieuwe formule?',Fd(a+0.1,b,'k','B'),[Fd(a+10,b,'k','B'),Fd(a,b+0.1,'k','B'),Fd(a-0.1,b,'k','B'),Fd(a,b+10,'k','B')],'10 cent = € 0,10. De kilometerprijs (het getal bij k) wordt '+m(a)+' + 0,1 = '+m(a+0.1)+'. De nieuwe formule is '+Fd(a+0.1,b,'k','B')+'.');
+}
+
+/* ---------- 3.4 en 3.5 ---------- */
+var P34=[
+ ['Wat is de oplossing van een vergelijking?',['Het getal dat je voor de variabele invult zodat de vergelijking klopt','Het getal links van het is-gelijk-teken','De variabele zelf','Het getal rechts van het is-gelijk-teken'],'De oplossing is een getal dat je voor de variabele invult zo, dat de vergelijking klopt.'],
+ ['Wat is de variabele in de vergelijking 3t + 2 = 17?',['t','3','2','17'],'De letter in een vergelijking heet de variabele. Hier is dat t, met oplossing t = 5.'],
+ ['Wat mag je bij de balansmethode aan beide kanten van een vergelijking doen?',['Hetzelfde getal optellen, aftrekken, vermenigvuldigen of delen','Alleen links een getal optellen','Alleen rechts met een getal vermenigvuldigen','Alleen delen door x'],'Net als bij een balans doe je links en rechts hetzelfde, dan blijft de vergelijking kloppen.'],
+ ['Wat is de eerste stap bij het oplossen van 5x + 4 = 39?',['Trek links en rechts 4 af','Deel links en rechts door 5','Tel links en rechts 5 op','Vermenigvuldig links en rechts met 4'],'Eerst ruim je het losse getal op: 5x + 4 − 4 = 39 − 4 geeft 5x = 35. Daarna deel je door 5.'],
+ ['Wat is de eerste stap bij het oplossen van −3x − 2 = 4?',['Tel links en rechts 2 op','Trek links en rechts 2 af','Deel links en rechts door 3','Tel links en rechts 3 op'],'Er staat − 2, dus tel je 2 op. Dan krijg je −3x = 6 en deel je door −3.'],
+ ['Hoe maak je van −x = −9 een oplossing voor x?',['Deel links en rechts door −1','Tel links en rechts x op','Trek links en rechts 9 af','Dat kan niet'],'−x betekent −1 · x. Deel links en rechts door −1, dan is x = 9.'],
+ ['Wat doe je als laatste stap bij 7x = 14?',['Deel links en rechts door 7','Trek links en rechts 7 af','Tel links en rechts 7 op','Vermenigvuldig links en rechts met 7'],'Om x over te houden deel je links en rechts door het getal dat voor x staat.'],
+ ['Hoe controleer je een oplossing?',['Vul hem in de oorspronkelijke vergelijking in','Vul hem in de laatste regel in','Deel hem door 2','Je kunt dat niet controleren'],'Vul de oplossing in de oorspronkelijke vergelijking in en kijk of links en rechts hetzelfde uitkomt.']
+];
+var P35=[
+ ['Wat is het linkerlid van de vergelijking 8x − 5 = 11x + 22?',['8x − 5','11x + 22','8x','22'],'Links van het is-gelijk-teken staat het linkerlid, rechts het rechterlid.'],
+ ['Wat is het eerste doel bij het oplossen van 8x − 5 = 11x + 22?',['De term met x uit het rechterlid laten verdwijnen','Door 8 delen','Links 22 optellen','Het linkerlid wegstrepen'],'Aanpak: 1 zorg dat de term met x uit het rechterlid verdwijnt, 2 zorg dat in het linkerlid alleen x overblijft.'],
+ ['Wat doe je als er haakjes in een vergelijking staan?',['Die werk je eerst weg','Die laat je altijd staan','Je deelt eerst door het getal voor het haakje','Je vermenigvuldigt beide kanten met het haakje'],'Werkschema: staan er haakjes, werk ze dan eerst weg. Daarna herleid je links en rechts.'],
+ ['Hoe werk je de breuk weg in (3/4)x = 9?',['Vermenigvuldig links en rechts met 4','Trek links en rechts 4 af','Deel links en rechts door 4','Tel links en rechts 4 op'],'Vermenigvuldig links en rechts met de noemer 4: 3x = 36. Dan deel je door 3.'],
+ ['Waarmee vermenigvuldig je alle termen van (1/6)x + 1 = (3/8)x − 1½ om de breuken weg te werken?',['Met 24, het kgv van 2, 6 en 8','Met 14','Met 48','Met 6'],'Het kleinste getal waar alle noemers (2, 6 en 8) in passen is 24.'],
+ ['Wat zegt de vergelijking 0x = 6?',['Ze heeft geen oplossing','Elke x is een oplossing','De oplossing is x = 6','De oplossing is x = 0'],'0 keer elk getal is 0, dus nooit 6. Geen oplossing. Schrijf 0x = 6 en niet 0 = 6, want dan heb je geen vergelijking meer.'],
+ ['Wat zegt de vergelijking 0x = 0?',['Elke x is een oplossing','Ze heeft geen oplossing','Alleen x = 0 is de oplossing','De oplossing is x = 1'],'0 keer elk getal is 0, dus elke x klopt.'],
+ ['Wat heeft de oplossing van 2x − 2 = −x + 7 te maken met het snijpunt S van de grafieken y = 2x − 2 en y = −x + 7?',['De oplossing is de x-coördinaat van S','De oplossing is de y-coördinaat van S','De oplossing is de richtingscoëfficiënt','Er is geen verband'],'Op het snijpunt zijn de y-waarden gelijk, dus los je 2x − 2 = −x + 7 op. Dat geeft de x-coördinaat van S.']
+];
+function nz(lo,hi){var x;do{x=ri(lo,hi);}while(x===0);return x;}
+function lhs(a,b,v){return (a===1?v:a===-1?'−'+v:m(a)+v)+sgnb(b);}
+function lhsR(a,b,v){return m(b)+(a<0?' − ':' + ')+(Math.abs(a)===1?'':m(Math.abs(a)))+v;}
+function stepB(b){return b>0?'Trek links en rechts '+b+' af':'Tel links en rechts '+m(-b)+' op';}
+function cf(p){return p===1?'':p===-1?'−':m(p);}
+function frc(p,q,v){return (p<0?'−':'')+'('+Math.abs(p)+'/'+q+')'+v;}
+function gcd(a,b){return b?gcd(b,a%b):Math.abs(a);}
+function lcm(a,b){return a*b/gcd(a,b);}
+
+var K34=['ab','rev','min','simple','toep','welke'];
+function qEq34(k){
+  k=k||pick(K34);var v=pick(['x','x','x','a','p','t','y']),a,b,c,x0,eq,ctx,B;
+  if(k==='ab'){a=pick([-9,-7,-6,-5,-4,-3,-2,2,3,4,5,6,7,8,9]);x0=ri(-9,9);b=nz(-20,20);c=a*x0+b;
+    return N('Los op: '+lhs(a,b,v)+' = '+m(c)+'. Geef de oplossing ('+v+' = …).',x0,null,'',stepB(b)+': '+lhs(a,0,v)+' = '+m(c-b)+'. Deel links en rechts door '+m(a)+': '+v+' = '+m(c-b)+' : '+par(a)+' = '+m(x0)+'. Controle: '+m(a)+' · '+par(x0)+sgnb(b)+' = '+m(c)+'.');}
+  if(k==='rev'){a=pick([-7,-5,-4,-3,-2,2,3,4,5,6,7]);x0=ri(-9,9);b=nz(-20,20);c=a*x0+b;
+    return N('Los op: '+lhsR(a,b,v)+' = '+m(c)+'. Geef de oplossing ('+v+' = …).',x0,null,'',stepB(b)+': '+lhs(a,0,v)+' = '+m(c-b)+'. Deel links en rechts door '+m(a)+': '+v+' = '+m(x0)+'.');}
+  if(k==='min'){b=ri(-12,12);x0=ri(-9,9);c=-x0+b;
+    return N('Los op: '+lhs(-1,b,v)+' = '+m(c)+'. Geef de oplossing ('+v+' = …).',x0,null,'',(b===0?'':stepB(b)+': ')+'−'+v+' = '+m(c-b)+'. −'+v+' betekent −1 · '+v+'. Deel links en rechts door −1: '+v+' = '+m(x0)+'.');}
+  if(k==='simple'){
+    if(Math.random()<0.5){b=nz(1,12);x0=ri(-9,12);c=x0+b;return N('Los op: '+v+' + '+b+' = '+m(c)+'. Geef de oplossing.',x0,null,'','Trek links en rechts '+b+' af: '+v+' = '+m(c)+' − '+b+' = '+m(x0)+'.');}
+    a=pick([-8,-6,-5,-4,-3,-2,2,3,4,5,6,8]);x0=nz(-9,9);c=a*x0;
+    return N('Los op: '+m(a)+v+' = '+m(c)+'. Geef de oplossing.',x0,null,'','Deel links en rechts door '+m(a)+': '+v+' = '+m(c)+' : '+par(a)+' = '+m(x0)+'.');}
+  if(k==='toep'){ctx=ri(0,2);
+    if(ctx===0){a=pick([15,20,25,30,35]);b=pick([25,30,40,50]);x0=ri(2,12);B=a*x0+b;
+      return N('Een autoverhuurbedrijf berekent het bedrag B in euro’s voor het huren van een auto voor x dagen met de formule '+Fd(a,b,'x','B')+'. Mevrouw Borggreve moet '+B+' euro betalen. Hoeveel dagen heeft ze de auto gehuurd?',x0,null,'dagen','Vergelijking: '+m(a)+'x + '+m(b)+' = '+m(B)+'. Trek '+b+' af: '+m(a)+'x = '+m(B-b)+'. Deel door '+a+': x = '+m(x0)+' dagen.');}
+    if(ctx===1){a=pick([20,25,30,40]);b=pick([25,30,45]);x0=ri(2,9);B=a*x0+b;
+      return N('Voor het repareren van wasmachines gebruikt een firma de formule '+Fd(a,b,'x','B')+'. B is het bedrag in euro’s en x het aantal uren dat de reparatie duurt. Een familie moet voor een reparatie '+B+' euro betalen. Hoeveel uur duurde de reparatie?',x0,null,'uur','Vergelijking: '+m(a)+'x + '+m(b)+' = '+m(B)+'. Trek '+b+' af: '+m(a)+'x = '+m(B-b)+'. Deel door '+a+': x = '+m(x0)+' uur.');}
+    a=pick([0.1,0.15,0.2,0.25]);b=pick([1.5,2.25,3]);x0=ri(10,40);B=rnd(a*x0+b,2);
+    return N('Een fotobedrijf berekent met de formule '+Fd(a,b,'x','B')+' het bedrag in euro’s voor x foto’s. Dorien moet € '+m(B)+' betalen. Maak een vergelijking en bereken hoeveel foto’s ze heeft laten afdrukken.',x0,null,'foto’s','Vergelijking: '+m(a)+'x + '+m(b)+' = '+m(B)+'. Trek '+m(b)+' af: '+m(a)+'x = '+m(rnd(B-b,2))+'. Deel door '+m(a)+': x = '+m(x0)+'.');}
+  x0=ri(2,7);a=pick([2,3,4,5,6,8]);b=nz(-9,9);c=a*x0+b;
+  return mcF('Van welke van de volgende vergelijkingen is x = '+x0+' de oplossing?',lhs(a,b,'x')+' = '+m(c),[lhs(a,b,'x')+' = '+m(c+1),lhs(a,b,'x')+' = '+m(c-2),lhs(a,b,'x')+' = '+m(c+3),lhs(a,b,'x')+' = '+m(c-4)],'Vul x = '+x0+' in: '+m(a)+' · '+x0+sgnb(b)+' = '+m(a*x0)+sgnb(b)+' = '+m(c)+'. Alleen de vergelijking met uitkomst '+m(c)+' klopt.');
+}
+
+var K35=['rl','rl2','haak','haak2','breuk','breuk2','geen','snij','snijy','gelijk','vaten','abonn'];
+function hk(a,mm,n,v){return m(a)+'('+v+sgnb(mm)+')'+(n?sgnb(n):'');}
+function qEq35(k){
+  k=k||pick(K35);var v=pick(['x','x','x','a','p','t','y']),a,b,c,d,x0,mm,n,p,q,r,kk,L,pr,a1,a2,b1,b2,t0,hA,hB,rA,rB,e,e2;
+  if(k==='rl'||k==='rl2'){do{a=ri(-9,9);c=ri(-9,9);}while(!a||!c||a===c);x0=ri(-9,9);b=nz(-20,20);d=a*x0+b-c*x0;
+    if(k==='rl2'){x0=ri(-9,9);b=nz(-12,12);d=a*x0+b-c*x0;}
+    e=lhs(a,b,v)+' = '+lhs(c,d,v);
+    return N('Los op: '+e+'. Geef de oplossing ('+v+' = …).',x0,null,'','Zorg dat '+v+' alleen links staat: '+(c>0?'trek':'tel')+' links en rechts '+m(Math.abs(c))+v+' '+(c>0?'af':'op')+': '+lhs(a-c,b,v)+' = '+m(d)+'. '+stepB(b)+': '+lhs(a-c,0,v)+' = '+m(d-b)+'. Deel door '+m(a-c)+': '+v+' = '+m(x0)+'.');}
+  if(k==='haak'||k==='haak2'){a=pick([-5,-4,-3,-2,2,3,4,5,6]);mm=nz(-8,8);n=(k==='haak2')?nz(-9,9):0;do{c=ri(-3,8);}while(c===0||c===a);x0=ri(-6,8);d=(a-c)*x0+a*mm+n;
+    e=hk(a,mm,n,v)+' = '+lhs(c,d,v);
+    return N('Los op: '+e+'. Geef de oplossing ('+v+' = …).',x0,null,'','Werk de haakjes weg: '+lhs(a,a*mm+n,v)+' = '+lhs(c,d,v)+'. Trek links en rechts '+m(c)+v+' af: '+lhs(a-c,a*mm+n,v)+' = '+m(d)+'. Dan: '+lhs(a-c,0,v)+' = '+m(d-a*mm-n)+', dus '+v+' = '+m(d-a*mm-n)+' : '+par(a-c)+' = '+m(x0)+'.');}
+  if(k==='breuk'){p=pick([1,1,2,3,5,-1,-3]);q=pick([3,4,5,6,8]);kk=nz(-6,8);x0=q*kk;r=p*kk;
+    if(Math.random()<0.5){return N('Los op: '+frc(p,q,v)+' = '+m(r)+'. Geef de oplossing.',x0,null,'','Vermenigvuldig links en rechts met '+q+': '+cf(p)+v+' = '+m(q*r)+'. Deel door '+m(p)+': '+v+' = '+m(x0)+'.');}
+    c=nz(-9,9);return N('Los op: '+frc(p,q,v)+sgnb(c)+' = '+m(r+c)+'. Geef de oplossing.',x0,null,'',stepB(c)+': '+frc(p,q,v)+' = '+m(r)+'. Vermenigvuldig met '+q+': '+cf(p)+v+' = '+m(q*r)+'. Deel door '+m(p)+': '+v+' = '+m(x0)+'.');}
+  if(k==='breuk2'){pr=pick([[4,2],[4,3],[2,3],[6,3],[3,4],[5,2]]);a1=pr[0];a2=pr[1];L=lcm(a1,a2);kk=nz(-3,3);x0=L*kk;b=nz(-5,5);d=b+x0/a1-x0/a2;
+    e='(1/'+a1+')'+v+sgnb(b)+' = (1/'+a2+')'+v+sgnb(d);
+    return N('Los op: '+e+'. Geef de oplossing ('+v+' = …).',x0,null,'','Vermenigvuldig alle termen met kgv('+a1+', '+a2+') = '+L+': '+lhs(L/a1,b*L,v)+' = '+lhs(L/a2,d*L,v)+'. Dan '+lhs(L/a1-L/a2,0,v)+' = '+m((d-b)*L)+', dus '+v+' = '+m(x0)+'.');}
+  if(k==='geen'){a=pick([2,3,4,5,6]);mm=ri(1,6);var every=Math.random()<0.5;n=every?a*mm:a*mm+pick([-3,-2,-1,1,2,3,4]);
+    e=m(a)+'('+v+' + '+mm+') = '+m(a)+v+sgnb(n);
+    return mcF('Wat kun je zeggen over de oplossing van '+e+'?',every?'Elke '+v+' is een oplossing':'Er is geen oplossing',[every?'Er is geen oplossing':'Elke '+v+' is een oplossing',v+' = 0',v+' = '+mm,v+' = '+a],'Haakjes weg: '+m(a)+v+' + '+m(a*mm)+' = '+m(a)+v+sgnb(n)+'. Trek '+m(a)+v+' af: '+m(a*mm)+' = '+m(n)+(every?', dat klopt altijd (0x = 0).':', dat klopt nooit (0x = '+m(n-a*mm)+').'));}
+  if(k==='snij'||k==='snijy'){do{a1=nz(-4,4);a2=nz(-4,4);}while(a1===a2);x0=ri(-4,6);b1=ri(-6,8);b2=b1+(a1-a2)*x0;var y0=a1*x0+b1;
+    e=Fd(a1,b1)+' en '+Fd(a2,b2);
+    if(k==='snij'){return N('De grafieken van '+e+' snijden elkaar in het punt S. Los de vergelijking '+lhs(a1,b1,'x')+' = '+lhs(a2,b2,'x')+' op. Wat is de x-coördinaat van S?',x0,null,'','De y-waarden zijn gelijk in S, dus '+lhs(a1,b1,'x')+' = '+lhs(a2,b2,'x')+'. Dat geeft '+lhs(a1-a2,b1-b2,'x')+' = 0, dus x = '+m(x0)+'.');}
+    return N('De grafieken van '+e+' snijden elkaar in het punt S. Bereken de y-coördinaat van S door eerst een vergelijking op te lossen.',y0,null,'','Los '+lhs(a1,b1,'x')+' = '+lhs(a2,b2,'x')+' op: x = '+m(x0)+'. Vul in in de eerste formule: y = '+m(a1)+' · '+par(x0)+sgnb(b1)+' = '+m(y0)+'.');}
+  if(k==='gelijk'){a1=pick([30,35,40]);a2=a1-pick([5,10]);t0=ri(4,15);b2=(a1-a2)*t0;
+    return N('Autoverhuurbedrijf Van Leeuwen rekent B = '+a1+'d en autoverhuurbedrijf De Hondt rekent B = '+a2+'d + '+b2+' (B in euro’s, d het aantal dagen). Los de vergelijking op voor gelijke huurprijzen. Bij hoeveel dagen zijn de bedrijven even duur?',t0,null,'dagen',a1+'d = '+a2+'d + '+b2+'. Trek '+a2+'d af: '+(a1-a2)+'d = '+b2+'. Deel door '+(a1-a2)+': d = '+t0+' dagen.');}
+  if(k==='vaten'){rA=pick([0.5,1,1.5]);rB=rA+pick([0.5,1,1.5]);t0=ri(2,10)*2;hB=ri(5,12);hA=hB+(rB-rA)*t0;
+    var intro='In vat A staat het water '+m(hA)+' cm hoog en elke minuut stijgt het water '+m(rA)+' cm. In vat B staat het water '+m(hB)+' cm hoog en elke minuut stijgt het water '+m(rB)+' cm. ';
+    var eq2=m(hB)+' + '+m(rB)+'t = '+m(hA)+' + '+m(rA)+'t';
+    if(Math.random()<0.5){return N(intro+'Na hoeveel minuten staat het water in beide vaten even hoog?',t0,null,'minuten','Vergelijking: '+eq2+'. Trek '+m(rA)+'t af: '+m(hB)+' + '+m(rB-rA)+'t = '+m(hA)+'. Trek '+m(hB)+' af: '+m(rB-rA)+'t = '+m(hA-hB)+'. Deel: t = '+m(t0)+' minuten.');}
+    return N(intro+'Na hoeveel minuten staat het water even hoog? Hoe hoog staat het water dan? Geef die hoogte in cm.',hA+rA*t0,null,'cm','Gelijk stellen: '+eq2+'. Dat geeft '+m(rB-rA)+'t = '+m(hA-hB)+', dus t = '+m(t0)+' minuten. Dan staat het water '+m(hA)+' + '+m(rA)+' · '+m(t0)+' = '+m(hA+rA*t0)+' cm hoog.');}
+  var dm=pick([[50,1.5],[75,2.25],[100,3],[150,4.5],[200,6]]);b1=pick([2,2.5,3]);b2=rnd(b1+dm[1],2);
+  return N('Twee abonnementen voor mobiel internet kosten per maand (in euro’s): Always Online = '+m(b1)+' + 0,05 · aantal MB en Internet Idols = '+m(b2)+' + 0,02 · aantal MB. Bij hoeveel MB zijn de kosten per maand gelijk? Los de vergelijking op.',dm[0],null,'MB',m(b1)+' + 0,05a = '+m(b2)+' + 0,02a. Trek 0,02a af: '+m(b1)+' + 0,03a = '+m(b2)+'. Trek '+m(b1)+' af: 0,03a = '+m(rnd(b2-b1,2))+'. Deel door 0,03: a = '+m(dm[0])+' MB.');
+}
+
+function cyc(kinds,n,fn){var out=[],ks=shuffle(kinds);for(var i=0;i<n;i++){out.push(fn(ks[i%ks.length]));}return out;}
+function mcs(P,n){return shuffle(P).slice(0,n).map(qMC);}
+function make(mode){
+  var qs=[];
+  if(mode==='p31'){qs=mcs(P31,2).concat(cyc(K31,8,qPunten));}
+  else if(mode==='p32'){qs=mcs(P32,2).concat(cyc(K32,8,qLijn));}
+  else if(mode==='p33'){qs=mcs(P33,2).concat(cyc(K33,8,qVerb));}
+  else if(mode==='p34'){qs=mcs(P34,2).concat(cyc(K34,8,qEq34));}
+  else if(mode==='p35'){qs=mcs(P35,2).concat(cyc(K35,8,qEq35));}
+  else{qs=mcs(P31.concat(P32,P33,P34,P35),2).concat([qPunten(),qLijn(),qLijn(),qVerb(),qVerb(),qEq34(),qEq35(),qEq35()]);}
+  return shuffle(qs);
+}
+function start(mode,qs){S.mode=mode;S.qs=qs||make(mode);S.i=0;S.score=0;S.done=false;S.answered=false;S.ok=false;S.wrong=[];S.pick=null;render();window.scrollTo(0,0);}
+
+/* ---------- schermen ---------- */
+function home(){
+  app.innerHTML='<a class="link" href="/school/#vwo/wiskunde">← Alle oefentoetsen</a><h1>Lineaire formules</h1><p class="sub">Hoofdstuk 3 · 3.1 t/m 3.5 (zonder som- en verschilgrafieken)</p>'
+  +'<div class="menu">'
+  +'<button class="mode" data-act="mode" data-v="toets"><b>Oefentoets 3.1 t/m 3.5</b><span>10 vragen door elkaar.</span></button>'
+  +'<button class="mode" data-act="mode" data-v="p31"><b>3.1 De grafiek van een lineaire formule</b><span>Invullen, punten op een lijn, taxiprijzen.</span></button>'
+  +'<button class="mode" data-act="mode" data-v="p32"><b>3.2 De formule van een lijn opstellen</b><span>a en b, richtingscoëfficiënt, formule bij een grafiek, evenwijdige lijnen.</span></button>'
+  +'<button class="mode" data-act="mode" data-v="p33"><b>3.3 Lineaire verbanden</b><span>Andere letters, tabellen, praktische betekenis en voorspellen.</span></button>'
+  +'<button class="mode" data-act="mode" data-v="p34"><b>3.4 De balansmethode</b><span>Stap voor stap vergelijkingen oplossen, ook met een min.</span></button>'
+  +'<button class="mode" data-act="mode" data-v="p35"><b>3.5 Vergelijkingen oplossen</b><span>x links en rechts, haakjes, breuken, snijpunten en toepassingen.</span></button>'
+  +'<button class="mode" data-act="mode" data-v="formules"><b>Formules op een rij</b><span>De theorie op een rij, met werkschema.</span></button>'
+  +'</div>';
+}
+function formules(){
+  app.innerHTML='<div class="top"><button class="link" data-act="back">← Menu</button></div><h1>Op een rij</h1>'
+  +'<div class="card"><h3 style="margin-top:0">3.1 De grafiek van een lineaire formule</h3><ul class="pts">'
+  +'<li>De grafiek van een lineaire formule is een <b>lijn</b>. Twee punten zijn genoeg om hem te tekenen.</li>'
+  +'<li>Neem in de tabel in elk geval <b>x = 0</b>.</li>'
+  +'<li>Ligt een punt op de lijn? Vul de x-coördinaat in en kijk of je de y-coördinaat krijgt.</li>'
+  +'<li>Even duur: stel de twee formules aan elkaar gelijk.</li></ul>'
+  +'<h3>3.2 De formule van een lijn</h3><ul class="pts">'
+  +'<li><b>y = ax + b</b>. De lijn snijdt de y-as in <b>(0, b)</b>.</li>'
+  +'<li>Ga je 1 naar rechts, dan ga je <b>a</b> omhoog. a heet de <b>richtingscoëfficiënt</b> (rc).</li>'
+  +'<li><b>a = verticaal / horizontaal</b>. Positieve rc: stijgend. Negatieve rc: dalend.</li>'
+  +'<li>Evenwijdige lijnen hebben <b>dezelfde rc</b>. Een verticale lijn heeft geen rc.</li></ul>'
+  +'<table class="tbl"><tr><th>Werkschema</th><th></th></tr><tr><td>1</td><td>Stel y = ax + b</td></tr><tr><td>2</td><td>Snijpunt met de y-as geeft b</td></tr><tr><td>3</td><td>Twee roosterpunten geven a = verticaal / horizontaal</td></tr><tr><td>4</td><td>Schrijf de formule op</td></tr></table>'
+  +'<ul class="pts"><li>Lijn door een punt en evenwijdig met een andere lijn: neem dezelfde a, vul het punt in en bereken b.</li></ul>'
+  +'<h3>3.3 Lineaire verbanden</h3><ul class="pts">'
+  +'<li>Andere letters: horizontale t-as en verticale K-as geeft <b>K = at + b</b>.</li>'
+  +'<li>Let op de letters en getallen bij de assen: één hokje is niet altijd 1.</li>'
+  +'<li><b>b</b> is de beginwaarde (bij 0). <b>a</b> is de verandering per eenheid.</li>'
+  +'<li>Uit een tabel: a = verandering van y gedeeld door verandering van t.</li></ul>'
+  +'<h3>3.4 De balansmethode</h3><ul class="pts">'
+  +'<li>De oplossing is het getal dat je invult zodat de vergelijking klopt.</li>'
+  +'<li>Je mag links en rechts <b>hetzelfde getal optellen of aftrekken</b>, en links en rechts <b>door hetzelfde getal delen</b> of ermee vermenigvuldigen.</li>'
+  +'<li>Eerst het losse getal weg (optellen of aftrekken), dan delen door het getal voor x. Bij −x deel je door −1.</li>'
+  +'<li>Controleer: vul de oplossing in de oorspronkelijke vergelijking in.</li></ul>'
+  +'<h3>3.5 Vergelijkingen oplossen</h3><ul class="pts">'
+  +'<li>Linkerlid en rechterlid staan links en rechts van het is-gelijk-teken.</li>'
+  +'<li>1 Haakjes? Werk ze weg. 2 Herleid links en rechts. 3 Zorg dat x alleen links staat en het losse getal alleen rechts. 4 Deel door het getal voor x.</li>'
+  +'<li>Breuken: vermenigvuldig alle termen met het <b>kgv</b> van de noemers.</li>'
+  +'<li>0x = 6: geen oplossing. 0x = 0: elke x is een oplossing.</li>'
+  +'<li>Snijpunt van twee lijnen: stel de formules aan elkaar gelijk. De oplossing is de x-coördinaat van het snijpunt.</li></ul></div>'
+  +'<button class="primary" data-act="mode" data-v="toets">Nu oefenen</button>';
+}
+function answerUI(q){
+  var dis=S.answered?' disabled':'',h='';
+  if(q.type==='mc'){
+    h+='<div class="opts">';
+    q.opts.forEach(function(t,i){var c='ans';if(S.answered&&i===q.answer){c+=' right';}else if(S.answered&&S.pick===i&&!S.ok){c+=' wrong';}h+='<button class="'+c+'" data-act="ans" data-v="'+i+'"'+dis+'>'+t+'</button>';});
+    h+='</div>';
+  }else{
+    var ic=S.answered?(S.ok?' right':' wrong'):'';
+    h+='<div class="numrow"><input id="num" class="'+ic.trim()+'" type="text" inputmode="decimal" autocomplete="off" placeholder="Jouw antwoord" aria-label="Jouw antwoord"'+dis+(S.answered?' value="'+S.pick+'"':'')+'><span class="unit">'+q.unit+'</span></div>';
+    if(!S.answered){h+='<button class="primary" data-act="check">Controleer</button><p class="small" id="hint">Schrijf een komma of punt, zoals 12,5. Negatief? Begin met een min.</p>';}
+  }
+  return h;
+}
+function feedback(q){
+  if(!S.answered){return '';}
+  var body=q.explain;
+  if(q.type==='num'&&!S.ok){body='Goed antwoord: '+nl(q.ans)+' '+q.unit+'. '+body;}
+  var t='<div class="fb '+(S.ok?'ok':'bad')+'"><b>'+(S.ok?'Goed!':'Niet goed.')+'</b>'+body+'</div>';
+  t+='<button class="primary" data-act="next">'+(S.i+1>=S.qs.length?'Bekijk resultaat':'Volgende vraag')+'</button>';
+  return t;
+}
+function question(){
+  var q=S.qs[S.i];
+  app.innerHTML='<div class="top"><button class="link" data-act="back">← Menu</button><span>Vraag '+(S.i+1)+' van '+S.qs.length+'</span><span>Goed: '+S.score+'</span></div>'
+  +'<div class="bar"><i style="width:'+(S.i/S.qs.length*100)+'%"></i></div><div class="card"><h2>'+q.prompt+'</h2>'+(q.svg||'')+answerUI(q)+feedback(q)+'</div>';
+  var n=document.getElementById('num');if(n&&!S.answered){n.focus({preventScroll:true});}
+}
+function finish(){
+  var n=S.qs.length,m=S.score>=n?'Alles goed. Top!':S.score>=Math.ceil(n*0.8)?'Bijna perfect.':S.score>=Math.ceil(n*0.6)?'Goed bezig, nog even oefenen.':'Blijf oefenen, het komt vanzelf.';
+  app.innerHTML='<div class="card"><h2>Klaar</h2><div class="big">'+S.score+' van '+n+'</div><p>'+m+'</p>'
+  +(S.wrong.length?'<button class="primary" data-act="retry">Alleen de foute vragen opnieuw ('+S.wrong.length+')</button>':'')
+  +'<button class="'+(S.wrong.length?'ghost':'primary')+'" data-act="again">Nieuwe ronde</button><button class="ghost" data-act="back">Terug naar menu</button></div>';
+}
+function render(){if(!S.mode){home();}else if(S.mode==='formules'){formules();}else if(S.done){finish();}else{question();}}
+function done(ok,val){var q=S.qs[S.i];S.answered=true;S.ok=ok;S.pick=val;if(ok){S.score++;}else{S.wrong.push(q);}render();}
+function checkNum(){
+  var q=S.qs[S.i],n=document.getElementById('num');if(!n||S.answered){return;}
+  var raw=n.value.trim().replace(/\s+/g,'').replace(',','.').replace('−','-'),h=document.getElementById('hint');
+  if(!/^-?\d*\.?\d+$/.test(raw)){if(h){h.textContent='Vul een getal in, bijvoorbeeld 12,5.';}return;}
+  var dd=(raw.split('.')[1]||'').length;
+  if(q.dec!=null&&dd>q.dec){if(h){h.textContent='Rond af: '+(q.dec===0?'geen decimalen.':q.dec===1?'één decimaal.':'twee decimalen.');}return;}
+  done(Math.abs(parseFloat(raw)-q.ans)<1e-9,n.value.trim());
+}
+app.addEventListener('click',function(e){
+  var b=e.target.closest('[data-act]');if(!b||b.disabled){return;}
+  var act=b.getAttribute('data-act'),v=b.getAttribute('data-v'),q=S.qs[S.i];
+  if(act==='mode'){if(v==='formules'){S.mode='formules';render();window.scrollTo(0,0);}else{start(v);}}
+  else if(act==='back'){S.mode=null;render();window.scrollTo(0,0);}
+  else if(act==='ans'){if(S.answered){return;}var i=parseInt(v,10);done(i===q.answer,i);}
+  else if(act==='check'){checkNum();}
+  else if(act==='next'){S.i++;S.answered=false;S.ok=false;S.pick=null;if(S.i>=S.qs.length){S.done=true;}render();window.scrollTo(0,0);}
+  else if(act==='retry'){start(S.mode,shuffle(S.wrong));}
+  else if(act==='again'){start(S.mode);}
+});
+app.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='num'){e.preventDefault();checkNum();}});
+render();
+})();
+</script>
+</body>
+</html>
