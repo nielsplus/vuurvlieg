@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Kwadraten en wortels | VWO Wiskunde | vuurvlieg.com</title>
+<style>
+:root{--bg:#eef1f6;--card:#ffffff;--ink:#1c2333;--muted:#586177;--line:#d5dbe6;--accent:#2f5fd0;--accent-ink:#ffffff;--ok:#1a7f48;--okbg:#e2f3ea;--bad:#b83227;--badbg:#fbe6e3;--svg:#1c2333;--mbody:#c9d1df;--mface:#fbfaf3;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121722;--card:#1b2232;--ink:#e8ecf5;--muted:#9aa4ba;--line:#2e3850;--accent:#7ea2ff;--accent-ink:#0f1626;--ok:#5fd394;--okbg:#17352a;--bad:#ff8f84;--badbg:#3b1f1d;--svg:#e8ecf5;--mbody:#38425a;--mface:#e9e6d8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121722;--card:#1b2232;--ink:#e8ecf5;--muted:#9aa4ba;--line:#2e3850;--accent:#7ea2ff;--accent-ink:#0f1626;--ok:#5fd394;--okbg:#17352a;--bad:#ff8f84;--badbg:#3b1f1d;--svg:#e8ecf5;--mbody:#38425a;--mface:#e9e6d8;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:520px;margin:0 auto;padding:16px 16px 40px}
+h1{font-size:30px;line-height:1.15;margin:12px 0 4px;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:20px;line-height:1.3;margin:0 0 12px;text-wrap:balance}
+h3{font-size:16px;margin:18px 0 6px}
+p{margin:0 0 10px}
+.sub{color:var(--muted);margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.menu{display:grid;gap:10px;margin-top:14px}
+.mode{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-height:64px}
+.mode b{display:block;font-size:17px}
+.mode span{color:var(--muted);font-size:14px}
+.lbl{font-size:13px;color:var(--muted);margin-top:16px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:14px;color:var(--muted)}
+.link{background:none;border:0;padding:8px 0;color:var(--accent);font-size:14px;min-height:44px}
+a.link{display:inline-flex;align-items:center;text-decoration:none}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.opts{display:grid;gap:8px}
+.ans{min-height:48px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px;font-size:16px;text-align:left}
+.ans.c{text-align:center}
+.ans.right{background:var(--okbg);border-color:var(--ok)}
+.ans.wrong{background:var(--badbg);border-color:var(--bad)}
+.ans:disabled{cursor:default}
+.primary{width:100%;min-height:50px;margin-top:10px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:16px}
+.primary:disabled{opacity:.45;cursor:default}
+.ghost{width:100%;min-height:48px;margin-top:8px;border:1px solid var(--line);background:var(--card);border-radius:10px;font-size:15px}
+.fb{margin-top:12px;padding:12px 14px;border-radius:10px;font-size:15px}
+.fb.ok{background:var(--okbg);border:1px solid var(--ok)}
+.fb.bad{background:var(--badbg);border:1px solid var(--bad)}
+.fb b{display:block;margin-bottom:2px}
+.small{font-size:13px;color:var(--muted);margin-top:8px}
+.big{font-size:44px;font-weight:800;line-height:1.1;margin:4px 0 6px}
+.numrow{display:flex;align-items:center;gap:10px}
+.numrow input{flex:1;min-width:0;min-height:50px;font:inherit;font-size:20px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.numrow input.right{border-color:var(--ok);background:var(--okbg)}
+.numrow input.wrong{border-color:var(--bad);background:var(--badbg)}
+.unit{font-size:18px;font-weight:700}
+svg.fig{width:100%;height:auto;display:block;margin:0 0 12px;background:color-mix(in srgb,var(--bg) 55%,var(--card));border-radius:10px}
+.w{stroke:var(--svg);stroke-width:3;fill:none;stroke-linecap:round}
+.sv{stroke:var(--svg);stroke-width:2.5;fill:none;stroke-linecap:round}
+.t{fill:var(--svg);font:600 13px system-ui,sans-serif}
+.mbody{fill:var(--mbody);stroke:var(--svg);stroke-width:1.5}
+.mface{fill:var(--mface);stroke:var(--svg);stroke-width:1.2}
+.mt{stroke:#1c2333;stroke-width:1.2}
+.mn{fill:#1c2333;font:600 13px system-ui,sans-serif}
+.needle{stroke:#1c2333;stroke-width:2.2;stroke-linecap:round}
+.term{fill:#1c2333;stroke:#1c2333}
+.termr{fill:#d43a2f;stroke:#7a1c15;stroke-width:1.5}
+.lead{stroke:#d43a2f;stroke-width:5;stroke-linecap:round}
+.mat{fill:color-mix(in srgb,var(--accent) 25%,var(--card));stroke:var(--svg);stroke-width:2}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 10px}
+.tbl td,.tbl th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
+ul.pts{margin:0 0 10px;padding-left:20px}
+ul.pts li{margin:3px 0}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+(function(){
+var app=document.getElementById('app');
+var S={mode:null,qs:[],i:0,score:0,done:false,answered:false,ok:false,wrong:[],pick:null};
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function nl(x){return String(+(+x).toFixed(4)).replace('.',',');}
+function rnd(x,d){return +(+x).toFixed(d);}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function m(x){return nl(x).replace('-','−');}
+function par(x){return x<0?'('+m(x)+')':m(x);}
+function N(prompt,ans,dec,unit,explain,svg){
+  var tail=dec===0?' Rond af op gehelen.':dec===1?' Rond af op één decimaal.':dec===2?' Rond af op twee decimalen.':'';
+  return {type:'num',prompt:prompt+tail,unit:unit,ans:dec==null?rnd(ans,4):rnd(ans,dec),dec:dec,explain:explain,svg:svg||''};
+}
+function sgnb(b){return b>0?' + '+m(b):b<0?' − '+m(-b):'';}
+function Fd(a,b,xv,yv){xv=xv||'x';yv=yv||'y';var c=a===1?xv:a===-1?'−'+xv:(a<0?'−':'')+nl(Math.abs(a))+xv;return yv+' = '+c+sgnb(b);}
+function Frev(a,b,xv,yv){xv=xv||'x';yv=yv||'y';return yv+' = '+m(b)+(a<0?' − ':' + ')+(Math.abs(a)===1?'':nl(Math.abs(a)))+xv;}
+function Ff(p,q,b){if(q<0){p=-p;q=-q;}var c;if(q===1){c=p===1?'x':p===-1?'−x':(p<0?'−':'')+Math.abs(p)+'x';}else{c=(p<0?'−':'')+'('+Math.abs(p)+'/'+q+')x';}return 'y = '+c+sgnb(b);}
+function Pt(x,y){return '('+m(x)+', '+m(y)+')';}
+function uniq(arr,correct,n){var out=[],seen={};seen[correct]=1;arr.forEach(function(s){if(!seen[s]&&out.length<n){seen[s]=1;out.push(s);}});return out;}
+function qMC(p){
+  var idx=shuffle(p[1].map(function(_,i){return i;}));
+  return {type:'mc',prompt:p[0],opts:idx.map(function(i){return p[1][i];}),answer:idx.indexOf(0),explain:p[2]};
+}
+
+function tableHTML(){return '';}
+function nz(lo,hi){var x;do{x=ri(lo,hi);}while(x===0);return x;}
+var FR={'1':'','-1':'−','0.5':'(1/2)','-0.5':'−(1/2)','0.25':'(1/4)','-0.25':'−(1/4)','0.3333':'(1/3)','-0.3333':'−(1/3)'};
+function cq(a){var k=String(rnd(a,4));return FR.hasOwnProperty(k)?FR[k]:(a<0?'−':'')+nl(Math.abs(a));}
+function Fq(a,b){return 'y = '+cq(a)+'x²'+sgnb(b);}
+function mul(a){return a===1?'':a===-1?'−':cq(a)+' · ';}
+function sq(x){return par(x)+'²';}
+function isInt(v){return Math.abs(v-Math.round(v))<1e-9;}
+function sr(n){return '√'+n;}
+function mcF(prompt,correct,wrongs,explain,svg){var q=qMC([prompt,[correct].concat(uniq(wrongs,correct,3)),explain]);q.svg=svg||'';return q;}
+var SQ=[4,9,16,25,36,49,64,81,100,121,144,169,196,225,289,400,900];
+
+function parSVG(a,b){
+  var x0=-5,x1=5,y0=-6,y1=8,Z=22,pad=24,W=(x1-x0)*Z,H=(y1-y0)*Z;
+  function X(x){return pad+(x-x0)*Z;}function Y(y){return pad+(y1-y)*Z;}
+  var s='<svg class="fig" viewBox="0 0 '+(W+2*pad)+' '+(H+2*pad)+'" role="img" aria-label="Rooster met een parabool">',i;
+  for(i=x0;i<=x1;i++){s+='<line x1="'+X(i)+'" y1="'+Y(y0)+'" x2="'+X(i)+'" y2="'+Y(y1)+'" style="stroke:var(--line);stroke-width:1"/>';}
+  for(i=y0;i<=y1;i++){s+='<line x1="'+X(x0)+'" y1="'+Y(i)+'" x2="'+X(x1)+'" y2="'+Y(i)+'" style="stroke:var(--line);stroke-width:1"/>';}
+  s+='<line x1="'+X(x0)+'" y1="'+Y(0)+'" x2="'+X(x1)+'" y2="'+Y(0)+'" style="stroke:var(--svg);stroke-width:2"/>';
+  s+='<line x1="'+X(0)+'" y1="'+Y(y0)+'" x2="'+X(0)+'" y2="'+Y(y1)+'" style="stroke:var(--svg);stroke-width:2"/>';
+  var tx='style="font-size:10px;font-weight:400"';
+  for(i=x0;i<=x1;i++){if(i!==0){s+='<text class="t" '+tx+' x="'+X(i)+'" y="'+(Y(0)+13)+'" text-anchor="middle">'+(i<0?'−'+(-i):i)+'</text>';}}
+  for(i=y0;i<=y1;i++){if(i!==0){s+='<text class="t" '+tx+' x="'+(X(0)-5)+'" y="'+(Y(i)+3)+'" text-anchor="end">'+(i<0?'−'+(-i):i)+'</text>';}}
+  s+='<text class="t" x="'+(X(x1)+4)+'" y="'+(Y(0)+4)+'">x</text><text class="t" x="'+(X(0)+6)+'" y="'+(Y(y1)-4)+'">y</text>';
+  var pts=[],x,y;for(x=x0;x<=x1+1e-9;x+=0.1){y=a*x*x+b;if(y>=y0&&y<=y1){pts.push(X(x).toFixed(1)+','+Y(y).toFixed(1));}}
+  s+='<polyline points="'+pts.join(' ')+'" style="fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round"/>';
+  s+='<circle cx="'+X(0)+'" cy="'+Y(b)+'" r="4.5" style="fill:var(--accent)"/><circle cx="'+X(2)+'" cy="'+Y(4*a+b)+'" r="4.5" style="fill:var(--accent)"/>';
+  return s+'</svg>';
+}
+
+/* ---------- meerkeuze ---------- */
+var PKW=[
+ ['Wat is (−7)²?',['49','−49','14','−14'],'(−7)² = −7 · −7 = 49. Denk aan de haakjes om −7.'],
+ ['Wat is −7² (zonder haakjes)?',['−49','49','−14','14'],'Kwadrateren gaat voor de min: −7² = −(7 · 7) = −49.'],
+ ['Wat is de juiste rekenvolgorde?',['Eerst haakjes, dan machten, dan vermenigvuldigen en delen, dan optellen en aftrekken','Eerst vermenigvuldigen, dan machten, dan haakjes','Eerst optellen en aftrekken, dan machten','Altijd van links naar rechts'],'Rekenvolgorde: 1 binnen haakjes, 2 machtsverheffen, 3 vermenigvuldigen en delen, 4 optellen en aftrekken.'],
+ ['Een getal eindigt op één nul. Waarop eindigt het kwadraat?',['Op twee nullen','Op één nul','Op drie nullen','Op een 5'],'Bijvoorbeeld 120² = 14 400. Eén nul wordt twee nullen.'],
+ ['Wat is 1,2²?',['1,44','1,4','2,4','0,144'],'1,2 · 1,2 = 1,44. Rekenen met 12² = 144 en dan de komma goed zetten.'],
+ ['Hebben −5 en 5 hetzelfde kwadraat?',['Ja, allebei 25','Nee, 25 en −25','Nee, alleen 5 geeft 25','Dat hangt van de formule af'],'(−5)² = 25 en 5² = 25. Dat scheelt rekenwerk in een tabel.']
+];
+var P41=[
+ ['Wat is de grafiek van een kwadratische formule?',['Een parabool','Een rechte lijn','Een cirkel','Een hyperbool'],'De grafiek van een kwadratische formule heet een parabool.'],
+ ['Voor welke waarde van a is de grafiek van y = ax² + b een dalparabool?',['a > 0','a < 0','b > 0','b < 0'],'Is a > 0, dan is de grafiek een dalparabool (blije smiley). Is a < 0, dan is het een bergparabool.'],
+ ['Voor welke waarde van a is de grafiek van y = ax² + b een bergparabool?',['a < 0','a > 0','b < 0','b > 0'],'Is a < 0, dan is de grafiek een bergparabool. Hij heeft een hoogste punt.'],
+ ['Wat heeft een dalparabool?',['Een laagste punt','Een hoogste punt','Geen top','Een rechte stuk'],'Een dalparabool heeft een laagste punt, een bergparabool een hoogste punt.'],
+ ['Wat gebeurt er met y = ax² + b als je a = 0 kiest?',['De term met x² verdwijnt en de grafiek is geen parabool','De grafiek wordt een dalparabool','De grafiek wordt een bergparabool','De grafiek schuift omlaag'],'Bij a = 0 blijft y = b over. Dat is een horizontale lijn, geen parabool.'],
+ ['In welk punt snijdt de grafiek van y = ax² + b de y-as?',['(0, b)','(0, a)','(b, 0)','(a, 0)'],'Vul x = 0 in: y = a · 0 + b = b. Het punt is (0, b).'],
+ ['Welke formule is een kwadratische formule?',['y = 3x² − 1','y = 3x − 1','y = 3 − x','y = 3 + 2x'],'Een kwadratische formule heeft een x² (en geen hogere macht), zoals y = ax² + b.'],
+ ['De grafiek van y = ax² + b heeft een hoogste punt. Wat weet je van a?',['a is negatief','a is positief','b is negatief','a is 0'],'Een hoogste punt hoort bij een bergparabool, dus a < 0.']
+];
+var P42=[
+ ['Wat is √2 precies?',['De lengte van de zijde van een vierkant met oppervlakte 2','Het getal 1,414','Het getal 2 : 2','Het kwadraat van 2'],'√2 is de lengte van de zijde van een vierkant waarvan de oppervlakte 2 is.'],
+ ['Waarom staat er een ≈-teken in √2 ≈ 1,414?',['1,414 is een afgeronde benadering','√2 is precies 1,414','√2 is negatief','1,414 is een kwadraat'],'1,414² = 1,999396, bijna 2. Hoeveel decimalen je ook neemt, het kwadraat is nooit precies 2.'],
+ ['Kun je een wortel trekken uit een negatief getal?',['Nee, √(−16) bestaat niet','Ja, √(−16) = −4','Ja, √(−16) = 4','Ja, maar dan krijg je 0'],'De wortel van een negatief getal bestaat niet. Geen enkel getal heeft een negatief kwadraat. Wel is −√16 = −4.'],
+ ['Wat voor getal is de wortel van een getal altijd (als hij bestaat)?',['Niet negatief','Altijd negatief','Altijd een geheel getal','Altijd kleiner dan 1'],'Bijvoorbeeld √25 = 5 en niet −5. De wortel van een getal is niet negatief.'],
+ ['Waarom bestaat √(−9) niet?',['Geen enkel getal heeft −9 als kwadraat','−9 is te klein','Het antwoord is −3','Je mag alleen wortels van even getallen nemen'],'(−3)² = 9 en 3² = 9, nooit −9. Een kwadraat is nooit negatief.'],
+ ['Wat betekent 4√9?',['4 · √9 = 12','√49','4 + 3 = 7','√36 = 6'],'4√9 betekent 4 · √9 = 4 · 3 = 12.'],
+ ['Wat doe je eerst bij √(64 + 36)?',['Eerst 64 + 36 uitrekenen, dan de wortel trekken','Eerst √64 en √36 apart','Eerst 64 en 36 vermenigvuldigen','Eerst 36 kwadrateren'],'Eerst binnen de haakjes: √(64 + 36) = √100 = 10.'],
+ ['Hoe heet het berekenen van een wortel?',['Worteltrekken','Kwadrateren','Afronden','Herleiden'],'Het berekenen van wortels heet worteltrekken. Het is het omgekeerde van kwadrateren.']
+];
+
+/* ---------- kwadraten en rekenvolgorde ---------- */
+var Kkw=['kw1','kwdec','kwfrac','neg1','neg2','mult','haak','expr'];
+var MIX=[['1 1/2',1.5],['2 1/2',2.5],['5 1/2',5.5],['1 1/4',1.25],['3 3/4',3.75],['2 4/5',2.8],['2 3/5',2.6],['4 1/5',4.2],['1/4',0.25],['3/5',0.6],['1/2',0.5],['3/4',0.75]];
+function qKw(k){
+  k=k||pick(Kkw);var a,b,c,d,n,e;
+  if(k==='kw1'){n=pick([11,12,13,14,15,16,17,18,19,20,25,30,40,50,60,100,130,300]);return N('Bereken '+n+'².',n*n,null,'',n+'² = '+n+' · '+n+' = '+m(n*n)+'.');}
+  if(k==='kwdec'){d=pick([0.3,0.5,0.7,1.2,1.3,1.5,2.5,0.13,0.25,0.04]);return N('Bereken '+nl(d)+'². Schrijf het antwoord als decimaal getal.',d*d,null,'',nl(d)+'² = '+nl(d)+' · '+nl(d)+' = '+m(rnd(d*d,4))+'.');}
+  if(k==='kwfrac'){e=pick(MIX);return N('Bereken ('+e[0]+')². Schrijf het antwoord als decimaal getal.',e[1]*e[1],null,'','('+e[0]+')² = '+m(e[1])+' · '+m(e[1])+' = '+m(rnd(e[1]*e[1],4))+'. Reken je met breuken? Dan eerst het gemengd getal omzetten, bijvoorbeeld 2½ = 5/2.');}
+  if(k==='neg1'){a=ri(2,9);return N('Bereken (−'+a+')².',a*a,null,'','(−'+a+')² = −'+a+' · −'+a+' = '+a*a+'. Door de haakjes wordt ook de min gekwadrateerd.');}
+  if(k==='neg2'){a=ri(2,9);return N('Bereken −'+a+'² (zonder haakjes).',-a*a,null,'','Kwadrateren gaat voor de min: −'+a+'² = −('+a+' · '+a+') = −'+a*a+'.');}
+  if(k==='mult'){b=pick([2,3,4,5,6,-2,-3,-4]);a=ri(2,9);return N('Bereken '+m(b)+' · '+a+'².',b*a*a,null,'','Eerst kwadrateren: '+a+'² = '+a*a+'. Dan '+m(b)+' · '+a*a+' = '+m(b*a*a)+'.');}
+  if(k==='haak'){b=pick([2,3,4,5]);a=ri(2,6);return N('Bereken ('+b+' · '+a+')².',b*b*a*a,null,'','Eerst binnen de haakjes: '+b+' · '+a+' = '+b*a+'. Dan '+b*a+'² = '+m(b*b*a*a)+'. Let op: dit is iets anders dan '+b+' · '+a+'² = '+b*a*a+'.');}
+  var t=pick([1,2,3]);
+  if(t===1){b=pick([2,3,4,5]);a=ri(3,7);c=ri(1,a*a-1);return N('Bereken '+b+' · ('+a+'² − '+c+').',b*(a*a-c),null,'','Eerst binnen de haakjes, daar eerst kwadrateren: '+a+'² = '+a*a+', dus '+a*a+' − '+c+' = '+(a*a-c)+'. Dan '+b+' · '+(a*a-c)+' = '+b*(a*a-c)+'.');}
+  if(t===2){b=pick([2,3,4,5]);a=ri(2,7);c=ri(2,20);return N('Bereken '+b+' · (−'+a+')² − '+c+'.',b*a*a-c,null,'','(−'+a+')² = '+a*a+'. Dan '+b+' · '+a*a+' = '+b*a*a+' en '+b*a*a+' − '+c+' = '+m(b*a*a-c)+'.');}
+  a=ri(2,8);b=ri(2,6);return N('Bereken −'+a+'² − (−'+b+')².',-a*a-b*b,null,'','−'+a+'² = −'+a*a+' en (−'+b+')² = '+b*b+'. Dus −'+a*a+' − '+b*b+' = '+m(-a*a-b*b)+'.');
+}
+
+/* ---------- 4.1 ---------- */
+var K41=['dal','ya','yneg','ligt','yas','vorm','finda','findb','findab','xwaarde','graf','toep'];
+function aPick(){return pick([2,3,4,5,-2,-3,-4,-5,1,-1,0.5,-0.5,0.25,-0.25,1/3,-1/3]);}
+function xFor(a,neg){var d=Math.abs(rnd(a,4))===0.3333?3:1,mx=Math.abs(a)<=1?8:5,x;do{x=d*ri(neg?-mx:-mx,neg?-1:mx);}while(x===0||(Math.abs(rnd(a,4))===0.3333&&Math.abs(x)>9));return x;}
+function qK41(k){
+  k=k||pick(K41);var a,b,x,y,e,h;
+  if(k==='dal'){a=pick([2,3,5,-2,-3,-5,0.5,-0.5,1,-1,0.2,-0.2]);b=nz(-9,9);var g=a>0;
+    return mcF('Is de grafiek van '+Fq(a,b)+' een dal- of een bergparabool?',g?'Een dalparabool, want a > 0':'Een bergparabool, want a < 0',[g?'Een bergparabool, want a > 0':'Een dalparabool, want a < 0',g?'Een bergparabool, want a < 0':'Een dalparabool, want a > 0',b>0?'Een dalparabool, want b > 0':'Een bergparabool, want b < 0'],'Kijk naar a, het getal voor x². Hier is a = '+m(a)+(g?', dus a > 0: dalparabool.':', dus a < 0: bergparabool.'));}
+  if(k==='ya'||k==='yneg'){a=aPick();b=nz(-12,12);x=xFor(a,k==='yneg');y=a*x*x+b;
+    return N('Gegeven is de formule '+Fq(a,b)+'. Bereken y voor x = '+m(x)+'.'+(isInt(y)?'':' Schrijf het antwoord als decimaal getal.'),y,null,'','Vul x = '+m(x)+' in: y = '+mul(a)+sq(x)+sgnb(b)+'. Eerst kwadrateren: '+sq(x)+' = '+m(x*x)+'. Dus y = '+mul(a)+m(x*x)+sgnb(b)+' = '+m(rnd(y,4))+'.'+(x<0?' Denk aan de haakjes: (−'+(-x)+')² = '+m(x*x)+'.':''));}
+  if(k==='ligt'){a=pick([2,3,4,-2,-3,-4,0.5,-0.5,1,-1,5,-5]);b=nz(-12,12);x=pick([-8,-6,-5,-4,-3,3,4,5,6,8,10]);y=a*x*x+b;var tr=Math.random()<0.5;
+    var yy=tr?y:(function(){var bad=-a*x*x+b;return bad!==y&&Math.random()<0.5?bad:y+pick([-3,-2,2,3,4]);})();
+    return mcF('Gegeven is de formule '+Fq(a,b)+'. Ligt het punt P'+Pt(x,yy)+' op de grafiek? Onderzoek met een berekening.',tr?'Ja, het punt ligt op de grafiek':'Nee, het punt ligt niet op de grafiek',[tr?'Nee, het punt ligt niet op de grafiek':'Ja, het punt ligt op de grafiek'],'Vul x = '+m(x)+' in: y = '+mul(a)+sq(x)+sgnb(b)+' = '+mul(a)+m(x*x)+sgnb(b)+' = '+m(rnd(y,4))+'. '+(tr?'Dat is gelijk aan '+m(yy)+', dus ja.':'Dat is niet '+m(yy)+', dus nee.'));}
+  if(k==='yas'){a=aPick();b=nz(-12,12);
+    return N('De grafiek van '+Fq(a,b)+' snijdt de y-as in het punt (0, …). Welk getal staat op de plaats van de puntjes?',b,null,'','Op de y-as is x = 0. Dan is y = a · 0² + b = b. Hier is b = '+m(b)+'.');}
+  if(k==='vorm'){a=pick([-5,-4,-3,-2,-1,2,3,4,5]);b=nz(-9,9);
+    return mcF('De formule '+Fq(a,b)+' is van de vorm y = ax² + b. Welke getallen zijn a en b?','a = '+m(a)+' en b = '+m(b),['a = '+m(b)+' en b = '+m(a),'a = '+m(-a)+' en b = '+m(b),'a = '+m(a)+' en b = '+m(-b)],'a is het getal voor x² en b het getal dat erbij of eraf gaat. Dus a = '+m(a)+' en b = '+m(b)+'.');}
+  if(k==='finda'){a=pick([2,3,4,5,-2,-3,-4,0.5,-0.5,1,-1]);x=pick([2,3,4,5,6,-2,-3,-4]);y=a*x*x;
+    return N('Het punt E'+Pt(x,y)+' ligt op de grafiek van y = ax². Bereken a.',a,null,'','Vul het punt in: '+m(y)+' = a · '+sq(x)+' = a · '+m(x*x)+'. Dus a = '+m(y)+' : '+m(x*x)+' = '+m(a)+'.');}
+  if(k==='findb'){var sg=pick([-1,1]);x=pick([2,3,4,5,6,-2,-3,-4,-5]);b=nz(-15,15);y=sg*x*x+b;
+    return N('Het punt F'+Pt(x,y)+' ligt op de grafiek van y = '+(sg<0?'−':'')+'x² + b. Bereken b.',b,null,'','Vul het punt in: '+m(y)+' = '+(sg<0?'−':'')+sq(x)+' + b = '+m(sg*x*x)+' + b. Dus b = '+m(y)+(sg*x*x>0?' − ':' + ')+m(Math.abs(x*x))+' = '+m(b)+'.');}
+  if(k==='findab'){a=pick([2,3,4,5,-2,-3,-4,-5,1,-1]);b=nz(-12,12);x=pick([2,3,4,5,-2,-3,-4,-5]);y=a*x*x+b;
+    return N('De punten G(0, '+m(b)+') en H'+Pt(x,y)+' liggen op de grafiek van y = ax² + b. Bereken a.',a,null,'','G(0, '+m(b)+') geeft b = '+m(b)+'. Vul H in: '+m(y)+' = a · '+sq(x)+sgnb(b).replace(' + ',' + ').replace(' − ',' − ')+', dus a · '+m(x*x)+' = '+m(y-b)+' en a = '+m(a)+'.');}
+  if(k==='xwaarde'){a=pick([2,3,4,5,-2,-3]);b=nz(-12,12);var x0=ri(2,12);y=a*x0*x0+b;
+    return N('Op de grafiek van '+Fq(a,b)+' ligt het punt P met y-coördinaat '+m(y)+'. Bereken de positieve x-coördinaat van P.',x0,null,'','Los op: '+mul(a)+'x²'+sgnb(b)+' = '+m(y)+'. Dan '+m(a)+'x² = '+m(y-b)+', dus x² = '+m(x0*x0)+'. Dus x = '+x0+' of x = −'+x0+'. De positieve is '+x0+'.');}
+  if(k==='graf'){var AA=[1,-1,0.5,-0.5,0.25,-0.25];do{a=pick(AA);b=ri(-3,4);}while(4*a+b<-6||4*a+b>8);var y2=4*a+b;
+    return mcF('Welke formule hoort bij de parabool in de figuur? Eén hokje is 1 bij 1. De twee gekleurde punten liggen op roosterpunten.',Fq(a,b),[Fq(-a,b),Fq(a,-b),Fq(a*2,b),Fq(a/2,b),Fq(-a,-b)],'De parabool snijdt de y-as in (0, '+m(b)+'), dus b = '+m(b)+'. Het punt (2, '+m(y2)+') geeft '+m(y2)+' = a · 4 + '+par(b)+', dus a = '+m(a)+'. '+(a>0?'Een dalparabool, dus a > 0.':'Een bergparabool, dus a < 0.'),parSVG(a,b));}
+  /* toepassingen */
+  var c=ri(0,4);
+  if(c===0){var ab=pick([[0.005,25],[0.004,20],[0.005,30],[0.006,15]]);a=ab[0];b=ab[1];x=pick([30,60,90,50,40]);var s=ri(0,2);
+    var fm='h = '+nl(a)+'x² + '+b;
+    var intro='Bij het rode deel van een skischans hoort de formule '+fm+', met x en h in meter. ';
+    if(s===0){return N(intro+'Bereken h voor x = '+x+'.',a*x*x+b,null,'meter','Vul x = '+x+' in: h = '+nl(a)+' · '+x+'² + '+b+' = '+nl(a)+' · '+x*x+' + '+b+' = '+m(rnd(a*x*x+b,4))+' meter.');}
+    if(s===1){return N(intro+'Hoeveel meter is het laagste punt van de schans boven de x-as?',b,null,'meter','Het laagste punt hoort bij x = 0: h = '+b+'. Dat is de b in de formule.');}
+    return N(intro+'Hoeveel meter is het hoogteverschil tussen het laagste punt en het punt met x = '+x+'?',a*x*x,null,'meter','Laagste punt: h = '+b+'. Bij x = '+x+': h = '+m(rnd(a*x*x+b,4))+'. Verschil: '+m(rnd(a*x*x,4))+' meter.');}
+  if(c===1){var ab2=pick([[0.00625,5],[0.005,6],[0.01,4],[0.00625,7]]);a=ab2[0];b=ab2[1];var W=pick([3,4,5]),L=40;var s2=ri(0,1);
+    var intro2='De rode kabel van een hangbrug heeft de formule h = '+nl(a)+'x² + '+b+', met x en h in meter. De x-as ligt langs het wegdek. De afstand tussen de palen is '+(2*L)+' meter (x = −'+L+' tot x = '+L+'). Het wateroppervlak ligt '+W+' meter onder het wegdek. ';
+    if(s2===0){return N(intro2+'Hoeveel meter is het laagste punt van de kabel boven het wateroppervlak?',b+W,null,'meter','Laagste punt: x = 0, h = '+b+' boven het wegdek. Boven het water is dat '+b+' + '+W+' = '+(b+W)+' meter.');}
+    return N(intro2+'Op welke hoogte boven het wegdek is de kabel aan een paal bevestigd?',a*L*L+b,null,'meter','Bij de paal is x = '+L+'. h = '+nl(a)+' · '+L+'² + '+b+' = '+nl(a)+' · '+L*L+' + '+b+' = '+m(rnd(a*L*L+b,4))+' meter.');}
+  if(c===2){a=pick([0.025,0.01,0.02]);var t=pick([50,60,80,100]);
+    return N('Het aantal telefoonaansluitingen per 1000 inwoners is gegeven door N = '+nl(a)+'t², met t in jaren. Bereken N voor t = '+t+'.',a*t*t,null,'','Vul t = '+t+' in: N = '+nl(a)+' · '+t+'² = '+nl(a)+' · '+t*t+' = '+m(rnd(a*t*t,4))+'.');}
+  if(c===3){b=pick([5,7,9]);a=pick([0.01,0.02]);x=pick([30,40,50]);
+    return N('Bij de draagkabel van een hangbrug hoort de formule h = '+nl(a)+'x² + '+b+', met x in meter en h de hoogte boven het wateroppervlak in meter. De pylonen staan bij x = −'+x+' en x = '+x+' en de kabel hangt aan de top van de pylonen. Hoe hoog zijn de pylonen?',a*x*x+b,null,'meter','Bij x = '+x+': h = '+nl(a)+' · '+x+'² + '+b+' = '+nl(a)+' · '+x*x+' + '+b+' = '+m(rnd(a*x*x+b,4))+' meter.');}
+  a=0.01;b=7;var len=pick([30,40,60,80]);x=len/2;
+  return N('Bij de draagkabel van een hangbrug hoort de formule h = 0,01x² + 7, met x in meter en h de hoogte boven het wateroppervlak in meter. Tussen de punten P en Q op de kabel hangt een horizontale draad van '+len+' meter met lampjes. P en Q liggen even ver van het midden. Op welke hoogte boven het water hangen de lampjes?',a*x*x+b,null,'meter','De draad is '+len+' meter lang, dus P en Q liggen bij x = −'+x+' en x = '+x+'. h = 0,01 · '+x+'² + 7 = 0,01 · '+x*x+' + 7 = '+m(rnd(a*x*x+b,4))+' meter.');
+}
+
+/* ---------- 4.2 ---------- */
+var K42=['sq','sqdec','sqfrac','combi','combi2','trick','neg','afr','opp','pad','schaak','dubbel'];
+var PY=[[9,16],[16,9],[64,36],[36,64],[25,144],[144,25],[4,5],[100,44],[36,13]];
+function qK42(k){
+  k=k||pick(K42);var a,b,c,d,n,e,s1,s2,p;
+  if(k==='sq'){n=pick([1,4,9,16,25,36,49,64,81,100,121,144,169,196,225,400,900,2500,10000,14400,16900]);
+    return N('Bereken '+sr(n)+'.',Math.sqrt(n),null,'','Welk positief getal heeft '+n+' als kwadraat? '+Math.sqrt(n)+'² = '+n+', dus '+sr(n)+' = '+Math.sqrt(n)+'.');}
+  if(k==='sqdec'){d=ri(1,19)/10;n=rnd(d*d,4);
+    return N('Bereken √'+nl(n)+'. Schrijf het antwoord als decimaal getal.',d,null,'',nl(d)+' · '+nl(d)+' = '+nl(n)+', dus √'+nl(n)+' = '+nl(d)+'.');}
+  if(k==='sqfrac'){
+    if(Math.random()<0.5){var dn=pick([2,4,5,8,10,20,25]),nn=pick([1,3,7,9,11,13]);if(nn>=dn){nn=1;}
+      return N('Bereken √('+(nn*nn)+'/'+(dn*dn)+'). Schrijf het antwoord als decimaal getal.',nn/dn,null,'','√('+(nn*nn)+'/'+(dn*dn)+') = '+nn+'/'+dn+' = '+m(rnd(nn/dn,4))+'.');}
+    var mx=pick([['6 1/4',2.5,'25/4','5/2'],['2 1/4',1.5,'9/4','3/2'],['12 1/4',3.5,'49/4','7/2'],['20 1/4',4.5,'81/4','9/2'],['1 9/16',1.25,'25/16','5/4']]);
+    return N('Bereken √('+mx[0]+'). Schrijf het antwoord als decimaal getal.',mx[1],null,'','Zet om naar een breuk: '+mx[0]+' = '+mx[2]+'. Dan √('+mx[2]+') = '+mx[3]+' = '+m(mx[1])+'.');}
+  if(k==='combi'){s1=pick(SQ.slice(0,14));s2=pick(SQ.slice(0,14));a=pick([1,2,3,4,5,-2,-3,-5]);b=pick([1,2,3,4,5,-1,-2,-3,-5]);
+    var t1=(a===1?'':a===-1?'−':m(a))+'√'+s1,t2=(b>0?' + ':' − ')+(Math.abs(b)===1?'':Math.abs(b))+'√'+s2;var v=a*Math.sqrt(s1)+b*Math.sqrt(s2);
+    return N('Bereken '+t1+t2+'. Denk aan de tussenstappen.',v,null,'',t1+t2+' = '+m(a)+' · '+Math.sqrt(s1)+(b>0?' + ':' − ')+Math.abs(b)+' · '+Math.sqrt(s2)+' = '+m(a*Math.sqrt(s1))+(b>0?' + ':' − ')+m(Math.abs(b)*Math.sqrt(s2))+' = '+m(v)+'.');}
+  if(k==='combi2'){s1=pick([4,9,16,25,36,49,64,100,121,144,169]);var q=pick([36,64,100,144,400,2500]);p=s1+q;c=pick([1,2,3,4,5]);
+    return N('Bereken '+(c===1?'':c)+'√('+p+' − '+q+').',c*Math.sqrt(s1),null,'','Eerst binnen de haakjes: '+p+' − '+q+' = '+s1+'. Dan √'+s1+' = '+Math.sqrt(s1)+(c===1?'.':' en '+c+' · '+Math.sqrt(s1)+' = '+c*Math.sqrt(s1)+'.'));}
+  if(k==='trick'){var pr=pick(PY);s1=pr[0];s2=pr[1];var tot=s1+s2,rt=Math.sqrt(tot);
+    if(Number.isInteger(rt)&&Math.random()<0.5){return N('Bereken √('+s1+' + '+s2+'). Alles tussen de haakjes staat onder het wortelteken.',rt,null,'','Eerst binnen de haakjes: '+s1+' + '+s2+' = '+tot+'. Dan √'+tot+' = '+rt+'.');}
+    if(Number.isInteger(Math.sqrt(s1))){return N('Bereken √'+s1+' + '+s2+'. Hier staat alleen de '+s1+' onder het wortelteken.',Math.sqrt(s1)+s2,null,'','Alleen de '+s1+' staat onder het wortelteken: √'+s1+' = '+Math.sqrt(s1)+'. Dan '+Math.sqrt(s1)+' + '+s2+' = '+(Math.sqrt(s1)+s2)+'.');}
+    return N('Bereken √(36 + 13).',7,null,'','Eerst binnen de haakjes: 36 + 13 = 49. Dan √49 = 7.');}
+  if(k==='neg'){var NG=[
+    ['√(−49)','Bestaat niet',['−7','7','49'],'Een wortel uit een negatief getal bestaat niet.'],
+    ['−√49','−7',['7','Bestaat niet','49'],'√49 = 7, dus −√49 = −7. De min staat buiten de wortel.'],
+    ['−√(−49)','Bestaat niet',['−7','7','49'],'√(−49) bestaat niet, dus −√(−49) ook niet.'],
+    ['√((−7)²)','7',['−7','Bestaat niet','49'],'(−7)² = 49 en √49 = 7.'],
+    ['√(−7²)','Bestaat niet',['7','−7','49'],'−7² = −49 en een wortel uit −49 bestaat niet.'],
+    ['√(7 · −7)','Bestaat niet',['7','−7','49'],'7 · −7 = −49 en dat is negatief, dus de wortel bestaat niet.'],
+    ['√(−1 · −49)','7',['−7','Bestaat niet','49'],'−1 · −49 = 49 en √49 = 7.'],
+    ['−4√(−9)','Bestaat niet',['−12','12','−3'],'√(−9) bestaat niet, dus de hele uitdrukking niet.'],
+    ['−√0','0',['Bestaat niet','−1','1'],'√0 = 0 en −0 = 0.'],
+    ['√(−3 · −12)','6',['Bestaat niet','−6','36'],'−3 · −12 = 36 en √36 = 6.'],
+    ['√(−9 · 0)','0',['Bestaat niet','−9','9'],'−9 · 0 = 0 en √0 = 0.']];
+    e=pick(NG);return mcF('Wat is de waarde van '+e[0]+'? Of bestaat die niet?',e[1],e[2],e[3]);}
+  if(k==='afr'){do{n=ri(2,450);}while(Number.isInteger(Math.sqrt(n)));var dd=pick([0,1,2,3,4]);
+    var tail=dd>=3?' Rond af op '+(dd===3?'drie':'vier')+' decimalen.':'';var rv=Math.sqrt(n);
+    return N('Gebruik de rekenmachine. Bereken '+sr(n)+'.'+tail,rv,dd,'','√'+n+' ≈ '+rv.toFixed(6).replace('.',',')+'. Afgerond: '+m(rnd(rv,dd))+'. Tik in: √ '+n+' =.');}
+  if(k==='opp'){if(Math.random()<0.5){var A=pick([200,300,500,600,800]);var pr2=pick([3.5,4.5,5,6.5]);
+      return N('Een vierkant grasveld heeft een oppervlakte van '+A+' m². Om het grasveld komt een hek van € '+m(pr2)+' per meter. Hoeveel kost het hek? Reken met de ongeronde zijde en rond pas aan het eind af.',4*Math.sqrt(A)*pr2,2,'euro','Zijde = √'+A+' ≈ '+m(rnd(Math.sqrt(A),4))+' m. Omtrek = 4 · √'+A+' ≈ '+m(rnd(4*Math.sqrt(A),4))+' m. Kosten = omtrek · '+m(pr2)+' = '+m(rnd(4*Math.sqrt(A)*pr2,2))+' euro.');}
+    var A2=pick([20,28,30,50,70,90]);return N('Van een vierkant is de oppervlakte '+A2+' dm². Bereken hoeveel dm de zijde is.',Math.sqrt(A2),1,'dm','De zijde is √'+A2+' ≈ '+m(rnd(Math.sqrt(A2),4))+' dm.');}
+  if(k==='pad'){var G=pick([50,60,80,90]),T=G+pick([15,20,25,30]);
+    return N('Om een vierkant grasveld van '+G+' m² ligt een overal even breed pad. Het grasveld en het pad samen hebben een oppervlakte van '+T+' m². Hoeveel meter is het pad breed? Reken met ongeronde waarden en rond pas aan het eind af.',(Math.sqrt(T)-Math.sqrt(G))/2,2,'meter','Zijde van het grasveld: √'+G+' ≈ '+m(rnd(Math.sqrt(G),4))+'. Zijde van het geheel: √'+T+' ≈ '+m(rnd(Math.sqrt(T),4))+'. Het verschil is voor twee padbreedtes: de breedte is (√'+T+' − √'+G+') : 2 ≈ '+m(rnd((Math.sqrt(T)-Math.sqrt(G))/2,2))+' meter.');}
+  if(k==='schaak'){var S1=pick([12,14,16,18]);
+    if(Math.random()<0.5){return N('Een schaakbord bestaat uit 64 vierkante velden. De oppervlakte van de 64 velden samen is '+S1+' dm². Bereken de zijde van één veld in dm.',Math.sqrt(S1)/8,2,'dm','Het hele speelvlak is vierkant met zijde √'+S1+' ≈ '+m(rnd(Math.sqrt(S1),4))+' dm. Dat zijn 8 velden naast elkaar, dus één veld is √'+S1+' : 8 ≈ '+m(rnd(Math.sqrt(S1)/8,2))+' dm.');}
+    var R=pick([2,3,4]);return N('Een schaakbord heeft vierkante velden die samen een oppervlakte van '+S1+' dm² hebben. De rand eromheen heeft een oppervlakte van '+R+' dm² (het geheel is ook vierkant). Hoeveel dm is de rand breed? Reken met ongeronde waarden.',(Math.sqrt(S1+R)-Math.sqrt(S1))/2,2,'dm','Zijde van de velden: √'+S1+'. Zijde van het geheel: √'+(S1+R)+'. De breedte is (√'+(S1+R)+' − √'+S1+') : 2 ≈ '+m(rnd((Math.sqrt(S1+R)-Math.sqrt(S1))/2,2))+' dm.');}
+  var V=pick([100,150,200,250,300]);
+  return N('In een tuin ligt een vierkante vijver met een oppervlakte van '+V+' m². De nieuwe vijver moet ook vierkant zijn en een twee keer zo grote oppervlakte hebben. Hoeveel meter is de zijde van de nieuwe vijver?',Math.sqrt(2*V),2,'meter','De nieuwe oppervlakte is 2 · '+V+' = '+2*V+' m². De zijde is √'+2*V+' ≈ '+m(rnd(Math.sqrt(2*V),2))+' meter.');
+}
+
+function cyc(kinds,n,fn){var out=[],ks=shuffle(kinds);for(var i=0;i<n;i++){out.push(fn(ks[i%ks.length]));}return out;}
+function mcs(P,n){return shuffle(P).slice(0,n).map(qMC);}
+function make(mode){
+  var qs=[];
+  if(mode==='kw'){qs=mcs(PKW,2).concat(cyc(Kkw,8,qKw));}
+  else if(mode==='p41'){qs=mcs(P41,2).concat(cyc(K41,8,qK41));}
+  else if(mode==='p42'){qs=mcs(P42,2).concat(cyc(K42,8,qK42));}
+  else{qs=mcs(PKW.concat(P41,P42),2).concat([qKw(),qKw(),qK41(),qK41(),qK41(),qK42(),qK42(),qK42()]);}
+  return shuffle(qs);
+}
+function start(mode,qs){S.mode=mode;S.qs=qs||make(mode);S.i=0;S.score=0;S.done=false;S.answered=false;S.ok=false;S.wrong=[];S.pick=null;render();window.scrollTo(0,0);}
+
+/* ---------- schermen ---------- */
+function home(){
+  app.innerHTML='<a class="link" href="/school/#vwo/wiskunde">← Alle oefentoetsen</a><h1>Kwadraten en wortels</h1><p class="sub">Hoofdstuk 4 · 4.1 en 4.2 (met de voorkennis over kwadraten)</p>'
+  +'<div class="menu">'
+  +'<button class="mode" data-act="mode" data-v="toets"><b>Oefentoets 4.1 en 4.2</b><span>10 vragen door elkaar.</span></button>'
+  +'<button class="mode" data-act="mode" data-v="kw"><b>Voorkennis kwadraten</b><span>Kwadrateren, haakjes en min, rekenvolgorde.</span></button>'
+  +'<button class="mode" data-act="mode" data-v="p41"><b>4.1 De formule y = ax² + b</b><span>Dal- en bergparabolen, invullen, punten op de grafiek, toepassingen.</span></button>'
+  +'<button class="mode" data-act="mode" data-v="p42"><b>4.2 Rekenen met wortels</b><span>Worteltrekken, afronden, wortels uit negatieve getallen, toepassingen.</span></button>'
+  +'<button class="mode" data-act="mode" data-v="formules"><b>Formules op een rij</b><span>De theorie op een rij.</span></button>'
+  +'</div>';
+}
+function formules(){
+  app.innerHTML='<div class="top"><button class="link" data-act="back">← Menu</button></div><h1>Op een rij</h1>'
+  +'<div class="card"><h3 style="margin-top:0">Voorkennis kwadraten</h3><ul class="pts">'
+  +'<li>Het kwadraat van 8 is 8 · 8 = 64, geschreven 8².</li>'
+  +'<li>Eindigt een getal op één nul, dan eindigt het kwadraat op twee nullen: 120² = 14 400.</li>'
+  +'<li><b>(−7)² = 49</b> maar <b>−7² = −49</b>. Haakjes maken het verschil.</li>'
+  +'<li>Rekenvolgorde: 1 binnen haakjes, 2 machtsverheffen, 3 vermenigvuldigen en delen, 4 optellen en aftrekken.</li>'
+  +'<li>3 · 5² = 75 maar (3 · 5)² = 225.</li></ul>'
+  +'<h3>4.1 De formule y = ax² + b</h3><ul class="pts">'
+  +'<li>Dit is een <b>kwadratische formule</b>. De grafiek is een <b>parabool</b>.</li>'
+  +'<li><b>a &lt; 0</b>: bergparabool (hoogste punt). <b>a &gt; 0</b>: dalparabool (laagste punt).</li>'
+  +'<li>Bij a = 0 verdwijnt de x²-term en is de grafiek geen parabool.</li>'
+  +'<li>De grafiek snijdt de y-as in <b>(0, b)</b>.</li>'
+  +'<li>Ligt een punt op de grafiek? Vul de x-coördinaat in, kijk of je de y-coördinaat krijgt. Denk aan de haakjes bij negatieve x.</li>'
+  +'<li>Tabel: −3 en 3 hebben hetzelfde kwadraat, dus reken niet te veel uit.</li>'
+  +'<li>Punt gegeven, a of b gezocht: vul het punt in de formule in en los op.</li></ul>'
+  +'<h3>4.2 Rekenen met wortels</h3><ul class="pts">'
+  +'<li>√2 is de lengte van de zijde van een vierkant met oppervlakte 2. Op de rekenmachine: √ 2 = geeft 1,414213562.</li>'
+  +'<li>Een afronding schrijf je met ≈, bijvoorbeeld √2 ≈ 1,414.</li>'
+  +'<li><b>Worteltrekken</b>: √25 = 5, want 5² = 25. Een wortel is <b>niet negatief</b>.</li>'
+  +'<li>In de rekenvolgorde komt worteltrekken voor vermenigvuldigen en delen, maar eerst werk je binnen de haakjes: √(64 + 36) = √100 = 10.</li>'
+  +'<li>√9 + 16 = 3 + 16 = 19, maar √(9 + 16) = √25 = 5.</li>'
+  +'<li>4√9 betekent 4 · √9 = 12.</li>'
+  +'<li><b>De wortel van een negatief getal bestaat niet.</b> √(−16) bestaat niet, maar −√16 = −4.</li>'
+  +'<li>√(−3 · −12) = √36 = 6, want eerst vermenigvuldigen binnen de wortel.</li>'
+  +'<li>Wortel uit een breuk of decimaal getal: √(9/25) = 3/5, √0,16 = 0,4, √(6¼) = √(25/4) = 5/2.</li>'
+  +'<li>Oppervlakte van een vierkant is A: de zijde is √A.</li></ul></div>'
+  +'<button class="primary" data-act="mode" data-v="toets">Nu oefenen</button>';
+}
+function answerUI(q){
+  var dis=S.answered?' disabled':'',h='';
+  if(q.type==='mc'){
+    h+='<div class="opts">';
+    q.opts.forEach(function(t,i){var c='ans';if(S.answered&&i===q.answer){c+=' right';}else if(S.answered&&S.pick===i&&!S.ok){c+=' wrong';}h+='<button class="'+c+'" data-act="ans" data-v="'+i+'"'+dis+'>'+t+'</button>';});
+    h+='</div>';
+  }else{
+    var ic=S.answered?(S.ok?' right':' wrong'):'';
+    h+='<div class="numrow"><input id="num" class="'+ic.trim()+'" type="text" inputmode="decimal" autocomplete="off" placeholder="Jouw antwoord" aria-label="Jouw antwoord"'+dis+(S.answered?' value="'+S.pick+'"':'')+'><span class="unit">'+q.unit+'</span></div>';
+    if(!S.answered){h+='<button class="primary" data-act="check">Controleer</button><p class="small" id="hint">Schrijf een komma of punt, zoals 12,5. Negatief? Begin met een min.</p>';}
+  }
+  return h;
+}
+function feedback(q){
+  if(!S.answered){return '';}
+  var body=q.explain;
+  if(q.type==='num'&&!S.ok){body='Goed antwoord: '+nl(q.ans)+' '+q.unit+'. '+body;}
+  var t='<div class="fb '+(S.ok?'ok':'bad')+'"><b>'+(S.ok?'Goed!':'Niet goed.')+'</b>'+body+'</div>';
+  t+='<button class="primary" data-act="next">'+(S.i+1>=S.qs.length?'Bekijk resultaat':'Volgende vraag')+'</button>';
+  return t;
+}
+function question(){
+  var q=S.qs[S.i];
+  app.innerHTML='<div class="top"><button class="link" data-act="back">← Menu</button><span>Vraag '+(S.i+1)+' van '+S.qs.length+'</span><span>Goed: '+S.score+'</span></div>'
+  +'<div class="bar"><i style="width:'+(S.i/S.qs.length*100)+'%"></i></div><div class="card"><h2>'+q.prompt+'</h2>'+(q.svg||'')+answerUI(q)+feedback(q)+'</div>';
+  var n=document.getElementById('num');if(n&&!S.answered){n.focus({preventScroll:true});}
+}
+function finish(){
+  var n=S.qs.length,m=S.score>=n?'Alles goed. Top!':S.score>=Math.ceil(n*0.8)?'Bijna perfect.':S.score>=Math.ceil(n*0.6)?'Goed bezig, nog even oefenen.':'Blijf oefenen, het komt vanzelf.';
+  app.innerHTML='<div class="card"><h2>Klaar</h2><div class="big">'+S.score+' van '+n+'</div><p>'+m+'</p>'
+  +(S.wrong.length?'<button class="primary" data-act="retry">Alleen de foute vragen opnieuw ('+S.wrong.length+')</button>':'')
+  +'<button class="'+(S.wrong.length?'ghost':'primary')+'" data-act="again">Nieuwe ronde</button><button class="ghost" data-act="back">Terug naar menu</button></div>';
+}
+function render(){if(!S.mode){home();}else if(S.mode==='formules'){formules();}else if(S.done){finish();}else{question();}}
+function done(ok,val){var q=S.qs[S.i];S.answered=true;S.ok=ok;S.pick=val;if(ok){S.score++;}else{S.wrong.push(q);}render();}
+function checkNum(){
+  var q=S.qs[S.i],n=document.getElementById('num');if(!n||S.answered){return;}
+  var raw=n.value.trim().replace(/\s+/g,'').replace(',','.').replace('−','-'),h=document.getElementById('hint');
+  if(!/^-?\d*\.?\d+$/.test(raw)){if(h){h.textContent='Vul een getal in, bijvoorbeeld 12,5.';}return;}
+  var dd=(raw.split('.')[1]||'').length;
+  if(q.dec!=null&&dd>q.dec){if(h){h.textContent='Rond af: '+(['geen decimalen.','één decimaal.','twee decimalen.','drie decimalen.','vier decimalen.'][q.dec]);}return;}
+  done(Math.abs(parseFloat(raw)-q.ans)<1e-9,n.value.trim());
+}
+app.addEventListener('click',function(e){
+  var b=e.target.closest('[data-act]');if(!b||b.disabled){return;}
+  var act=b.getAttribute('data-act'),v=b.getAttribute('data-v'),q=S.qs[S.i];
+  if(act==='mode'){if(v==='formules'){S.mode='formules';render();window.scrollTo(0,0);}else{start(v);}}
+  else if(act==='back'){S.mode=null;render();window.scrollTo(0,0);}
+  else if(act==='ans'){if(S.answered){return;}var i=parseInt(v,10);done(i===q.answer,i);}
+  else if(act==='check'){checkNum();}
+  else if(act==='next'){S.i++;S.answered=false;S.ok=false;S.pick=null;if(S.i>=S.qs.length){S.done=true;}render();window.scrollTo(0,0);}
+  else if(act==='retry'){start(S.mode,shuffle(S.wrong));}
+  else if(act==='again'){start(S.mode);}
+});
+app.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='num'){e.preventDefault();checkNum();}});
+render();
+})();
+</script>
+</body>
+</html>
