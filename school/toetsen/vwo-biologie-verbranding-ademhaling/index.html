@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Verbranding en ademhaling | VWO Biologie | vuurvlieg.com</title>
+<style>
+:root{--bg:#eef1f6;--card:#ffffff;--ink:#1c2333;--muted:#586177;--line:#d5dbe6;--accent:#2f5fd0;--accent-ink:#ffffff;--ok:#1a7f48;--okbg:#e2f3ea;--bad:#b83227;--badbg:#fbe6e3;--svg:#1c2333;--mbody:#c9d1df;--mface:#fbfaf3;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121722;--card:#1b2232;--ink:#e8ecf5;--muted:#9aa4ba;--line:#2e3850;--accent:#7ea2ff;--accent-ink:#0f1626;--ok:#5fd394;--okbg:#17352a;--bad:#ff8f84;--badbg:#3b1f1d;--svg:#e8ecf5;--mbody:#38425a;--mface:#e9e6d8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121722;--card:#1b2232;--ink:#e8ecf5;--muted:#9aa4ba;--line:#2e3850;--accent:#7ea2ff;--accent-ink:#0f1626;--ok:#5fd394;--okbg:#17352a;--bad:#ff8f84;--badbg:#3b1f1d;--svg:#e8ecf5;--mbody:#38425a;--mface:#e9e6d8;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:520px;margin:0 auto;padding:16px 16px 40px}
+h1{font-size:30px;line-height:1.15;margin:12px 0 4px;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:20px;line-height:1.3;margin:0 0 12px;text-wrap:balance}
+h3{font-size:16px;margin:18px 0 6px}
+p{margin:0 0 10px}
+.sub{color:var(--muted);margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.menu{display:grid;gap:10px;margin-top:14px}
+.mode{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-height:64px}
+.mode b{display:block;font-size:17px}
+.mode span{color:var(--muted);font-size:14px}
+.lbl{font-size:13px;color:var(--muted);margin-top:16px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:14px;color:var(--muted)}
+.link{background:none;border:0;padding:8px 0;color:var(--accent);font-size:14px;min-height:44px}
+a.link{display:inline-flex;align-items:center;text-decoration:none}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.opts{display:grid;gap:8px}
+.ans{min-height:48px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px;font-size:16px;text-align:left}
+.ans.c{text-align:center}
+.ans.right{background:var(--okbg);border-color:var(--ok)}
+.ans.wrong{background:var(--badbg);border-color:var(--bad)}
+.ans:disabled{cursor:default}
+.primary{width:100%;min-height:50px;margin-top:10px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:16px}
+.primary:disabled{opacity:.45;cursor:default}
+.ghost{width:100%;min-height:48px;margin-top:8px;border:1px solid var(--line);background:var(--card);border-radius:10px;font-size:15px}
+.fb{margin-top:12px;padding:12px 14px;border-radius:10px;font-size:15px}
+.fb.ok{background:var(--okbg);border:1px solid var(--ok)}
+.fb.bad{background:var(--badbg);border:1px solid var(--bad)}
+.fb b{display:block;margin-bottom:2px}
+.small{font-size:13px;color:var(--muted);margin-top:8px}
+.big{font-size:44px;font-weight:800;line-height:1.1;margin:4px 0 6px}
+.numrow{display:flex;align-items:center;gap:10px}
+.numrow input{flex:1;min-width:0;min-height:50px;font:inherit;font-size:20px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.numrow input.right{border-color:var(--ok);background:var(--okbg)}
+.numrow input.wrong{border-color:var(--bad);background:var(--badbg)}
+.unit{font-size:18px;font-weight:700}
+svg.fig{width:100%;height:auto;display:block;margin:0 0 12px;background:color-mix(in srgb,var(--bg) 55%,var(--card));border-radius:10px}
+.w{stroke:var(--svg);stroke-width:3;fill:none;stroke-linecap:round}
+.sv{stroke:var(--svg);stroke-width:2.5;fill:none;stroke-linecap:round}
+.t{fill:var(--svg);font:600 13px system-ui,sans-serif}
+.mbody{fill:var(--mbody);stroke:var(--svg);stroke-width:1.5}
+.mface{fill:var(--mface);stroke:var(--svg);stroke-width:1.2}
+.mt{stroke:#1c2333;stroke-width:1.2}
+.mn{fill:#1c2333;font:600 13px system-ui,sans-serif}
+.needle{stroke:#1c2333;stroke-width:2.2;stroke-linecap:round}
+.term{fill:#1c2333;stroke:#1c2333}
+.termr{fill:#d43a2f;stroke:#7a1c15;stroke-width:1.5}
+.lead{stroke:#d43a2f;stroke-width:5;stroke-linecap:round}
+.mat{fill:color-mix(in srgb,var(--accent) 25%,var(--card));stroke:var(--svg);stroke-width:2}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 10px}
+.tbl td,.tbl th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
+ul.pts{margin:0 0 10px;padding-left:20px}
+ul.pts li{margin:3px 0}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+(function(){
+var app=document.getElementById('app');
+var S={mode:null,qs:[],i:0,score:0,done:false,answered:false,ok:false,wrong:[],pick:null};
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function nl(x){return String(+(+x).toFixed(4)).replace('.',',');}
+function rnd(x,d){return +(+x).toFixed(d);}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function m(x){return nl(x).replace('-','−');}
+function par(x){return x<0?'('+m(x)+')':m(x);}
+function N(prompt,ans,dec,unit,explain,svg){
+  var tail=dec===0?' Rond af op gehelen.':dec===1?' Rond af op één decimaal.':dec===2?' Rond af op twee decimalen.':'';
+  return {type:'num',prompt:prompt+tail,unit:unit,ans:dec==null?rnd(ans,4):rnd(ans,dec),dec:dec,explain:explain,svg:svg||''};
+}
+function sgnb(b){return b>0?' + '+m(b):b<0?' − '+m(-b):'';}
+function Fd(a,b,xv,yv){xv=xv||'x';yv=yv||'y';var c=a===1?xv:a===-1?'−'+xv:(a<0?'−':'')+nl(Math.abs(a))+xv;return yv+' = '+c+sgnb(b);}
+function Frev(a,b,xv,yv){xv=xv||'x';yv=yv||'y';return yv+' = '+m(b)+(a<0?' − ':' + ')+(Math.abs(a)===1?'':nl(Math.abs(a)))+xv;}
+function Ff(p,q,b){if(q<0){p=-p;q=-q;}var c;if(q===1){c=p===1?'x':p===-1?'−x':(p<0?'−':'')+Math.abs(p)+'x';}else{c=(p<0?'−':'')+'('+Math.abs(p)+'/'+q+')x';}return 'y = '+c+sgnb(b);}
+function Pt(x,y){return '('+m(x)+', '+m(y)+')';}
+function uniq(arr,correct,n){var out=[],seen={};seen[correct]=1;arr.forEach(function(s){if(!seen[s]&&out.length<n){seen[s]=1;out.push(s);}});return out;}
+function qMC(p){
+  var idx=shuffle(p[1].map(function(_,i){return i;}));
+  return {type:'mc',prompt:p[0],opts:idx.map(function(i){return p[1][i];}),answer:idx.indexOf(0),explain:p[2]};
+}
+
+function mcF(prompt,correct,wrongs,explain){return qMC([prompt,[correct].concat(uniq(wrongs,correct,3)),explain]);}
+function tableHTML(){return '';}
+
+var P1=[
+ ['Waar vindt fotosynthese plaats?',['In de bladgroenkorrels, in de groene delen van planten','In de mitochondriën van een plant','In de wortels in de grond','In alle cellen van dieren'],'Bladgroenkorrels gebruiken de energie uit zonlicht om koolstofdioxide en water om te zetten in glucose.'],
+ ['Wanneer vindt fotosynthese plaats?',['Als het licht is','Alleen in het donker','Alleen ’s nachts','Altijd, ook zonder licht'],'Voor fotosynthese is lichtenergie nodig.'],
+ ['Welke stoffen heeft een plant nodig voor de fotosynthese?',['Koolstofdioxide en water','Glucose en zuurstof','Zuurstof en water','Glucose en koolstofdioxide'],'water + koolstofdioxide + energie → glucose + zuurstof.'],
+ ['Welke stoffen ontstaan bij de fotosynthese?',['Glucose en zuurstof','Koolstofdioxide en water','Water en zuurstof','Glucose en koolstofdioxide'],'Er ontstaan glucose (met veel energie) en zuurstof.'],
+ ['Wat gebeurt er met de energie bij fotosynthese?',['Energie uit zonlicht wordt vastgelegd in glucose','Energie komt vrij uit glucose','Energie verdwijnt','Energie wordt omgezet in warmte'],'Fotosynthese legt energie vast. Bij afbraak van glucose komt energie vrij.'],
+ ['Wat doet een plant met de glucose?',['Maakt er andere stoffen van, bijvoorbeeld de stoffen waaruit de plant bestaat','Ademt het uit','Giet het in de grond','Maakt er alleen zuurstof van'],'Met de energie uit glucose maakt een plant allerlei andere stoffen, waaruit de plant groeit.'],
+ ['Wat is stofwisseling?',['Het voortdurend omzetten van stoffen in andere stoffen in de cellen van een organisme','Het wisselen van stoffen tussen planten','Het eten van voedsel','Het vervoeren van bloed'],'In alle organismen vindt stofwisseling plaats. Het is nodig om te kunnen bewegen, warm te blijven, te herstellen en te groeien.'],
+ ['In welke organismen vindt stofwisseling plaats?',['In alle organismen','Alleen in planten','Alleen in dieren','Alleen in mensen'],'Stofwisseling is nodig om in leven te blijven, voor planten, dieren en mensen.'],
+ ['Waar wordt glucose afgebroken?',['In de mitochondriën','In de bladgroenkorrels','In de celkern','In de celwand'],'Mitochondriën (enkelvoud: mitochondrium) zijn de celorganellen waar glucose wordt afgebroken.'],
+ ['Wat komt voor in zowel plantaardige als dierlijke cellen?',['Mitochondriën','Bladgroenkorrels','Een celwand van cellulose','Een grote vacuole'],'Bladgroenkorrels komen alleen in planten voor, mitochondriën in planten en dieren.'],
+ ['Waar komen bladgroenkorrels voor?',['Alleen in cellen van planten (groene delen)','In cellen van dieren','In cellen van mensen','In alle levende cellen'],'Dieren en mensen hebben geen bladgroenkorrels en kunnen dus geen fotosynthese doen.'],
+ ['Hoe kun je mitochondriën bekijken?',['Met een elektronenmicroscoop, niet met een lichtmicroscoop','Met een gewone lichtmicroscoop','Met het blote oog','Met een loep'],'Mitochondriën zijn te klein voor de lichtmicroscoop.'],
+ ['Welke cellen bevatten veel mitochondriën?',['Cellen die veel energie nodig hebben, zoals spiercellen','Huidcellen','Cellen met weinig activiteit','Cellen zonder celkern'],'Meer energie nodig betekent meer glucose afbreken, dus meer mitochondriën.'],
+ ['Waarom werken de spieren bij kinderen met kapotte mitochondriën niet goed?',['Er komt te weinig energie vrij uit glucose','Er is te veel zuurstof','Er is te veel glucose','Er zijn te weinig bladgroenkorrels'],'Spieren hebben veel energie nodig en die komt uit de afbraak van glucose in de mitochondriën.'],
+ ['Waar komt de energie vandaan voor de fotosynthese van een plant?',['Uit het zonlicht','Uit de bodem','Uit het water','Uit de bladgroenkorrels zelf'],'Bladgroenkorrels gebruiken de energie uit zonlicht.'],
+ ['Welk gas ontstaat bij fotosynthese, zoals de belletjes bij waterpest in het licht?',['Zuurstof','Koolstofdioxide','Waterstof','Stikstof'],'Bij fotosynthese komt zuurstof vrij. Waterpest in het licht laat belletjes zien.'],
+ ['Hoe krijgen koraaldiertjes energie via algen?',['Algen doen fotosynthese en maken glucose, waarvan de koraaldiertjes profiteren','Koraaldiertjes doen zelf fotosynthese','Algen eten de koraaldiertjes','Algen maken kalk'],'In algen vindt fotosynthese plaats. De koraaldiertjes krijgen daardoor energie voor hun stofwisseling.'],
+ ['Waarom verwachten onderzoekers dat meer koolstofdioxide in de lucht invloed heeft op de groei van bomen?',['Koolstofdioxide is een grondstof voor fotosynthese, dus er kan meer glucose worden gemaakt','Bomen ademen koolstofdioxide in als dieren','Bomen ruiken koolstofdioxide','Het heeft geen invloed'],'Meer koolstofdioxide betekent meer grondstof voor fotosynthese, en dus meer glucose en groei.']
+];
+var P2=[
+ ['Wat is verbranding in je lichaam?',['De afbraak van glucose in cellen waarbij energie vrijkomt','Het maken van glucose','Het opnemen van voedsel','Het verbranden van vuur'],'In je lichaam is voor verbranding geen vuur nodig, wel een brandstof: glucose.'],
+ ['Wat is de brandstof van je cellen?',['Glucose','Zuurstof','Koolstofdioxide','Water'],'Cellen gebruiken glucose als brandstof.'],
+ ['Wat is de reactie van verbranding?',['glucose + zuurstof → water + koolstofdioxide + energie','water + koolstofdioxide + energie → glucose + zuurstof','glucose + water → zuurstof + energie','zuurstof + energie → glucose'],'Bij verbranding wordt zuurstof verbruikt en ontstaat koolstofdioxide. Het omgekeerde is fotosynthese.'],
+ ['Wat gebeurt er met de energie die bij verbranding vrijkomt?',['Ze wordt omgezet in beweging en warmte','Ze wordt omgezet in glucose','Ze verdwijnt','Ze wordt alleen warmte'],'De warmte geef je af aan je omgeving.'],
+ ['Wanneer vindt de meeste verbranding in je spiercellen plaats?',['Als je sport','Als je een YouTube-filmpje kijkt','Als je slaapt','Als je ademhaalt'],'Hoe groter de lichamelijke inspanning, hoe meer verbranding er plaatsvindt.'],
+ ['Wanneer vindt in cellen van planten verbranding plaats?',['Overdag en ’s nachts','Alleen overdag','Alleen ’s nachts','Nooit'],'Verbranding vindt plaats in elke levende cel, dag en nacht.'],
+ ['Wat gebeurt er als er geen verbranding meer is in een cel?',['De cel gaat dood','De cel groeit','De cel krijgt meer energie','De cel maakt zuurstof'],'Zonder verbranding is er geen energie voor de processen in de cel.'],
+ ['Waarom gaat een kaars onder een glas uit?',['De zuurstof raakt op','De koolstofdioxide raakt op','Het glas is koud','Er is te veel water'],'Voor verbranding is naast brandstof ook zuurstof nodig.'],
+ ['Wat gebeurt er in je lichaam als je meer inspanning levert?',['Je hart en longen werken harder zodat de cellen genoeg brandstof en zuurstof krijgen','Je hart staat stil','Je longen maken glucose','Je cellen stoppen'],'Ze voeren ook water en koolstofdioxide af uit de cellen.'],
+ ['Wat zijn warmbloedige dieren?',['Dieren met een constante lichaamstemperatuur','Dieren met een wisselende lichaamstemperatuur','Dieren die in warme landen leven','Alle dieren'],'Alleen vogels en zoogdieren zijn warmbloedig.'],
+ ['Wat zijn koudbloedige dieren?',['Dieren waarvan de lichaamstemperatuur ongeveer gelijk is aan de omgeving','Dieren met altijd koud bloed','Dieren in koude landen','Dieren in de winter'],'Zo kunnen koudbloedige dieren bij kou weinig verbranden en niet erg actief zijn.'],
+ ['Welke dieren zijn warmbloedig?',['Vogels en zoogdieren','Reptielen en amfibieën','Vissen en reptielen','Insecten'],'Reptielen, amfibieën en vissen zijn koudbloedig.'],
+ ['Hoe hangt de verbranding van een koudbloedig dier af van de omgevingstemperatuur?',['Hoe hoger de temperatuur, hoe meer verbranding','Hoe hoger de temperatuur, hoe minder verbranding','Er is geen verband','Alleen bij kou is er verbranding'],'Bij kou is er weinig verbranding en weinig energie beschikbaar.'],
+ ['Waarom kan Nathan een hagedis vroeg in de ochtend gemakkelijk pakken?',['Het is nog koud, dus de hagedis heeft weinig verbranding en weinig energie en is niet actief','Hagedissen slapen altijd','Hagedissen zijn warmbloedig','De hagedis heeft honger'],'Hagedissen zijn koudbloedig en bij lage temperatuur niet erg actief.'],
+ ['Waarom hebben warmbloedige dieren in de winter meer voedsel nodig?',['Er is extra verbranding om de lichaamstemperatuur op peil te houden','Ze verbranden in de winter minder','Ze slapen meer','Voedsel is dan goedkoper'],'Voor die extra verbranding is meer glucose nodig, dus meer voedsel.'],
+ ['Wat is isolatie bij warmbloedige dieren?',['Een vetlaag en een vacht of verenpak om warmteverlies te beperken','Een dikke huid van steen','Een holle plek','Meer bloed'],'Zoogdieren hebben een vetlaag en haren, vogels een vetlaag en een dik verenpak.'],
+ ['Wat gebeurt er tijdens de winterslaap?',['De lichaamstemperatuur daalt, de stofwisseling vertraagt en er is weinig energie en zuurstof nodig','De lichaamstemperatuur stijgt','Het dier eet extra veel','Het dier verbrandt meer glucose'],'Sommige zoogdieren (egels en vleermuizen) houden een winterslaap, en ook veel koudbloedige dieren.'],
+ ['Wat is vogeltrek?',['Vogels vliegen in de herfst naar warmere streken','Vogels vliegen naar koude streken','Vogels slapen in de winter','Vogels bouwen een nest'],'Ook zoogdieren zoals grijze walvissen trekken weg naar warmere wateren.'],
+ ['Een muis en een kikker liggen bij 5 °C te slapen. Wie heeft de hoogste lichaamstemperatuur?',['De muis','De kikker','Beide hebben dezelfde','Geen van beide'],'De muis is warmbloedig, de kikker koudbloedig en heeft ongeveer 5 °C.'],
+ ['Een kikker zit bij 5 °C en een andere bij 20 °C. Bij welke vindt de meeste verbranding plaats?',['Bij 20 °C','Bij 5 °C','Bij beide gelijk','Bij geen van beide'],'Bij een koudbloedig dier geldt: hogere temperatuur, meer verbranding.'],
+ ['Waarom klopt het hart tijdens een marathon sneller dan in rust?',['De spieren verbranden meer glucose en hebben meer zuurstof en brandstof nodig','Het hart heeft minder werk','De ademhaling is trager','Er is minder bloed'],'Het bloed brengt zuurstof en glucose naar de spieren en voert koolstofdioxide af.'],
+ ['Waarom gebruiken marathonlopers gels met veel glucose?',['Glucose is brandstof voor de verbranding in de spieren','Glucose geeft zuurstof','Glucose koelt het lichaam','Glucose verwijdert koolstofdioxide'],'Zonder genoeg brandstof zou de energie opraken.']
+];
+var P3=[
+ ['Wat is de weg van de lucht bij inademen?',['Neusholte, keelholte, strottenhoofd, luchtpijp, bronchiën, luchtpijptakjes, longblaasjes','Mondholte, luchtpijp, keelholte, long','Keelholte, neusholte, luchtpijp, bronchiën','Longblaasjes, luchtpijptakjes, luchtpijp'],'Via de neusholte of mondholte naar de keelholte, langs het strottenhoofd de luchtpijp in, dan de twee bronchiën, de luchtpijptakjes en de longblaasjes.'],
+ ['In hoeveel bronchiën vertakt de luchtpijp zich?',['Twee','Eén','Vier','Tien'],'Eén bronchus gaat naar elke long.'],
+ ['Waar zitten trosjes longblaasjes?',['Aan het einde van de luchtpijptakjes','Aan het begin van de luchtpijp','In de keelholte','In de bronchiën'],'Luchtpijptakjes zijn de kleinste vertakkingen.'],
+ ['Wat is het middenrif?',['Een stevig, gespierd vlies dat de romp verdeelt in borstholte en buikholte','Een bot in de borst','Een deel van de long','Een klep in de keel'],'Het middenrif ligt onder de longen en kan omhoog en omlaag bewegen.'],
+ ['Wat doet het neusslijmvlies met de lucht?',['Maakt de lucht vochtig, warmt de lucht op en zuivert de lucht','Maakt de lucht droog','Koelt de lucht af','Vervuilt de lucht'],'Slijm maakt de neusholte vochtig en bloedvaatjes verwarmen het slijmvlies en de lucht.'],
+ ['Wat doen de neusharen?',['Ze houden de grote stofdeeltjes tegen','Ze ruiken geuren','Ze verplaatsen slijm','Ze verwarmen lucht'],'Kleine stofdeeltjes en ziekteverwekkers blijven plakken aan het neusslijmvlies.'],
+ ['Wat doen trilharen?',['Ze verplaatsen het slijm met stofdeeltjes naar de keelholte, waar het wordt ingeslikt','Ze houden grote stofdeeltjes tegen','Ze verwarmen de lucht','Ze maken slijm'],'Ze zitten op cellen van het slijmvlies van neus, luchtpijp en bronchiën.'],
+ ['Wat zit boven in de neusholte?',['Het reukzintuig','Het strotklepje','De huig','De stembanden'],'Het keurt de binnenstromende lucht en waarschuwt bij stinkende gassen.'],
+ ['Waarom is ademen door de neus gezonder dan door de mond?',['De lucht wordt beter gezuiverd, verwarmd en vochtig gemaakt','Je hebt dan meer zuurstof','Je mond is vuiler','Het gaat sneller'],'Bij mondademhaling kan het slijmvlies in de longen beschadigd raken.'],
+ ['Waarom wordt aan aardgas een geurstof toegevoegd?',['Zodat je een gaslek kunt ruiken','Zodat het goed smaakt','Zodat het beter brandt','Zodat het minder giftig is'],'Aardgas is reukloos, en door de geurstof valt het op.'],
+ ['Wat doet het strotklepje bij slikken?',['Sluit de luchtpijp af','Sluit de neusholte af','Sluit de slokdarm af','Opent de longen'],'Het strotklepje zorgt dat voedsel niet in de luchtpijp terechtkomt.'],
+ ['Wat doet de huig bij slikken?',['Sluit de neusholte af','Sluit de luchtpijp af','Sluit de slokdarm af','Maakt slijm'],'Het voedsel kan dan van de mondholte naar de slokdarm gaan.'],
+ ['Wat gebeurt er bij ademhalen met de slokdarm en de luchtpijp?',['Beide zijn open, maar de slokdarm ligt erachter','Alleen de slokdarm is open','Alleen de luchtpijp is open','Beide zijn dicht'],'De lucht kan van de neusholte via de luchtpijp naar de longen stromen en weer terug.'],
+ ['Waarom verslik je je soms als je in de lach schiet?',['Het strotklepje en de huig sluiten niet goed','De luchtpijp is te smal','De slokdarm is dicht','De tong zit in de weg'],'Voedsel of drank komt dan in de luchtpijp of neusholte terecht. Hoesten helpt het weer weg te krijgen.'],
+ ['Waarvan is de adamsappel te zien?',['Het strottenhoofd','De luchtpijp','De slokdarm','De stembanden zelf'],'In het strottenhoofd liggen je stembanden.'],
+ ['Waardoor staat de luchtpijp altijd open?',['De hoefijzervormige kraakbeenringen in de wand','De spiertjes in de wand','De slijmlaag','De trilharen'],'De wanden van de kleinste luchtpijptakjes hebben geen kraakbeenringen maar spiertjes.'],
+ ['Waar ligt de slokdarm ten opzichte van de luchtpijp?',['Achter de luchtpijp','Voor de luchtpijp','Naast de luchtpijp in de long','In de luchtpijp'],'Op de tekening is de slokdarm een zachte buis met een deel van de luchtpijp ernaast.'],
+ ['Hoe groot is het oppervlak van alle longblaasjes samen?',['70 tot 100 m², ongeveer anderhalf klaslokaal','1 m²','5 m²','1000 m²'],'Een groot oppervlak geeft veel ruimte voor gaswisseling.'],
+ ['Wat zijn longhaarvaten?',['Kleine bloedvaatjes die de longblaasjes omgeven','Haren in de long','Takjes van de luchtpijp','Spiertjes'],'De wanden van longhaarvaten en longblaasjes zijn erg dun.'],
+ ['Wat gebeurt er in de longblaasjes?',['Zuurstof gaat naar het bloed en koolstofdioxide gaat uit het bloed','Glucose wordt gemaakt','Lucht wordt gezuiverd','Slijm wordt gemaakt'],'Daardoor kunnen zuurstof en koolstofdioxide door de dunne wanden heen.'],
+ ['Hoe is bloed met veel zuurstof getekend?',['Rood','Blauw','Groen','Geel'],'Bloed met een laag zuurstofgehalte is blauwgekleurd.']
+];
+var BEGR=[
+ ['Fotosynthese','Het proces in bladgroenkorrels waarbij met lichtenergie koolstofdioxide en water worden omgezet in glucose en zuurstof.'],
+ ['Stofwisseling','Het voortdurend omzetten van stoffen in andere stoffen in de cellen van alle organismen.'],
+ ['Mitochondriën','Celorganellen waarin glucose wordt afgebroken en energie vrijkomt.'],
+ ['Bladgroenkorrels','Celorganellen in groene delen van planten waarin fotosynthese plaatsvindt.'],
+ ['Verbranding','De afbraak van glucose in cellen waarbij zuurstof wordt verbruikt en energie, water en koolstofdioxide ontstaan.'],
+ ['Brandstof','De stof die wordt verbrand om energie vrij te maken, in je cellen glucose.'],
+ ['Warmbloedig','Een dier met een constante lichaamstemperatuur, zoals vogels en zoogdieren.'],
+ ['Koudbloedig','Een dier waarvan de lichaamstemperatuur ongeveer gelijk is aan die van de omgeving.'],
+ ['Isolatie','Een vetlaag, vacht of verenpak waardoor een warmbloedig dier minder warmte verliest.'],
+ ['Winterslaap','Een toestand waarbij de lichaamstemperatuur daalt en de stofwisseling vertraagt.'],
+ ['Middenrif','Een gespierd vlies onder de longen dat borstholte en buikholte scheidt.'],
+ ['Neusslijmvlies','Slijmvlies in de neusholte dat de lucht vochtig maakt, verwarmt en zuivert.'],
+ ['Trilharen','Haartjes die het slijm met stofdeeltjes naar de keelholte verplaatsen.'],
+ ['Strotklepje','Klepje dat bij slikken de luchtpijp afsluit.'],
+ ['Huig','Deel dat bij slikken de neusholte afsluit.'],
+ ['Longblaasjes','Trosjes aan het eind van de luchtpijptakjes waar zuurstof en koolstofdioxide worden uitgewisseld met het bloed.'],
+ ['Longhaarvaten','Kleine bloedvaatjes rond de longblaasjes.']
+];
+function qBegr(){
+  var b=pick(BEGR),others=BEGR.filter(function(x){return x!==b;});
+  if(Math.random()<0.5){return mcF('Welk begrip hoort bij deze omschrijving: "'+b[1]+'"?',b[0],shuffle(others).slice(0,3).map(function(x){return x[0];}),b[0]+': '+b[1]);}
+  return mcF('Wat betekent het begrip "'+b[0]+'"?',b[1],shuffle(others).slice(0,3).map(function(x){return x[1];}),b[0]+': '+b[1]);
+}
+var FV=[
+ ['Het proces vindt plaats in bladgroenkorrels.','Fotosynthese'],
+ ['Er wordt glucose gemaakt.','Fotosynthese'],
+ ['Er komt zuurstof vrij.','Fotosynthese'],
+ ['Er is lichtenergie nodig.','Fotosynthese'],
+ ['Koolstofdioxide wordt verbruikt.','Fotosynthese'],
+ ['Energie wordt vastgelegd.','Fotosynthese'],
+ ['Het proces vindt plaats in mitochondriën.','Verbranding'],
+ ['Glucose wordt verbruikt.','Verbranding'],
+ ['Zuurstof wordt verbruikt.','Verbranding'],
+ ['Er ontstaat koolstofdioxide.','Verbranding'],
+ ['Het vindt plaats dag en nacht.','Verbranding'],
+ ['Het proces vindt plaats in planten, dieren en mensen.','Verbranding'],
+ ['Energie komt vrij.','Verbranding']
+];
+function qFV(){var w=pick(FV),o=w[1]==='Fotosynthese'?'Verbranding':'Fotosynthese';
+  return mcF('Fotosynthese of verbranding? '+w[0],w[1],[o],w[1]==='Fotosynthese'?'Dit hoort bij fotosynthese: water + koolstofdioxide + energie → glucose + zuurstof.':'Dit hoort bij verbranding: glucose + zuurstof → water + koolstofdioxide + energie.');}
+var WK=[['de mens','Warmbloedig'],['de egel','Warmbloedig'],['de ooievaar','Warmbloedig'],['de grijze walvis','Warmbloedig'],['de pinguïn','Warmbloedig'],['de zeehond','Warmbloedig'],['de ijsbeer','Warmbloedig'],['de muis','Warmbloedig'],['de hagedis','Koudbloedig'],['de kikker','Koudbloedig'],['de schildpad','Koudbloedig'],['de slang','Koudbloedig'],['de salamander','Koudbloedig'],['de goudvis','Koudbloedig']];
+function qWK(){var w=pick(WK),o=w[1]==='Warmbloedig'?'Koudbloedig':'Warmbloedig';
+  return mcF('Is '+w[0]+' warmbloedig of koudbloedig?',w[1],[o],w[1]==='Warmbloedig'?'Alleen vogels en zoogdieren zijn warmbloedig.':'Reptielen, amfibieën en vissen zijn koudbloedig.');}
+var DEL=[['neusholte','Maakt de lucht vochtig, warmt op en zuivert'],['keelholte','Hier gaan lucht en voedsel allebei door'],['strotklepje','Sluit bij slikken de luchtpijp af'],['huig','Sluit bij slikken de neusholte af'],['strottenhoofd','Hier liggen de stembanden'],['luchtpijp','Holle buis met kraakbeenringen'],['bronchiën','Twee vertakkingen, één naar elke long'],['longblaasjes','Zuurstof en koolstofdioxide uitwisselen met het bloed'],['middenrif','Gespierd vlies tussen borstholte en buikholte'],['trilharen','Slijm met stofdeeltjes naar de keelholte verplaatsen']];
+function qDel(){var w=pick(DEL),o=DEL.filter(function(x){return x!==w;}).map(function(x){return x[1];});
+  return mcF('Wat is de functie of eigenschap van: '+w[0]+'?',w[1],shuffle(o).slice(0,3),w[0]+': '+w[1]+'.');}
+var PAD=['neusholte','keelholte','strottenhoofd','luchtpijp','bronchiën','luchtpijptakjes','longblaasjes'];
+function qPad(){
+  var ui=Math.random()<0.5,seq=ui?PAD.slice().reverse():PAD.slice();
+  var txt=function(a){return a.join(' → ');};
+  var w1=seq.slice();var t=w1[2];w1[2]=w1[3];w1[3]=t;
+  var w2=seq.slice();t=w2[4];w2[4]=w2[5];w2[5]=t;
+  var w3=seq.slice();t=w3[0];w3[0]=w3[1];w3[1]=t;
+  return mcF('Wat is de juiste volgorde als je '+(ui?'uitademt (begin bij de longblaasjes)':'inademt (begin bij de neusholte)')+'?',txt(seq),[txt(w1),txt(w2),txt(w3)],'Inademen: '+txt(PAD)+'. Uitademen is de omgekeerde weg.');
+}
+P3.push(
+ ['Waarom ligt het strottenhoofd bij mensen lager dan bij andere primaten?',['Zo is de keelholte langer en kun je klanken vormen en spreken','Zo kun je beter ademhalen','Zo kun je beter slikken','Zo is het minder gevaarlijk'],'Een nadeel van de lange keelholte is dat voedsel en lucht elkaars route kruisen, dus je kunt je verslikken.'],
+ ['Wat gebeurt er in de puberteit met de stem van jongens?',['Het strottenhoofd groeit, de stembanden worden langer en dikker en de stem wordt lager','Het strottenhoofd wordt kleiner','De stembanden verdwijnen','De longen worden kleiner'],'Het uitstekende deel van het strottenhoofd is de adamsappel, die bij vrouwen minder zichtbaar is.'],
+ ['Waarom verkort de keelholte tijdens het slikken (strottenhoofd gaat omhoog)?',['Zo komt het voedsel snel door de keelholte en de kans op verslikken wordt kleiner','Zo kun je harder praten','Zo gaat er meer lucht door','Zo wordt het voedsel warmer'],'Het strotklepje sluit de luchtpijp, en de adamsappel beweegt tijdens het slikken op en neer.'],
+ ['Waarom heeft iemand met taaislijmziekte vaker longontsteking?',['De trilharen kunnen het dikke slijm niet goed verwijderen, dus ziekteverwekkers blijven achter','Het slijm is te dun','De longblaasjes zijn te klein','De luchtpijp is te breed'],'Daarom heeft zo iemand ook vaak last van een benauwd gevoel door taai slijm in de luchtwegen.'],
+ ['Waarom kunnen mannen gemiddeld meer longblaasjesoppervlak hebben dan vrouwen?',['Mannen hebben gemiddeld grotere longen','Mannen hebben meer vet','Mannen ademen sneller','Mannen hebben meer luchtpijpen'],'Een groter longvolume betekent een groter totaaloppervlak van de longblaasjes.']
+);
+var P4=[
+ ['Wat is gaswisseling?',['De opname van zuurstof en afgifte van koolstofdioxide via de longblaasjes','Het ruilen van gassen in de luchtpijp','Het verwarmen van lucht','Het zuiveren van lucht'],'Door de dunne wanden en het grote oppervlak van de longblaasjes verloopt gaswisseling snel.'],
+ ['Wat gebeurt er met zuurstof in de longblaasjes?',['Het gaat van de lucht in de longblaasjes naar het bloed in de longhaarvaten','Het gaat uit het bloed naar de lucht','Het wordt verbrand','Het wordt in de longen opgeslagen'],'Het bloed vervoert de zuurstof naar de cellen, waar het wordt gebruikt voor verbranding van glucose.'],
+ ['Wat gebeurt er met koolstofdioxide in de longblaasjes?',['Het gaat uit het bloed naar de lucht in de longblaasjes','Het gaat uit de lucht naar het bloed','Het wordt omgezet in zuurstof','Het blijft in de longen'],'Als je uitademt, geef je het koolstofdioxide af aan je omgeving, samen met water en warmte.'],
+ ['Hoe is het bloed dat naar de longblaasjes toestroomt?',['Weinig zuurstof en veel koolstofdioxide','Veel zuurstof en weinig koolstofdioxide','Veel zuurstof en veel koolstofdioxide','Weinig van beide'],'Het komt van de cellen, die zuurstof hebben gebruikt en koolstofdioxide hebben gemaakt.'],
+ ['Hoe is het bloed dat van de longblaasjes wegstroomt?',['Veel zuurstof en weinig koolstofdioxide','Weinig zuurstof en veel koolstofdioxide','Veel van beide','Weinig van beide'],'Dit bloed gaat naar de cellen van je lichaam.'],
+ ['Hoe is ingeademde lucht, vergeleken met uitgeademde lucht?',['Meer zuurstof en minder koolstofdioxide','Minder zuurstof en meer koolstofdioxide','Meer zuurstof en meer koolstofdioxide','Precies hetzelfde'],'Uitgeademde lucht bevat ook meer waterdamp. Het percentage stikstof blijft vrijwel gelijk.'],
+ ['Hoe verandert de samenstelling van de lucht in een klaslokaal met gesloten ramen tijdens de les?',['Zuurstof neemt af en koolstofdioxide neemt toe','Zuurstof neemt toe','Koolstofdioxide neemt af','Stikstof neemt sterk toe'],'Leerlingen ademen zuurstof in en koolstofdioxide uit.'],
+ ['Welke spieren zijn ademhalingsspieren?',['Het middenrif, de buikspieren, de tussenribspieren en (bij diep ademhalen) de spieren bij het sleutelbeen','Alleen het middenrif','Alleen de spieren van de armen','De hartspier'],'Voor ademhaling gebruik je deze spieren.'],
+ ['Wat gebeurt er bij een inademing met borstademhaling?',['De tussenribspieren trekken samen, ribben en borstbeen gaan omhoog, de borstholte wordt groter en lucht stroomt naar binnen','Het middenrif gaat omhoog','De ribben gaan omlaag','De longen worden kleiner'],'De longen worden uitgerekt, waardoor er lucht naar binnen stroomt.'],
+ ['Wat gebeurt er bij een uitademing met borstademhaling?',['De tussenribspieren ontspannen, ribben en borstbeen gaan omlaag, de borstholte wordt kleiner en lucht wordt naar buiten geperst','De ribben gaan omhoog','Het middenrif trekt samen','De borstholte wordt groter'],'Door de zwaartekracht bewegen de ribben omlaag.'],
+ ['Wat gebeurt er bij een inademing met buikademhaling?',['Het middenrif trekt samen en gaat omlaag, de borstholte wordt groter, de buikwand gaat naar voren','Het middenrif ontspant en gaat omhoog','De ribben gaan omlaag','De longen worden kleiner'],'De organen in de buikholte worden weggedrukt en duwen de buikwand naar voren.'],
+ ['Wat gebeurt er bij een uitademing met buikademhaling?',['Het middenrif ontspant en gaat omhoog, de buikwand gaat terug en de borstholte wordt kleiner','Het middenrif trekt samen','De buikwand gaat naar voren','De borstholte wordt groter'],'Daardoor worden de longen kleiner en stroomt er lucht naar buiten.'],
+ ['Welke manier van ademhalen gebruik je bij rustig ademhalen?',['Zowel borstademhaling als buikademhaling','Alleen borstademhaling','Alleen buikademhaling','Geen van beide'],'Bij gewone, rustige ademhaling vindt beide plaats.'],
+ ['Hoe zitten de ribben vast aan de wervelkolom en het borstbeen?',['Aan de wervelkolom met gewrichten, aan het borstbeen met kraakbeen','Beide met kraakbeen','Beide met gewrichten','Ze zitten niet vast'],'Door deze verbindingen kunnen de ribben en het borstbeen bewegen.'],
+ ['Wat is de klaplong?',['Een long die inzakt doordat er een opening in het borstvlies is gekomen','Een ontsteking van de longblaasjes','Een verstopte luchtpijp','Een slaapstoornis'],'Tussen longvlies en borstvlies zit vloeistof met onderdruk, waardoor de longen tegen de borstkas aan blijven zitten.'],
+ ['Waarom krijgt iemand met een klaplong het benauwd?',['De long zit niet meer tegen de borstkas aan en kan niet meer goed mee uitzetten','De luchtpijp is dicht','Er is te veel zuurstof','De longblaasjes zijn te groot'],'Er zit lucht tussen de twee vliezen.'],
+ ['Wat gebeurt er bij slaapapneu?',['Tijdens het slapen wordt de luchtpijp afgesloten door de tong, de huig of de weke delen in de keel','De longblaasjes verdwijnen','De ribben bewegen niet','Het hart stopt'],'Het afsluiten kan tien seconden tot meer dan een minuut duren, waardoor je niet in diepe slaap komt.'],
+ ['Wat is het gevolg van slaapapneu overdag?',['Slaperig en vermoeid, slecht concentreren, vergeetachtig','Extra energie','Een sneller hart','Een betere conditie'],'Je hebt een structureel slaaptekort.']
+];
+var P5=[
+ ['Wat is het belangrijkste wat je zelf kunt doen om je luchtwegen gezond te houden?',['Niet roken','Meer snoepen','Minder bewegen','Altijd door de mond ademen'],'In tabaksrook zitten duizenden schadelijke stoffen, waarvan minstens veertig kankerverwekkend zijn.'],
+ ['Wat doet teer uit sigarettenrook?',['Het beschadigt de binnenkant van de luchtwegen','Het maakt de longen schoon','Het versterkt het slijmvlies','Het maakt de longblaasjes groter'],'Ook de e-sigaret en de waterpijp zijn schadelijk voor de longen.'],
+ ['Waarom moet een roker vaker hoesten?',['Door teer worden de trilharen beschadigd en kunnen ze het slijm minder goed verplaatsen','Rook voedt de longen','Teer maakt slijm dunner','Rook maakt de luchtwegen groter'],'Teer kan niet door de wand van de longblaasjes en blijft daar achter, wat de gaswisseling vermindert.'],
+ ['Wat is het effect van roken op de conditie?',['Beschadigde longen nemen minder zuurstof op, dus je kunt minder inspanning leveren','Je conditie wordt beter','Er verandert niets','Je kunt meer inspanning leveren'],'Roken verlaagt dus je conditie.'],
+ ['Hoe worden je longen sterker?',['Door sporten, zingen of een blaasinstrument bespelen','Door stilzitten','Door roken','Door door je mond te ademen'],'Je ademhalingsspieren worden sterker en de longinhoud wordt groter.'],
+ ['Wat is smog?',['Luchtvervuiling die vooral bestaat uit fijnstof','Mist van waterdamp','Rook van een kampvuur','Een gas uit planten'],'De kans op smog is groter bij weinig wind, dan wordt het fijnstof niet goed afgevoerd.'],
+ ['Wat kun je beter doen bij veel smog?',['Niet buiten sporten, of ’s ochtends vroeg of ’s avonds laat buiten actief zijn','Hard hardlopen','Je raam wijd open zetten','Meer roken'],'Dan is de lucht meestal schoner.'],
+ ['Waarom is ventileren in een klaslokaal belangrijk?',['Door ventilatie wordt ’oude’ lucht vervangen door verse lucht, zodat koolstofdioxide niet oploopt','Het maakt het warmer','Het maakt het lokaal stiller','Het maakt het droger'],'Te weinig frisse lucht geeft concentratieverlies, hoofdpijn en vermoeidheid.'],
+ ['Wat is hooikoorts?',['De meest voorkomende vorm van allergie, voor stuifmeel van bepaalde planten','Een infectieziekte door bacteriën','Een chronische ontsteking door roken','Een erfelijke longziekte'],'Het slijmvlies reageert op pollen met jeuk, branderigheid, niezen en soms zwelling.'],
+ ['Wat is een allergie?',['Overgevoeligheid voor bepaalde stoffen','Een besmetting met bacteriën','Een tekort aan zuurstof','Een erfelijke afwijking van de longen'],'Hooikoorts is een voorbeeld van een allergie.'],
+ ['Bij welk weer hebben hooikoortspatiënten de meeste last?',['Zonnig en droog met wind','Regen en windstil','Bewolkt en koud','Mist'],'Bij droog en winderig weer waait er veel stuifmeel in de lucht, terwijl regen het stuifmeel naar beneden spoelt.'],
+ ['Wat is astma?',['Een chronische longziekte met aanvallen van benauwdheid','Een ziekte die na een tijd vanzelf overgaat','Een allergie voor stuifmeel','Een infectie van de longblaasjes'],'Een astma-aanval wordt uitgelokt door prikkels zoals stoffen in de lucht of stress.'],
+ ['Wat gebeurt er in de luchtwegen bij een astma-aanval?',['De spiertjes in de wand van de luchtpijptakjes trekken samen en de luchtwegen worden nauwer','De luchtpijp valt dicht door kraakbeen','De longblaasjes verdwijnen','Er komt meer lucht binnen'],'Daardoor gaat het ademhalen moeilijker en voel je je benauwd.'],
+ ['Wat is COPD?',['Een chronische ontsteking van de luchtwegen die vooral door roken wordt veroorzaakt','Een allergie voor stuifmeel','Een tijdelijke ontsteking','Een ziekte van het hart'],'Soms is ook een erfelijke ziekte de oorzaak.'],
+ ['Wat zijn klachten van COPD?',['Kortademig, veel hoesten, soms slijm opgeven, traplopen wordt moeilijk','Jeukende ogen en niezen','Plotselinge benauwdheid door spanning','Alleen een droge keel'],'Het slijmvlies is opgezwollen en maakt meer slijm, vooral de fijnste luchtpijptakjes raken verstopt.'],
+ ['Wat is longemfyseem?',['Een chronische ziekte waarbij steeds meer longblaasjes stukgaan','Een ontsteking van het slijmvlies','Een allergie','Een klaplong'],'Beschadigde longblaasjes herstellen niet meer, het is dus niet te genezen.'],
+ ['Waarom is iemand met longemfyseem sneller buiten adem?',['Er zijn minder longblaasjes en minder oppervlak, dus er wordt minder zuurstof opgenomen','De luchtpijp is te groot','Het slijm is te dun','De trilharen zijn te sterk'],'Vaker ademhalen helpt nauwelijks, omdat het gaswisselingsoppervlak te klein is.'],
+ ['Waarom is ambrosia lastig voor mensen met hooikoorts?',['Het verlengt het hooikoortsseizoen doordat het later bloeit (tot en met oktober)','Het bloeit alleen in het voorjaar','Het groeit alleen in de zee','Het maakt geen stuifmeel'],'Daarom roept men op de plant te verwijderen, met een mondkapje en veiligheidsbril, in de bloeiperiode.']
+];
+var P6=[
+ ['Hoe ademen eencellige organismen zoals amoeben?',['Via het celmembraan, het oppervlak is groot genoeg','Via kieuwen','Via longen','Via tracheeën'],'Eencelligen hebben dan ook geen speciale ademhalingsorganen.'],
+ ['Waarom hebben meercellige dieren ademhalingsorganen nodig?',['Het lichaamsoppervlak is niet groot genoeg om voldoende gassen uit te wisselen, en de huid is vaak ondoorlaatbaar','Ze zijn koudbloedig','Ze hebben geen cellen','Ze leven in het water'],'Voorbeelden: tracheeën, kieuwen en longen.'],
+ ['Wat hebben insecten als ademhalingsorgaan?',['Tracheeën, sterk vertakte buisjes','Kieuwen','Longen met longblaasjes','Luchtzakken'],'Via openingen, de stigma’s, komt lucht in het tracheeënstelsel.'],
+ ['Wat zijn stigma’s?',['Openingen waardoor lucht in het tracheeënstelsel van een insect komt','Delen van de kieuwen','Luchtzakken van vogels','Spieren van de borstkas'],'De kleine vertakkingen eindigen overal in het lichaam.'],
+ ['Hoe wordt de lucht in de tracheeën bij veel insecten ververst?',['Het achterlijf maakt pompende bewegingen','Via de kieuwdeksels','Via een middenrif','Via de huig'],'De stigma’s zitten vooral in het achterlijf.'],
+ ['Waarmee halen vissen adem?',['Kieuwen, vlak achter de kop in de kieuwholten','Longen','Tracheeën','Luchtzakken'],'Ze nemen water in hun bek en laten het langs de kieuwen naar buiten stromen.'],
+ ['Hoe is een kieuw opgebouwd?',['Kieuwboog met kieuwplaatjes en daarop dunne kieuwlamellen met een netwerk van bloedvaten','Een kieuwboog met longblaasjes','Een trachee met stigma’s','Een luchtzak met neusopeningen'],'Het oppervlak van alle kieuwlamellen samen is groot, waardoor de gaswisseling snel verloopt.'],
+ ['Wat is het tegenstroomprincipe bij kieuwen?',['Bloed en water stromen in tegengestelde richting, zodat de uitwisseling beter gaat','Bloed en water stromen in dezelfde richting','Alleen het water stroomt','Het bloed stroomt niet'],'Dit komt op allerlei plaatsen voor waar stoffen of warmte worden uitgewisseld.'],
+ ['Waarmee ademen volwassen amfibieën, reptielen, vogels en zoogdieren?',['Met longen','Met kieuwen','Met tracheeën','Met het celmembraan'],'Ook walvissen en dolfijnen ademen met longen en moeten naar het wateroppervlak.'],
+ ['Wat is een verschil tussen de longen van vogels en die van zoogdieren?',['Vogels hebben geen longblaasjes maar luchtzakken die aan de longen vastzitten','Vogels hebben kieuwen','Vogels hebben stigma’s','Vogels hebben groter longen'],'De longen van vogels zijn kleiner, en een deel van de luchtzakken ligt aan de voorkant, een deel aan de achterkant van de longen.'],
+ ['Waar zitten de neusopeningen van een vogel?',['Aan de bovenkant van de snavel','In de keel','Bij de ogen','Onder de staart'],'Daarachter ligt de neuskamer, een soort neusholte.'],
+ ['Waarom moeten walvissen en dolfijnen naar het wateroppervlak?',['Ze ademen met longen en moeten lucht inademen','Ze hebben kieuwen nodig','Ze moeten glucose maken','Ze moeten warm worden'],'Een dolfijn ademt door het blaasgat, dat onder water gesloten is.']
+];
+var DIER=[['de vis','kieuwen'],['de rups of de vlinder','tracheeën'],['de kever','tracheeën'],['de valk','longen met luchtzakken'],['de walvis','longen'],['de kikker (volwassen)','longen'],['de amoebe','het celmembraan'],['de mens','longen met longblaasjes'],['de forel','kieuwen'],['de mier','tracheeën']];
+function qDier(){var w=pick(DIER),all=['kieuwen','tracheeën','longen','longen met luchtzakken','het celmembraan','longen met longblaasjes'].filter(function(x){return x!==w[1];});
+  return mcF('Hoe ademt '+w[0]+'?',w[1],shuffle(all).slice(0,3),w[0]+': '+w[1]+'.');}
+var ZK=[['Chronische ontsteking van de luchtwegen, vooral door roken, met kortademigheid en hoesten.','COPD'],['Plotselinge benauwdheid doordat spiertjes in de luchtpijptakjes samentrekken.','Astma'],['Overgevoeligheid voor stuifmeel, met niezen en jeukende ogen.','Hooikoorts'],['Chronische ziekte waarbij de tussenwanden van de longblaasjes verdwijnen.','Longemfyseem'],['Een long zakt in doordat er lucht tussen longvlies en borstvlies komt.','Klaplong'],['Het afsluiten van de luchtpijp tijdens het slapen door tong, huig of weke delen.','Slaapapneu']];
+function qZK(){var w=pick(ZK),o=ZK.filter(function(x){return x!==w;}).map(function(x){return x[1];});
+  return mcF('Welke aandoening hoort hierbij? '+w[0],w[1],shuffle(o).slice(0,3),w[1]+': '+w[0]);}
+var ADEM=[['borstademhaling','de ribben bewegen omhoog en de borstholte wordt groter'],['buikademhaling','het middenrif trekt samen en gaat omlaag'],['borstademhaling','de tussenribspieren trekken samen'],['buikademhaling','de buikwand beweegt naar voren en het middenrif zakt']];
+function qAdem(){var w=pick(ADEM),o=w[0]==='borstademhaling'?'buikademhaling':'borstademhaling';
+  return mcF('Bij welke manier van ademhalen hoort dit bij inademen? '+w[1].charAt(0).toUpperCase()+w[1].slice(1)+'.',w[0],[o],'Borstademhaling: ribben en borstbeen bewegen (tussenribspieren). Buikademhaling: het middenrif en de buikwand bewegen.');}
+BEGR.push(
+ ['Gaswisseling','De opname van zuurstof en afgifte van koolstofdioxide via de longblaasjes.'],
+ ['Ademhalingsspieren','Het middenrif, de buikspieren, de tussenribspieren en bij diep ademhalen de spieren bij het sleutelbeen.'],
+ ['Borstademhaling','Ademhalen waarbij de ribben en het borstbeen bewegen.'],
+ ['Buikademhaling','Ademhalen waarbij het middenrif en de buikwand bewegen.'],
+ ['Hooikoorts','De meest voorkomende vorm van allergie, voor stuifmeel van planten.'],
+ ['Astma','Een chronische longziekte met aanvallen waarbij spiertjes in de luchtpijptakjes samentrekken.'],
+ ['COPD','Een chronische ontsteking van de luchtwegen die vooral door roken wordt veroorzaakt.'],
+ ['Tracheeën','Sterk vertakte buisjes waarmee insecten ademen.'],
+ ['Kieuwen','Ademhalingsorganen van vissen waar bloed en water in tegengestelde richting stromen.'],
+ ['Tegenstroomprincipe','Twee stromen in tegengestelde richting, waardoor stoffen beter worden uitgewisseld.'],
+ ['Luchtzakken','Zakken aan de longen van vogels.']
+);
+function make(mode){
+  var qs=[];
+  if(mode==='b1'){qs=mcs(P1,8).concat([qFV(),qBegr()]);}
+  else if(mode==='b2'){qs=mcs(P2,6).concat([qFV(),qWK(),qWK(),qBegr()]);}
+  else if(mode==='b3'){qs=mcs(P3,6).concat([qPad(),qDel(),qDel(),qBegr()]);}
+  else if(mode==='b4'){qs=mcs(P4,7).concat([qAdem(),qAdem(),qBegr()]);}
+  else if(mode==='b5'){qs=mcs(P5,7).concat([qZK(),qZK(),qBegr()]);}
+  else if(mode==='b6'){qs=mcs(P6,6).concat([qDier(),qDier(),qDier(),qBegr()]);}
+  else if(mode==='begr'){var used={};while(qs.length<10){var q=qBegr();if(!used[q.prompt]){used[q.prompt]=1;qs.push(q);}}}
+  else{qs=mcs(P1,1).concat(mcs(P2,1),mcs(P3,2),mcs(P4,2),mcs(P5,2),mcs(P6,1),[qFV()]);}
+  return shuffle(qs);
+}
+function cyc(kinds,n,fn){var out=[],ks=shuffle(kinds);for(var i=0;i<n;i++){out.push(fn(ks[i%ks.length]));}return out;}
+function mcs(P,n){return shuffle(P).slice(0,n).map(qMC);}
+function start(mode,qs){S.mode=mode;S.qs=qs||make(mode);S.i=0;S.score=0;S.done=false;S.answered=false;S.ok=false;S.wrong=[];S.pick=null;render();window.scrollTo(0,0);}
+function home(){
+  app.innerHTML='<a class="link" href="/school/#vwo/biologie">← Alle oefentoetsen</a><h1>Verbranding en ademhaling</h1><p class="sub">Hoofdstuk 1, basisstof 1 t/m 6</p><div class="menu"><button class="mode" data-act="mode" data-v="toets"><b>Oefentoets basisstof 1 t/m 6</b><span>10 vragen door elkaar.</span></button><button class="mode" data-act="mode" data-v="b1"><b>1 Stofwisseling</b><span>Fotosynthese, glucose, bladgroenkorrels en mitochondriën.</span></button><button class="mode" data-act="mode" data-v="b2"><b>2 Verbranding</b><span>Verbranding, warmbloedig en koudbloedig, winter en isolatie.</span></button><button class="mode" data-act="mode" data-v="b3"><b>3 Het ademhalingsstelsel</b><span>De delen van het ademhalingsstelsel, de weg van de lucht en hun functie.</span></button><button class="mode" data-act="mode" data-v="b4"><b>4 Ademhalen</b><span>Gaswisseling, borst- en buikademhaling, ademhalingsspieren.</span></button><button class="mode" data-act="mode" data-v="b5"><b>5 Gezonde luchtwegen</b><span>Roken, frisse lucht, hooikoorts, astma, COPD en longemfyseem.</span></button><button class="mode" data-act="mode" data-v="b6"><b>6 Ademhaling bij dieren</b><span>Ademhalingsorganen van amoeben, insecten, vissen, vogels en zoogdieren.</span></button><button class="mode" data-act="mode" data-v="begr"><b>Begrippen</b><span>Oefen alle begrippen.</span></button><button class="mode" data-act="mode" data-v="formules"><b>Op een rij</b><span>De stof kort samengevat.</span></button></div>';
+}
+function formules(){
+  app.innerHTML='<div class="top"><button class="link" data-act="back">← Menu</button></div><h1>Op een rij</h1><div class="card"><h3 style="margin-top:0">1 Stofwisseling</h3><ul class="pts"><li><b>Fotosynthese</b> (bij licht, in bladgroenkorrels): water + koolstofdioxide + energie → glucose + zuurstof. Energie wordt vastgelegd in glucose.</li><li><b>Stofwisseling</b>: voortdurend stoffen omzetten, in alle organismen.</li><li>Glucose wordt afgebroken in <b>mitochondriën</b> (in planten en dieren). Energie komt vrij. Spiercellen hebben er veel.</li></ul><h3>2 Verbranding</h3><ul class="pts"><li>glucose + zuurstof → water + koolstofdioxide + energie. Gebeurt in elke cel, dag en nacht.</li><li>Meer inspanning, meer verbranding. Hart en longen werken harder.</li><li><b>Warmbloedig</b>: constante temperatuur (vogels en zoogdieren), isolatie, extra verbranding in de winter. <b>Koudbloedig</b>: temperatuur van de omgeving, bij kou weinig verbranding en weinig actief.</li><li>Winterslaap: temperatuur daalt, stofwisseling vertraagt. Trek: wegtrekken naar warmere streken.</li></ul><h3>3 Het ademhalingsstelsel</h3><ul class="pts"><li>Weg van de lucht: neusholte → keelholte → strottenhoofd → luchtpijp → bronchiën → luchtpijptakjes → longblaasjes.</li><li>Neus: slijmvlies maakt de lucht vochtig en warm, neusharen houden grote stofdeeltjes tegen, trilharen verplaatsen slijm naar de keelholte. Neus ademen is gezonder dan mond.</li><li>Slikken: huig sluit de neusholte, strotklepje sluit de luchtpijp. Luchtpijp heeft hoefijzervormige kraakbeenringen.</li><li>Longblaasjes: groot oppervlak, omgeven door longhaarvaten, hier wisselen zuurstof en koolstofdioxide uit met het bloed. Middenrif: scheidt borstholte en buikholte.</li><li>Zie ook de volgende basisstoffen hieronder.</li></ul><h3>4 Ademhalen</h3><ul class="pts"><li>Gaswisseling in de longblaasjes: zuurstof naar het bloed, koolstofdioxide naar de lucht. Bloed naar de longen: weinig zuurstof, veel CO₂. Bloed van de longen: veel zuurstof.</li><li>Borstademhaling: tussenribspieren, ribben omhoog, borstholte groter. Buikademhaling: middenrif omlaag, buikwand naar voren.</li><li>Klaplong: opening in het borstvlies. Slaapapneu: afsluiting van de luchtpijp tijdens de slaap.</li></ul><h3>5 Gezonde luchtwegen</h3><ul class="pts"><li>Niet roken, bewegen, ventileren. Smog = fijnstof, vooral bij weinig wind.</li><li>Hooikoorts: allergie voor stuifmeel. Astma: spiertjes in luchtpijptakjes trekken samen. COPD: chronische ontsteking door roken. Longemfyseem: longblaasjes gaan stuk.</li></ul><h3>6 Ademhaling bij dieren</h3><ul class="pts"><li>Eencelligen: celmembraan. Insecten: tracheeën en stigma’s. Vissen: kieuwen met tegenstroomprincipe. Vogels: longen met luchtzakken. Zoogdieren, reptielen, amfibieën (volwassen): longen.</li></ul></div><button class="primary" data-act="mode" data-v="toets">Nu oefenen</button>';
+}
+function answerUI(q){
+  var dis=S.answered?' disabled':'',h='';
+  if(q.type==='mc'){
+    h+='<div class="opts">';
+    q.opts.forEach(function(t,i){var c='ans';if(S.answered&&i===q.answer){c+=' right';}else if(S.answered&&S.pick===i&&!S.ok){c+=' wrong';}h+='<button class="'+c+'" data-act="ans" data-v="'+i+'"'+dis+'>'+t+'</button>';});
+    h+='</div>';
+  }else{
+    var ic=S.answered?(S.ok?' right':' wrong'):'';
+    h+='<div class="numrow"><input id="num" class="'+ic.trim()+'" type="text" inputmode="decimal" autocomplete="off" placeholder="Jouw antwoord" aria-label="Jouw antwoord"'+dis+(S.answered?' value="'+S.pick+'"':'')+'><span class="unit">'+q.unit+'</span></div>';
+    if(!S.answered){h+='<button class="primary" data-act="check">Controleer</button><p class="small" id="hint">Schrijf een komma of punt, zoals 12,5. Negatief? Begin met een min.</p>';}
+  }
+  return h;
+}
+function feedback(q){
+  if(!S.answered){return '';}
+  var body=q.explain;
+  if(q.type==='num'&&!S.ok){body='Goed antwoord: '+nl(q.ans)+' '+q.unit+'. '+body;}
+  var t='<div class="fb '+(S.ok?'ok':'bad')+'"><b>'+(S.ok?'Goed!':'Niet goed.')+'</b>'+body+'</div>';
+  t+='<button class="primary" data-act="next">'+(S.i+1>=S.qs.length?'Bekijk resultaat':'Volgende vraag')+'</button>';
+  return t;
+}
+function question(){
+  var q=S.qs[S.i];
+  app.innerHTML='<div class="top"><button class="link" data-act="back">← Menu</button><span>Vraag '+(S.i+1)+' van '+S.qs.length+'</span><span>Goed: '+S.score+'</span></div>'
+  +'<div class="bar"><i style="width:'+(S.i/S.qs.length*100)+'%"></i></div><div class="card"><h2>'+q.prompt+'</h2>'+(q.svg||'')+answerUI(q)+feedback(q)+'</div>';
+  var n=document.getElementById('num');if(n&&!S.answered){n.focus({preventScroll:true});}
+}
+function finish(){
+  var n=S.qs.length,m=S.score>=n?'Alles goed. Top!':S.score>=Math.ceil(n*0.8)?'Bijna perfect.':S.score>=Math.ceil(n*0.6)?'Goed bezig, nog even oefenen.':'Blijf oefenen, het komt vanzelf.';
+  app.innerHTML='<div class="card"><h2>Klaar</h2><div class="big">'+S.score+' van '+n+'</div><p>'+m+'</p>'
+  +(S.wrong.length?'<button class="primary" data-act="retry">Alleen de foute vragen opnieuw ('+S.wrong.length+')</button>':'')
+  +'<button class="'+(S.wrong.length?'ghost':'primary')+'" data-act="again">Nieuwe ronde</button><button class="ghost" data-act="back">Terug naar menu</button></div>';
+}
+function render(){if(!S.mode){home();}else if(S.mode==='formules'){formules();}else if(S.done){finish();}else{question();}}
+function done(ok,val){var q=S.qs[S.i];S.answered=true;S.ok=ok;S.pick=val;if(ok){S.score++;}else{S.wrong.push(q);}render();}
+function checkNum(){
+  var q=S.qs[S.i],n=document.getElementById('num');if(!n||S.answered){return;}
+  var raw=n.value.trim().replace(/\s+/g,'').replace(',','.').replace('−','-'),h=document.getElementById('hint');
+  if(!/^-?\d*\.?\d+$/.test(raw)){if(h){h.textContent='Vul een getal in, bijvoorbeeld 12,5.';}return;}
+  var dd=(raw.split('.')[1]||'').length;
+  if(q.dec!=null&&dd>q.dec){if(h){h.textContent='Rond af: '+(['geen decimalen.','één decimaal.','twee decimalen.','drie decimalen.','vier decimalen.'][q.dec]);}return;}
+  done(Math.abs(parseFloat(raw)-q.ans)<1e-9,n.value.trim());
+}
+app.addEventListener('click',function(e){
+  var b=e.target.closest('[data-act]');if(!b||b.disabled){return;}
+  var act=b.getAttribute('data-act'),v=b.getAttribute('data-v'),q=S.qs[S.i];
+  if(act==='mode'){if(v==='formules'){S.mode='formules';render();window.scrollTo(0,0);}else{start(v);}}
+  else if(act==='back'){S.mode=null;render();window.scrollTo(0,0);}
+  else if(act==='ans'){if(S.answered){return;}var i=parseInt(v,10);done(i===q.answer,i);}
+  else if(act==='check'){checkNum();}
+  else if(act==='next'){S.i++;S.answered=false;S.ok=false;S.pick=null;if(S.i>=S.qs.length){S.done=true;}render();window.scrollTo(0,0);}
+  else if(act==='retry'){start(S.mode,shuffle(S.wrong));}
+  else if(act==='again'){start(S.mode);}
+});
+app.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='num'){e.preventDefault();checkNum();}});
+render();
+})();
+</script>
+</body>
+</html>

@@ -74,6 +74,18 @@
               "href": "/school/toetsen/vwo-wiskunde-kwadraten-wortels/"
             }
           ]
+        },
+        {
+          "id": "biologie",
+          "titel": "Biologie",
+          "omschrijving": "Hoofdstuk 1 Verbranding en ademhaling.",
+          "toetsen": [
+            {
+              "titel": "Verbranding en ademhaling, basisstof 1 t/m 6",
+              "omschrijving": "Stofwisseling, verbranding, ademhalingsstelsel, ademhalen, gezonde luchtwegen en ademhaling bij dieren. Rondes van 10 meerkeuzevragen met uitleg.",
+              "href": "/school/toetsen/vwo-biologie-verbranding-ademhaling/"
+            }
+          ]
         }
       ]
     }
