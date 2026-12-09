@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Vlakke meetkunde | VWO Wiskunde | vuurvlieg.com</title>
+<style>
+:root{--bg:#eef1f6;--card:#ffffff;--ink:#1c2333;--muted:#586177;--line:#d5dbe6;--accent:#2f5fd0;--accent-ink:#ffffff;--ok:#1a7f48;--okbg:#e2f3ea;--bad:#b83227;--badbg:#fbe6e3;--svg:#1c2333;--mbody:#c9d1df;--mface:#fbfaf3;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121722;--card:#1b2232;--ink:#e8ecf5;--muted:#9aa4ba;--line:#2e3850;--accent:#7ea2ff;--accent-ink:#0f1626;--ok:#5fd394;--okbg:#17352a;--bad:#ff8f84;--badbg:#3b1f1d;--svg:#e8ecf5;--mbody:#38425a;--mface:#e9e6d8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121722;--card:#1b2232;--ink:#e8ecf5;--muted:#9aa4ba;--line:#2e3850;--accent:#7ea2ff;--accent-ink:#0f1626;--ok:#5fd394;--okbg:#17352a;--bad:#ff8f84;--badbg:#3b1f1d;--svg:#e8ecf5;--mbody:#38425a;--mface:#e9e6d8;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:520px;margin:0 auto;padding:16px 16px 40px}
+h1{font-size:30px;line-height:1.15;margin:12px 0 4px;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:20px;line-height:1.3;margin:0 0 12px;text-wrap:balance}
+h3{font-size:16px;margin:18px 0 6px}
+p{margin:0 0 10px}
+.sub{color:var(--muted);margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.menu{display:grid;gap:10px;margin-top:14px}
+.mode{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-height:64px}
+.mode b{display:block;font-size:17px}
+.mode span{color:var(--muted);font-size:14px}
+.lbl{font-size:13px;color:var(--muted);margin-top:16px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:14px;color:var(--muted)}
+.link{background:none;border:0;padding:8px 0;color:var(--accent);font-size:14px;min-height:44px}
+a.link{display:inline-flex;align-items:center;text-decoration:none}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.opts{display:grid;gap:8px}
+.ans{min-height:48px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px;font-size:16px;text-align:left}
+.ans.c{text-align:center}
+.ans.right{background:var(--okbg);border-color:var(--ok)}
+.ans.wrong{background:var(--badbg);border-color:var(--bad)}
+.ans:disabled{cursor:default}
+.primary{width:100%;min-height:50px;margin-top:10px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:16px}
+.primary:disabled{opacity:.45;cursor:default}
+.ghost{width:100%;min-height:48px;margin-top:8px;border:1px solid var(--line);background:var(--card);border-radius:10px;font-size:15px}
+.fb{margin-top:12px;padding:12px 14px;border-radius:10px;font-size:15px}
+.fb.ok{background:var(--okbg);border:1px solid var(--ok)}
+.fb.bad{background:var(--badbg);border:1px solid var(--bad)}
+.fb b{display:block;margin-bottom:2px}
+.small{font-size:13px;color:var(--muted);margin-top:8px}
+.big{font-size:44px;font-weight:800;line-height:1.1;margin:4px 0 6px}
+.numrow{display:flex;align-items:center;gap:10px}
+.numrow input{flex:1;min-width:0;min-height:50px;font:inherit;font-size:20px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.numrow input.right{border-color:var(--ok);background:var(--okbg)}
+.numrow input.wrong{border-color:var(--bad);background:var(--badbg)}
+.unit{font-size:18px;font-weight:700}
+svg.fig{width:100%;height:auto;display:block;margin:0 0 12px;background:color-mix(in srgb,var(--bg) 55%,var(--card));border-radius:10px}
+.w{stroke:var(--svg);stroke-width:3;fill:none;stroke-linecap:round}
+.sv{stroke:var(--svg);stroke-width:2.5;fill:none;stroke-linecap:round}
+.t{fill:var(--svg);font:600 13px system-ui,sans-serif}
+.mbody{fill:var(--mbody);stroke:var(--svg);stroke-width:1.5}
+.mface{fill:var(--mface);stroke:var(--svg);stroke-width:1.2}
+.mt{stroke:#1c2333;stroke-width:1.2}
+.mn{fill:#1c2333;font:600 13px system-ui,sans-serif}
+.needle{stroke:#1c2333;stroke-width:2.2;stroke-linecap:round}
+.term{fill:#1c2333;stroke:#1c2333}
+.termr{fill:#d43a2f;stroke:#7a1c15;stroke-width:1.5}
+.lead{stroke:#d43a2f;stroke-width:5;stroke-linecap:round}
+.mat{fill:color-mix(in srgb,var(--accent) 25%,var(--card));stroke:var(--svg);stroke-width:2}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 10px}
+.tbl td,.tbl th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
+ul.pts{margin:0 0 10px;padding-left:20px}
+ul.pts li{margin:3px 0}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+(function(){
+var app=document.getElementById('app');
+var S={mode:null,qs:[],i:0,score:0,done:false,answered:false,ok:false,wrong:[],pick:null};
+var PI=Math.PI;
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function nl(x){return String(+(+x).toFixed(4)).replace('.',',');}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+function rnd(x,d){return +(+x).toFixed(d);}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function fm(x){return nl(rnd(x,3));}
+function esc(t){return t;}
+
+/* numerieke vraag */
+function N(prompt,ans,dec,unit,explain,svg){
+  var tail=dec===0?' Rond af op gehelen.':dec===1?' Rond af op één decimaal.':dec===2?' Rond af op twee decimalen.':'';
+  return {type:'num',prompt:prompt+tail,unit:unit,ans:dec==null?rnd(ans,4):rnd(ans,dec),dec:dec,explain:explain,svg:svg||''};
+}
+function EX(text,val,dec,unit){
+  if(dec==null){return text+' = '+nl(val)+' '+unit+'.';}
+  return text+' ≈ '+fm(val)+'. Afgerond: '+nl(rnd(val,dec))+' '+unit+'.';
+}
+
+/* ---------- tekeningen ---------- */
+function L(x1,y1,x2,y2,c,st){return '<line class="'+(c||'w')+'" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'"'+(st?' style="'+st+'"':'')+'/>';}
+function T(x,y,t,anchor){return '<text class="t" x="'+x+'" y="'+y+'" text-anchor="'+(anchor||'middle')+'">'+t+'</text>';}
+var DASH='stroke-dasharray:5 4;stroke-width:2';
+function parSVG(b,h,u){
+  var s='<svg class="fig" viewBox="0 0 320 180" role="img" aria-label="Parallellogram met zijde '+b+' en hoogte '+h+'">';
+  s+='<polygon class="mat" points="40,140 220,140 290,40 110,40"/>'+L(110,40,110,140,'w',DASH);
+  s+='<path class="sv" d="M110 128 h12 v12"/>'+T(130,162,nl(b)+' '+u)+T(118,95,nl(h)+' '+u,'start');
+  return s+'</svg>';
+}
+function trapSVG(a,b,h,u){
+  var s='<svg class="fig" viewBox="0 0 320 190" role="img" aria-label="Trapezium met evenwijdige zijden '+a+' en '+b+' en hoogte '+h+'">';
+  var m=Math.max(a,b),sa=200*a/m,sb=200*b/m,x0=60,xb=x0+sb,xa0=x0+(sb-sa)*0.7;
+  s+='<polygon class="mat" points="'+x0+',150 '+xb+',150 '+(xa0+sa)+',40 '+xa0+',40"/>'+L(xa0,40,xa0,150,'w',DASH);
+  s+='<path class="sv" d="M'+xa0+' 138 h12 v12"/>'+T(xa0+sa/2,30,nl(a)+' '+u)+T(x0+sb/2,172,nl(b)+' '+u)+T(xa0+8,100,nl(h)+' '+u,'start');
+  return s+'</svg>';
+}
+function vliegerSVG(d1,d2,u){
+  var s='<svg class="fig" viewBox="0 0 320 200" role="img" aria-label="Vlieger met diagonalen '+d1+' en '+d2+'">';
+  s+='<polygon class="mat" points="160,15 250,70 160,185 70,70"/>'+L(160,15,160,185,'w',DASH)+L(70,70,250,70,'w',DASH);
+  s+=T(152,112,nl(d1)+' '+u,'end')+T(170,62,nl(d2)+' '+u,'start');
+  return s+'</svg>';
+}
+function cutSVG(l,w,x,y,u){
+  var s='<svg class="fig" viewBox="0 0 320 200" role="img" aria-label="Rechthoek met een afgesneden hoek">';
+  var sx=200/l,sy=120/w,X0=62,Y0=25,X1=X0+l*sx,Y1=Y0+w*sy;
+  s+='<polygon class="mat" points="'+X0+','+Y0+' '+X1+','+Y0+' '+X1+','+(Y1-y*sy)+' '+(X1-x*sx)+','+Y1+' '+X0+','+Y1+'"/>';
+  s+=T((X0+X1)/2,Y0-6,nl(l)+' '+u)+T(X0-6,(Y0+Y1)/2+4,nl(w)+' '+u,'end');
+  s+=T(X1-x*sx/2,Y1+16,nl(x)+' '+u)+T(X1+6,Y1-y*sy/2+4,nl(y)+' '+u,'start');
+  s+=L(X1-x*sx,Y1+4,X1,Y1+4,'sv')+L(X1+4,Y1-y*sy,X1+4,Y1,'sv');
+  return s+'</svg>';
+}
+function sectorSVG(a,r,u){
+  var s='<svg class="fig" viewBox="0 0 320 200" role="img" aria-label="Sector met middelpuntshoek '+a+' graden en straal '+r+'">';
+  var cx=160,cy=100,R=80,a1=-90*PI/180,a2=(-90+a)*PI/180;
+  var p1=[cx+R*Math.cos(a1),cy+R*Math.sin(a1)],p2=[cx+R*Math.cos(a2),cy+R*Math.sin(a2)];
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" class="sv" style="stroke-dasharray:4 4;opacity:.5;fill:none"/>';
+  s+='<path class="mat" d="M'+cx+' '+cy+' L'+p1[0].toFixed(1)+' '+p1[1].toFixed(1)+' A'+R+' '+R+' 0 '+(a>180?1:0)+' 1 '+p2[0].toFixed(1)+' '+p2[1].toFixed(1)+' Z"/>';
+  s+=T(cx+10,cy-30,r!=null?nl(r)+' '+u:'','start')+(a>=90?T(cx+0.5*R*Math.cos((a1+a2)/2),cy+0.5*R*Math.sin((a1+a2)/2)+4,a+'°'):T(cx+4,cy+22,a+'°','start'));
+  return s+'</svg>';
+}
+
+/* ---------- meerkeuze ---------- */
+var P24=[
+ ['Wat is de formule voor de omtrek van een cirkel?',['omtrek = π · diameter','omtrek = π · straal²','omtrek = 2 · diameter','omtrek = π : diameter'],'De omtrek van een cirkel is π keer de diameter. Met de straal: omtrek = 2 · π · r.'],
+ ['Hoe reken je van de straal naar de diameter?',['diameter = 2 · straal','diameter = straal : 2','diameter = π · straal','diameter = straal²'],'De diameter is twee keer de straal.'],
+ ['Wat is ongeveer de waarde van π?',['3,14','2,14','4,13','1,41'],'π is ongeveer 3,14159… Gebruik de π-toets van je rekenmachine.'],
+ ['In een opdracht staat: bereken in één decimaal nauwkeurig. Wat doe je?',['Je rondt het antwoord af op één decimaal','Je geeft alleen het gehele getal','Je schrijft alle decimalen op','Je deelt het antwoord door 10'],'In één decimaal nauwkeurig betekent: afronden op één decimaal.'],
+ ['Je moet in een vervolgvraag verder rekenen met je antwoord. Welk getal gebruik je?',['Het onafgeronde antwoord, laat het op je rekenmachine staan','Het afgeronde antwoord','Altijd 3,14','Het antwoord in meters'],'Reken verder met het onafgeronde antwoord, anders krijg je een afrondfout.'],
+ ['Een wiel draait één keer rond. Welke afstand legt het wiel dan af?',['Een afstand gelijk aan de omtrek van het wiel','Een afstand gelijk aan de diameter','Een afstand gelijk aan de straal','Een afstand gelijk aan de oppervlakte'],'In één omwenteling rolt de hele rand van het wiel over de grond: de afstand is de omtrek.'],
+ ['De diameter van een cirkel wordt twee keer zo groot. Wat gebeurt er met de omtrek?',['Die wordt twee keer zo groot','Die wordt vier keer zo groot','Die blijft gelijk','Die wordt twee keer zo klein'],'omtrek = π · diameter. De omtrek is evenredig met de diameter.']
+];
+var P25=[
+ ['Wat is de formule voor de oppervlakte van een cirkel?',['oppervlakte = π · straal²','oppervlakte = π · diameter','oppervlakte = 2 · π · straal','oppervlakte = π · straal'],'Oppervlakte cirkel = π · straal². Let op: de straal, niet de diameter.'],
+ ['De straal van een cirkel wordt twee keer zo groot. Wat gebeurt er met de oppervlakte?',['Vier keer zo groot','Twee keer zo groot','Even groot','Acht keer zo groot'],'Je kwadrateert de straal: 2² = 4.'],
+ ['Hoeveel m² is 1 hectare (ha)?',['10 000 m²','100 m²','1000 m²','1 000 000 m²'],'1 ha = 10 000 m², een vierkant van 100 m bij 100 m.'],
+ ['Hoeveel cm² is 1 m²?',['10 000 cm²','100 cm²','1000 cm²','1 000 000 cm²'],'1 m = 100 cm, dus 1 m² = 100 × 100 = 10 000 cm².'],
+ ['Hoeveel cm² is 1 dm²?',['100 cm²','10 cm²','1000 cm²','10 000 cm²'],'1 dm = 10 cm, dus 1 dm² = 10 × 10 = 100 cm².'],
+ ['Wat is een cirkelsector?',['Een deel van de cirkel begrensd door twee stralen en een cirkelboog','Een lijnstuk door het middelpunt','De rand van de cirkel','Een lijn die de cirkel raakt'],'Een cirkelsector wordt begrensd door twee stralen en een cirkelboog. De hoek tussen de stralen is de middelpuntshoek.'],
+ ['Hoe groot is de middelpuntshoek bij de hele cirkel?',['360°','180°','90°','100°'],'Bij het binnengebied van de hele cirkel hoort een middelpuntshoek van 360°.'],
+ ['Een sector heeft een middelpuntshoek van 60°. Welk deel van de cirkel is dat?',['1/6','1/3','1/4','1/60'],'60/360 = 1/6.'],
+ ['Een sector heeft een middelpuntshoek van 90°. Welk deel van de cirkel is dat?',['1/4','1/2','1/3','1/9'],'90/360 = 1/4.'],
+ ['Wat is de formule voor de oppervlakte van een sector met middelpuntshoek a°?',['(a/360) · π · straal²','(a/360) · π · diameter','a · π · straal²','(360/a) · π · straal²'],'Een deel a/360 van de oppervlakte van de hele cirkel.'],
+ ['Wat is de formule voor de lengte van de boog bij een sector met middelpuntshoek a°?',['(a/360) · π · diameter','(a/360) · π · straal²','a · π · diameter','(360/a) · π · diameter'],'De boog is een deel a/360 van de omtrek van de cirkel (π · diameter).'],
+ ['Wat is de omtrek van een sector?',['2 · straal + lengte van de boog','Alleen de lengte van de boog','Alleen 2 · straal','π · straal²'],'De rand van de sector bestaat uit twee stralen en de boog.']
+];
+var P26=[
+ ['Wat is de formule voor de oppervlakte van een parallellogram?',['zijde × bijbehorende hoogte','zijde × zijde','½ × zijde × hoogte','2 × (zijde + hoogte)'],'oppervlakte parallellogram = zijde × bijbehorende hoogte.'],
+ ['Hoe staan een zijde van een parallellogram en de bijbehorende hoogte ten opzichte van elkaar?',['Loodrecht op elkaar','Evenwijdig','Onder een hoek van 45°','Ze zijn even lang'],'Een zijde en de bijbehorende hoogte staan loodrecht op elkaar.'],
+ ['Wat geldt voor elk parallellogram?',['De diagonalen delen elkaar middendoor','Alle zijden zijn even lang','Alle hoeken zijn 90°','Het is niet puntsymmetrisch'],'Een parallellogram is puntsymmetrisch: overstaande zijden zijn evenwijdig en even lang, overstaande hoeken even groot, en de diagonalen delen elkaar middendoor.'],
+ ['Een diagonaal verdeelt een parallellogram in twee driehoeken. Wat geldt voor die driehoeken?',['Ze hebben dezelfde oppervlakte','De ene is twee keer zo groot als de andere','Ze zijn allebei rechthoekig','Ze hebben geen gemeenschappelijke zijde'],'De diagonaal verdeelt het parallellogram in twee driehoeken met dezelfde oppervlakte.'],
+ ['Wat is een trapezium?',['Een vierhoek met minstens één paar evenwijdige zijden','Een vierhoek met vier even lange zijden','Een vierhoek met vier rechte hoeken','Een driehoek met een rechte hoek'],'Een trapezium is een vierhoek met minstens één paar evenwijdige zijden.'],
+ ['Wat is de formule voor de oppervlakte van een trapezium?',['½ × (a + b) × h','(a + b) × h','a × b × h','½ × a × b'],'a en b zijn de evenwijdige zijden, h is de hoogte. Twee keer een trapezium geeft een parallellogram, daarom de ½.'],
+ ['Wat is de formule voor de oppervlakte van een vlieger?',['½ × ene diagonaal × andere diagonaal','ene diagonaal × andere diagonaal','½ × zijde × hoogte','zijde × zijde'],'opp vlieger = ½ × ene diagonaal × andere diagonaal.'],
+ ['Waaraan herken je een vlieger?',['Minstens één van de diagonalen is een symmetrieas','De overstaande zijden zijn evenwijdig','Alle hoeken zijn gelijk','Er is geen symmetrie'],'Van een vlieger is minstens één van de diagonalen een symmetrieas.'],
+ ['Hoe bereken je vaak de oppervlakte van een figuur met een ingewikkelde vorm?',['Splitsen in driehoeken en rechthoeken, of een stukje erbij voegen en weer aftrekken','De zijden bij elkaar optellen','De omtrek door 2 delen','Dat kan niet'],'Je kunt de figuur splitsen, of een stukje toevoegen en de oppervlakte van dat stukje daarna aftrekken.'],
+ ['Welke eigenschap geldt voor een ruit?',['De diagonalen staan loodrecht op elkaar en delen elkaar middendoor','De diagonalen zijn altijd even lang','Er zijn geen evenwijdige zijden','De hoeken zijn altijd 90°'],'Bij een ruit zijn overstaande zijden en hoeken gelijk, de diagonalen delen de hoeken en elkaar middendoor en staan loodrecht op elkaar.'],
+ ['Wat is een zwaartelijn van een driehoek?',['Een lijn door een hoekpunt en het midden van de overstaande zijde','Een lijn door een hoekpunt loodrecht op de overstaande zijde','De middelloodlijn van een zijde','De bissectrice van een hoek'],'Een zwaartelijn gaat door een hoekpunt en het midden van de overstaande zijde. De drie zwaartelijnen snijden elkaar in het zwaartepunt.'],
+ ['Wat is een hoogtelijn van een driehoek?',['Een lijn door een hoekpunt, loodrecht op de overstaande zijde','Een lijn door een hoekpunt en het midden van de overstaande zijde','Een lijn die een hoek middendoor deelt','Een zijde van de driehoek'],'Een hoogtelijn gaat door een hoekpunt en staat loodrecht op de overstaande zijde. De drie hoogtelijnen snijden elkaar in het hoogtepunt.']
+];
+
+/* ---------- 2.4 omtrek ---------- */
+var K24=['d','r','omtrek','wiel','snelh','afr','kost','pad'];
+function qOmtrek(k){
+  k=k||pick(K24);var d,r,O,D,v,t,S2,s,km,cm,w,p;
+  if(k==='d'){d=ri(6,95);return N('Van een cirkel is de diameter '+d+' cm. Bereken de omtrek in cm.',PI*d,1,'cm',EX('omtrek = π · diameter = π · '+d,PI*d,1,'cm'));}
+  if(k==='r'){r=ri(20,99)/10;return N('Van een cirkel is de straal '+nl(r)+' cm. Bereken de omtrek in cm.',PI*2*r,2,'cm',EX('diameter = 2 · '+nl(r)+' = '+nl(2*r)+' cm. omtrek = π · '+nl(2*r),PI*2*r,2,'cm'));}
+  if(k==='omtrek'){O=ri(20,150);return N('De rand van een ronde vijver is '+O+' meter lang. Bereken de diameter van de vijver in meter.',O/PI,1,'m',EX('omtrek = π · diameter, dus diameter = omtrek : π = '+O+' : π',O/PI,1,'m'));}
+  if(k==='wiel'){D=ri(50,90);s=ri(5,40)*100;w=PI*D;return N('Het achterwiel van een fiets heeft een diameter van '+D+' cm. Hoeveel keer draait het wiel rond tijdens een fietstocht van '+s+' meter?',s*100/w,0,'keer','omtrek wiel = π · '+D+' ≈ '+fm(w)+' cm. '+s+' m = '+(s*100)+' cm. Aantal keer rond = '+(s*100)+' : '+fm(w)+' ≈ '+fm(s*100/w)+'. Afgerond: '+nl(rnd(s*100/w,0))+' keer.');}
+  if(k==='snelh'){D=ri(50,70);v=pick([15,18,20,21,24]);t=pick([10,15,20,30]);km=v*t/60;cm=km*100000;w=PI*D;return N('Het wiel van een fiets heeft een diameter van '+D+' cm. De fietser rijdt '+v+' km per uur gedurende '+t+' minuten. Hoeveel keer draait het wiel rond?',cm/w,0,'keer','In '+t+' minuten rijd je '+v+' · '+t+'/60 = '+nl(km)+' km = '+nl(cm)+' cm. omtrek wiel = π · '+D+' ≈ '+fm(w)+' cm. Aantal keer = '+nl(cm)+' : '+fm(w)+' ≈ '+fm(cm/w)+'. Afgerond: '+nl(rnd(cm/w,0))+' keer.');}
+  if(k==='afr'){D=ri(40,120);s=ri(2,6);return N('Een ronde vijver heeft een diameter van '+D+' meter. Om de vijver ligt op '+s+' meter van de rand een afrastering. Hoe lang is de afrastering in meter?',PI*(D+2*s),1,'m',EX('De afrastering is een cirkel met diameter '+D+' + 2 · '+s+' = '+(D+2*s)+' m. omtrek = π · '+(D+2*s),PI*(D+2*s),1,'m'));}
+  if(k==='kost'){D=ri(60,120);p=pick([1.5,1.95,2.25,2.5]);return N('Een rond tafelblad heeft een diameter van '+D+' cm. Om het tafelblad komt een stootrand die € '+nl(p)+' per meter kost. Hoeveel euro kost de stootrand?',PI*D/100*p,2,'€','omtrek = π · '+D+' ≈ '+fm(PI*D)+' cm = '+fm(PI*D/100)+' m. Kosten = '+fm(PI*D/100)+' × '+nl(p)+' ≈ '+fm(PI*D/100*p)+'. Afgerond: € '+nl(rnd(PI*D/100*p,2))+'.');}
+  /* pad */
+  D=ri(60,160);s=ri(4,10);v=pick([4,5,6]);t=pick([20,30,40,45]);var len=PI*(D+2*s),dist=v*1000*t/60,ronden=Math.floor(dist/len);
+  return N('Een ronde vijver heeft een diameter van '+D+' meter. Op '+s+' meter van de vijverrand ligt een pad. Tim loopt met '+v+' km per uur gedurende '+t+' minuten over het pad. Hoeveel hele ronden heeft hij gemaakt?',ronden,0,'ronden','Het pad is een cirkel met diameter '+D+' + 2 · '+s+' = '+(D+2*s)+' m. Lengte = π · '+(D+2*s)+' ≈ '+fm(len)+' m. Tim loopt '+v+' · 1000 · '+t+'/60 = '+nl(dist)+' m. '+nl(dist)+' : '+fm(len)+' ≈ '+fm(dist/len)+', dus '+ronden+' hele ronden (naar beneden afronden: een ronde moet af zijn).');
+}
+
+/* ---------- 2.5 cirkel ---------- */
+var K25=['r','d','dm','ha','omtrek','rot','zaad','vierkant'];
+function qCirkel(k){
+  k=k||pick(K25);var r,d,D,O,b,g,A,s;
+  if(k==='r'){r=ri(3,40);return N('Van een cirkel is de straal '+r+' cm. Bereken de oppervlakte in cm².',PI*r*r,1,'cm²',EX('oppervlakte = π · straal² = π · '+r+'²',PI*r*r,1,'cm²'));}
+  if(k==='d'){d=ri(10,70);return N('Van een cirkel is de diameter '+d+' cm. Bereken de oppervlakte in cm².',PI*Math.pow(d/2,2),1,'cm²',EX('straal = '+d+' : 2 = '+nl(d/2)+' cm. oppervlakte = π · '+nl(d/2)+'²',PI*Math.pow(d/2,2),1,'cm²'));}
+  if(k==='dm'){D=ri(120,290);A=PI*Math.pow(D/2,2);return N('Van een cirkel is de diameter '+D+' dm. Bereken de oppervlakte in m².',A/100,0,'m²','straal = '+nl(D/2)+' dm. oppervlakte = π · '+nl(D/2)+'² ≈ '+fm(A)+' dm². 1 m² = 100 dm², dus '+fm(A)+' : 100 ≈ '+fm(A/100)+'. Afgerond: '+nl(rnd(A/100,0))+' m².');}
+  if(k==='ha'){D=ri(200,900);A=PI*Math.pow(D/2,2);return N('Een rond meer heeft een diameter van '+D+' meter. Bereken de oppervlakte van het meer in hectare (ha).',A/10000,0,'ha','straal = '+nl(D/2)+' m. oppervlakte = π · '+nl(D/2)+'² ≈ '+fm(A)+' m². 1 ha = 10 000 m², dus '+fm(A)+' : 10 000 ≈ '+fm(A/10000)+'. Afgerond: '+nl(rnd(A/10000,0))+' ha.');}
+  if(k==='omtrek'){O=ri(30,90)+0.5*ri(0,1);r=O/(2*PI);A=PI*r*r;return N('De omtrek van de middencirkel van een voetbalveld is '+nl(O)+' meter. Bereken de oppervlakte van de middencirkel in m².',A,0,'m²','omtrek = 2 · π · straal, dus straal = '+nl(O)+' : (2π) ≈ '+fm(r)+' m. oppervlakte = π · straal² ≈ '+fm(A)+'. Afgerond: '+nl(rnd(A,0))+' m². Tip: laat de straal onafgerond op je rekenmachine staan.');}
+  if(k==='rot'){d=ri(10,24);b=ri(3,6);A=PI*(Math.pow(d/2+b,2)-Math.pow(d/2,2));return N('Een rotonde heeft een cirkelvormig binnengebied met een diameter van '+d+' meter. Daaromheen ligt een rijbaan met een breedte van '+b+' meter. Bereken de oppervlakte van de rijbaan in m².',A,1,'m²','Hele cirkel (binnen + rijbaan): straal '+nl(d/2+b)+' m, oppervlakte = π · '+nl(d/2+b)+'² ≈ '+fm(PI*Math.pow(d/2+b,2))+' m². Binnengebied: straal '+nl(d/2)+' m, oppervlakte ≈ '+fm(PI*Math.pow(d/2,2))+' m². Rijbaan = het verschil ≈ '+fm(A)+'. Afgerond: '+nl(rnd(A,1))+' m².');}
+  if(k==='zaad'){d=ri(10,24);g=pick([20,25,30]);A=PI*Math.pow(d/2,2);return N('Een rond grasveld heeft een diameter van '+d+' meter. Per m² is '+g+' gram graszaad nodig. Hoeveel kg graszaad is nodig voor het hele veld?',A*g/1000,1,'kg','straal = '+nl(d/2)+' m. oppervlakte = π · '+nl(d/2)+'² ≈ '+fm(A)+' m². Graszaad = '+fm(A)+' × '+g+' g ≈ '+fm(A*g)+' g = '+fm(A*g/1000)+' kg. Afgerond: '+nl(rnd(A*g/1000,1))+' kg.');}
+  s=ri(20,60);r=s/2;A=(s*s-PI*r*r)/4;
+  return N('In een vierkant met zijde '+s+' mm past precies een cirkel (de cirkel raakt alle vier de zijden). Het vierkant heeft vier gele hoekjes buiten de cirkel. Hoeveel mm² is de oppervlakte van één geel hoekje?',A,1,'mm²','straal cirkel = '+s+' : 2 = '+nl(r)+' mm. Oppervlakte cirkel = π · '+nl(r)+'² ≈ '+fm(PI*r*r)+' mm². Oppervlakte vierkant = '+s+' · '+s+' = '+(s*s)+' mm². Vier gele hoekjes = '+(s*s)+' − '+fm(PI*r*r)+' ≈ '+fm(s*s-PI*r*r)+'. Eén hoekje = dat : 4 ≈ '+fm(A)+'. Afgerond: '+nl(rnd(A,1))+' mm².');
+}
+
+/* ---------- 2.5 sectoren ---------- */
+var K25S=['s_opp','s_dia','s_boog','s_omtrek','s_aarde','s_wisser'];
+var HOEKEN=[30,40,45,60,72,75,80,100,118,120,135,140,150,200,240,270];
+function qSector(k){
+  k=k||pick(K25S);var a=pick(HOEKEN),r,D,A,bg,Ro,ri2,h;
+  if(k==='s_opp'){r=ri(5,30);A=a/360*PI*r*r;return N('Een sector van een cirkel met straal '+r+' cm heeft een middelpuntshoek van '+a+'°. Bereken de oppervlakte van de sector in cm².',A,0,'cm²','oppervlakte sector = (a/360) · π · straal² = ('+a+'/360) · π · '+r+'². Dat is ≈ '+fm(A)+'. Afgerond: '+nl(rnd(A,0))+' cm².',sectorSVG(a,r,'cm'));}
+  if(k==='s_dia'){D=pick([12,16,20,24,28,30,36,40]);A=a/360*PI*Math.pow(D/2,2);return N('Gegeven is een sector met middelpuntshoek '+a+'° in een cirkel met diameter '+D+' cm. Bereken de oppervlakte van de sector in cm².',A,0,'cm²','straal = '+D+' : 2 = '+(D/2)+' cm. oppervlakte = ('+a+'/360) · π · '+(D/2)+'² ≈ '+fm(A)+'. Afgerond: '+nl(rnd(A,0))+' cm².',sectorSVG(a,null,'cm'));}
+  if(k==='s_boog'){D=pick([12,16,20,24,28,30,36,40]);bg=a/360*PI*D;return N('Een sector met middelpuntshoek '+a+'° ligt in een cirkel met diameter '+D+' cm. Bereken de lengte van de cirkelboog in cm.',bg,1,'cm','lengte boog = (a/360) · π · diameter = ('+a+'/360) · π · '+D+' ≈ '+fm(bg)+'. Afgerond: '+nl(rnd(bg,1))+' cm.',sectorSVG(a,null,'cm'));}
+  if(k==='s_omtrek'){r=ri(5,30);bg=a/360*PI*2*r;return N('Een sector heeft een middelpuntshoek van '+a+'° en een straal van '+r+' cm. Bereken de omtrek van de sector in cm.',2*r+bg,1,'cm','omtrek sector = 2 · straal + lengte boog = 2 · '+r+' + ('+a+'/360) · π · '+(2*r)+'. De boog is ≈ '+fm(bg)+', dus omtrek ≈ '+fm(2*r+bg)+'. Afgerond: '+nl(rnd(2*r+bg,1))+' cm.',sectorSVG(a,r,'cm'));}
+  if(k==='s_aarde'){h=pick([3.6,7.2,9,10.8,14.4]);bg=h/360*40000;return N('Twee steden liggen op dezelfde lengtegraad. Vanuit het middelpunt van de aarde zie je ze onder een hoek van '+nl(h)+'°. De omtrek van de aarde is 40 000 km. Hoeveel km liggen de steden van elkaar?',bg,0,'km','De afstand is een deel '+nl(h)+'/360 van de omtrek: ('+nl(h)+'/360) · 40 000 = '+nl(bg)+' km.');}
+  Ro=ri(50,70);ri2=ri(15,25);h=pick([100,110,115,120,130,140]);A=h/360*PI*(Ro*Ro-ri2*ri2);
+  return N('Een ruitenwisser veegt een stuk van een autoruit schoon. Het schoongeveegde gebied is een deel van een ring: een sector met straal '+Ro+' cm waar een sector met straal '+ri2+' cm uit is weggelaten. De middelpuntshoek is '+h+'°. Bereken de oppervlakte van het schoongeveegde gebied in cm².',A,0,'cm²','Grote sector: ('+h+'/360) · π · '+Ro+'² ≈ '+fm(h/360*PI*Ro*Ro)+' cm². Kleine sector: ('+h+'/360) · π · '+ri2+'² ≈ '+fm(h/360*PI*ri2*ri2)+' cm². Het verschil ≈ '+fm(A)+'. Afgerond: '+nl(rnd(A,0))+' cm².');
+}
+
+/* ---------- 2.6 vierhoeken ---------- */
+var K26=['par','hoog','hoog2','trap','trapH','trapZ','vlieger','cut'];
+function qVier(k){
+  k=k||pick(K26);var b,h,a,A,B,x,y,l,w,d1,d2,v,ab,bc,h1,tries;
+  if(k==='par'){b=ri(6,40);h=ri(4,30);return N('Bereken de oppervlakte van dit parallellogram in mm².',b*h,null,'mm²','oppervlakte = zijde × bijbehorende hoogte = '+b+' · '+h+' = '+(b*h)+' mm².',parSVG(b,h,'mm'));}
+  if(k==='hoog'){B=ri(3,12);h=ri(2,20)/2;A=B*h;return N('Van parallellogram ABCD is de oppervlakte '+nl(A)+' cm² en zijde AB = '+B+' cm. Bereken de bij AB behorende hoogte in cm.',h,null,'cm','oppervlakte = zijde × hoogte, dus hoogte = oppervlakte : zijde = '+nl(A)+' : '+B+' = '+nl(h)+' cm.');}
+  if(k==='hoog2'){tries=0;do{ab=pick([8,10,12,15,20]);bc=pick([4,5,10,6]);h1=pick([2,3,4,5,6]);v=ab*h1/bc;tries++;}while(Math.abs(v*10-Math.round(v*10))>1e-9&&tries<50);
+    return N('Van parallellogram ABCD is AB = '+ab+' cm en BC = '+bc+' cm. De hoogte die bij zijde AB hoort is '+h1+' cm. Bereken de hoogte die bij zijde BC hoort, in cm.',v,null,'cm','Oppervlakte = AB · hoogte = '+ab+' · '+h1+' = '+(ab*h1)+' cm². De hoogte bij BC = oppervlakte : BC = '+(ab*h1)+' : '+bc+' = '+nl(v)+' cm.');}
+  if(k==='trap'){a=ri(4,30);b=a+ri(4,25);h=ri(4,25);A=(a+b)*h/2;return N('Bereken de oppervlakte van dit trapezium in cm². De evenwijdige zijden zijn '+a+' cm en '+b+' cm.',A,null,'cm²','oppervlakte = ½ × (a + b) × h = ½ · ('+a+' + '+b+') · '+h+' = '+nl(A)+' cm².',trapSVG(a,b,h,'cm'));}
+  if(k==='trapH'){a=ri(4,20);b=ri(4,25);h=ri(4,16);A=(a+b)*h/2;return N('Van trapezium ABCD is AB // CD, AB = '+b+' cm, CD = '+a+' cm en de oppervlakte is '+nl(A)+' cm². Bereken de hoogte van het trapezium in cm.',h,null,'cm','oppervlakte = ½ · ('+b+' + '+a+') · h = '+nl((a+b)/2)+' · h = '+nl(A)+', dus h = '+nl(A)+' : '+nl((a+b)/2)+' = '+nl(h)+' cm.');}
+  if(k==='trapZ'){h=pick([2,2.5,4,5,8,10]);a=ri(4,20);b=ri(4,25);A=(a+b)*h/2;return N('Van trapezium PQRS is QR // PS, QR = '+a+' cm en de hoogte is '+nl(h)+' cm. De oppervlakte is '+nl(A)+' cm². Bereken PS in cm.',b,null,'cm','oppervlakte = ½ · (QR + PS) · h, dus ½ · ('+a+' + PS) · '+nl(h)+' = '+nl(A)+'. Dus ('+a+' + PS) = 2 · '+nl(A)+' : '+nl(h)+' = '+nl(2*A/h)+'. PS = '+nl(2*A/h)+' − '+a+' = '+nl(b)+' cm.');}
+  if(k==='vlieger'){d1=ri(10,60);d2=ri(10,60);return N('Bereken de oppervlakte van deze vlieger in cm². De diagonalen zijn '+d1+' cm en '+d2+' cm lang.',d1*d2/2,null,'cm²','oppervlakte vlieger = ½ × ene diagonaal × andere diagonaal = ½ · '+d1+' · '+d2+' = '+nl(d1*d2/2)+' cm².',vliegerSVG(d1,d2,'cm'));}
+  l=ri(20,45);w=ri(15,35);x=ri(6,15);y=ri(6,15);A=l*w-x*y/2;
+  return N('Een rechthoek van '+l+' mm bij '+w+' mm heeft een afgesneden hoekje (zie de tekening). Bereken de oppervlakte van de figuur in mm².',A,null,'mm²','Rechthoek: '+l+' · '+w+' = '+(l*w)+' mm². Afgesneden driehoek: ½ · '+x+' · '+y+' = '+nl(x*y/2)+' mm². De figuur: '+(l*w)+' − '+nl(x*y/2)+' = '+nl(A)+' mm².',cutSVG(l,w,x,y,'mm'));
+}
+
+function qMC(p){
+  var idx=shuffle(p[1].map(function(_,i){return i;}));
+  return {type:'mc',prompt:p[0],opts:idx.map(function(i){return p[1][i];}),answer:idx.indexOf(0),explain:p[2]};
+}
+function cyc(kinds,n,fn){var out=[],ks=shuffle(kinds);for(var i=0;i<n;i++){out.push(fn(ks[i%ks.length]));}return out;}
+function mcs(P,n){return shuffle(P).slice(0,n).map(qMC);}
+function make(mode){
+  var qs=[];
+  if(mode==='omtrek'){qs=mcs(P24,2).concat(cyc(K24,8,qOmtrek));}
+  else if(mode==='cirkel'){qs=mcs(P25.slice(0,5),2).concat(cyc(K25,8,qCirkel));}
+  else if(mode==='sector'){qs=mcs(P25.slice(5),2).concat(cyc(K25S,8,qSector));}
+  else if(mode==='vier'){qs=mcs(P26,2).concat(cyc(K26,8,qVier));}
+  else{qs=mcs(P24.concat(P25,P26),2).concat([qOmtrek(),qOmtrek(),qCirkel(),qCirkel(),qSector(),qSector(),qVier(),qVier()]);}
+  return shuffle(qs);
+}
+function start(mode,qs){S.mode=mode;S.qs=qs||make(mode);S.i=0;S.score=0;S.done=false;S.answered=false;S.ok=false;S.wrong=[];S.pick=null;render();window.scrollTo(0,0);}
+
+/* ---------- schermen ---------- */
+function home(){
+  app.innerHTML='<a class="link" href="/school/#vwo/wiskunde">← Alle oefentoetsen</a><h1>Vlakke meetkunde</h1><p class="sub">Hoofdstuk 2 · 2.4 t/m 2.6 · cirkels en vierhoeken</p>'
+  +'<div class="menu">'
+  +'<button class="mode" data-act="mode" data-v="toets"><b>Oefentoets 2.4 t/m 2.6</b><span>10 vragen door elkaar over cirkels, sectoren en vierhoeken.</span></button>'
+  +'<button class="mode" data-act="mode" data-v="omtrek"><b>2.4 Omtrek van een cirkel</b><span>Omtrek, diameter, wielen en afstanden.</span></button>'
+  +'<button class="mode" data-act="mode" data-v="cirkel"><b>2.5 Oppervlakte van een cirkel</b><span>Eenheden, rotondes, hectare en meer.</span></button>'
+  +'<button class="mode" data-act="mode" data-v="sector"><b>2.5 Sectoren</b><span>Oppervlakte, boog en omtrek van een sector.</span></button>'
+  +'<button class="mode" data-act="mode" data-v="vier"><b>2.6 Oppervlakte van vierhoeken</b><span>Parallellogram, trapezium, vlieger en samengestelde figuren.</span></button>'
+  +'<button class="mode" data-act="mode" data-v="formules"><b>Formules op een rij</b><span>Alles wat je moet kennen, met voorbeelden.</span></button>'
+  +'</div>';
+}
+function formules(){
+  app.innerHTML='<div class="top"><button class="link" data-act="back">← Menu</button></div><h1>Formules op een rij</h1>'
+  +'<div class="card"><h3 style="margin-top:0">2.4 Omtrek van een cirkel</h3><ul class="pts">'
+  +'<li><b>omtrek = π · diameter</b>, en <b>diameter = 2 · straal</b>. Dus omtrek = 2 · π · r.</li>'
+  +'<li>π ≈ 3,14159… Gebruik de π-toets van je rekenmachine.</li>'
+  +'<li>Een wiel dat één keer rondgaat, legt een afstand af gelijk aan de omtrek.</li>'
+  +'<li>Rond pas aan het eind af. Reken in een vervolgvraag met het onafgeronde antwoord.</li></ul>'
+  +'<h3>2.5 Oppervlakte van een cirkel</h3><ul class="pts">'
+  +'<li><b>oppervlakte = π · straal²</b>. Eerst de straal bepalen als je de diameter hebt.</li>'
+  +'<li>Eenheden: 1 m² = 10 000 cm², 1 dm² = 100 cm², 1 ha = 10 000 m².</li></ul>'
+  +'<h3>2.5 Sectoren</h3><ul class="pts">'
+  +'<li>Een sector heeft een middelpuntshoek a°. Hele cirkel: 360°.</li>'
+  +'<li><b>oppervlakte sector = (a/360) · π · straal²</b></li>'
+  +'<li><b>lengte boog = (a/360) · π · diameter</b></li>'
+  +'<li><b>omtrek sector = 2 · straal + lengte boog</b></li></ul>'
+  +'<h3>2.6 Oppervlakte van vierhoeken</h3><table class="tbl"><tr><th>Figuur</th><th>Formule</th></tr>'
+  +'<tr><td>Parallellogram</td><td>zijde × bijbehorende hoogte</td></tr>'
+  +'<tr><td>Trapezium</td><td>½ × (a + b) × h</td></tr>'
+  +'<tr><td>Vlieger</td><td>½ × ene diagonaal × andere diagonaal</td></tr></table>'
+  +'<ul class="pts"><li>Een zijde en de bijbehorende hoogte staan <b>loodrecht</b> op elkaar.</li>'
+  +'<li>Trapezium: minstens één paar evenwijdige zijden (a en b).</li>'
+  +'<li>Ingewikkelde figuur: <b>splitsen</b> in rechthoeken en driehoeken, of een stukje <b>erbij</b> voegen en daarna aftrekken.</li></ul></div>'
+  +'<button class="primary" data-act="mode" data-v="toets">Nu oefenen</button>';
+}
+function answerUI(q){
+  var dis=S.answered?' disabled':'',h='';
+  if(q.type==='mc'){
+    h+='<div class="opts">';
+    q.opts.forEach(function(t,i){var c='ans';if(S.answered&&i===q.answer){c+=' right';}else if(S.answered&&S.pick===i&&!S.ok){c+=' wrong';}h+='<button class="'+c+'" data-act="ans" data-v="'+i+'"'+dis+'>'+t+'</button>';});
+    h+='</div>';
+  }else{
+    var ic=S.answered?(S.ok?' right':' wrong'):'';
+    h+='<div class="numrow"><input id="num" class="'+ic.trim()+'" type="text" inputmode="decimal" autocomplete="off" placeholder="Jouw antwoord" aria-label="Jouw antwoord"'+dis+(S.answered?' value="'+S.pick+'"':'')+'><span class="unit">'+q.unit+'</span></div>';
+    if(!S.answered){h+='<button class="primary" data-act="check">Controleer</button><p class="small" id="hint">Schrijf een komma of punt, zoals 12,5.</p>';}
+  }
+  return h;
+}
+function feedback(q){
+  if(!S.answered){return '';}
+  var body=q.explain;
+  if(q.type==='num'&&!S.ok){body='Goed antwoord: '+nl(q.ans)+' '+q.unit+'. '+body;}
+  var t='<div class="fb '+(S.ok?'ok':'bad')+'"><b>'+(S.ok?'Goed!':'Niet goed.')+'</b>'+body+'</div>';
+  t+='<button class="primary" data-act="next">'+(S.i+1>=S.qs.length?'Bekijk resultaat':'Volgende vraag')+'</button>';
+  return t;
+}
+function question(){
+  var q=S.qs[S.i];
+  app.innerHTML='<div class="top"><button class="link" data-act="back">← Menu</button><span>Vraag '+(S.i+1)+' van '+S.qs.length+'</span><span>Goed: '+S.score+'</span></div>'
+  +'<div class="bar"><i style="width:'+(S.i/S.qs.length*100)+'%"></i></div><div class="card"><h2>'+q.prompt+'</h2>'+(q.svg||'')+answerUI(q)+feedback(q)+'</div>';
+  var n=document.getElementById('num');if(n&&!S.answered){n.focus({preventScroll:true});}
+}
+function finish(){
+  var n=S.qs.length,m=S.score>=n?'Alles goed. Top!':S.score>=Math.ceil(n*0.8)?'Bijna perfect.':S.score>=Math.ceil(n*0.6)?'Goed bezig, nog even oefenen.':'Blijf oefenen, het komt vanzelf.';
+  app.innerHTML='<div class="card"><h2>Klaar</h2><div class="big">'+S.score+' van '+n+'</div><p>'+m+'</p>'
+  +(S.wrong.length?'<button class="primary" data-act="retry">Alleen de foute vragen opnieuw ('+S.wrong.length+')</button>':'')
+  +'<button class="'+(S.wrong.length?'ghost':'primary')+'" data-act="again">Nieuwe ronde</button><button class="ghost" data-act="back">Terug naar menu</button></div>';
+}
+function render(){if(!S.mode){home();}else if(S.mode==='formules'){formules();}else if(S.done){finish();}else{question();}}
+function done(ok,val){var q=S.qs[S.i];S.answered=true;S.ok=ok;S.pick=val;if(ok){S.score++;}else{S.wrong.push(q);}render();}
+function checkNum(){
+  var q=S.qs[S.i],n=document.getElementById('num');if(!n||S.answered){return;}
+  var raw=n.value.trim().replace(/\s+/g,'').replace(',','.'),h=document.getElementById('hint');
+  if(!/^\d*\.?\d+$/.test(raw)){if(h){h.textContent='Vul een getal in, bijvoorbeeld 12,5.';}return;}
+  var dd=(raw.split('.')[1]||'').length;
+  if(q.dec!=null&&dd>q.dec){if(h){h.textContent='Rond af: '+(q.dec===0?'geen decimalen.':q.dec===1?'één decimaal.':'twee decimalen.');}return;}
+  done(Math.abs(parseFloat(raw)-q.ans)<1e-9,n.value.trim());
+}
+app.addEventListener('click',function(e){
+  var b=e.target.closest('[data-act]');if(!b||b.disabled){return;}
+  var act=b.getAttribute('data-act'),v=b.getAttribute('data-v'),q=S.qs[S.i];
+  if(act==='mode'){if(v==='formules'){S.mode='formules';render();window.scrollTo(0,0);}else{start(v);}}
+  else if(act==='back'){S.mode=null;render();window.scrollTo(0,0);}
+  else if(act==='ans'){if(S.answered){return;}var i=parseInt(v,10);done(i===q.answer,i);}
+  else if(act==='check'){checkNum();}
+  else if(act==='next'){S.i++;S.answered=false;S.ok=false;S.pick=null;if(S.i>=S.qs.length){S.done=true;}render();window.scrollTo(0,0);}
+  else if(act==='retry'){start(S.mode,shuffle(S.wrong));}
+  else if(act==='again'){start(S.mode);}
+});
+app.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='num'){e.preventDefault();checkNum();}});
+render();
+})();
+</script>
+</body>
+</html>

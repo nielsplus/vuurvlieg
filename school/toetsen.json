@@ -35,7 +35,20 @@
       "id": "vwo",
       "titel": "VWO",
       "omschrijving": "Oefentoetsen voor het vwo.",
-      "vakken": []
+      "vakken": [
+        {
+          "id": "wiskunde",
+          "titel": "Wiskunde",
+          "omschrijving": "Hoofdstuk 2 Vlakke meetkunde.",
+          "toetsen": [
+            {
+              "titel": "Vlakke meetkunde 2.4 t/m 2.6",
+              "omschrijving": "Omtrek en oppervlakte van een cirkel, sectoren, parallellogram, trapezium en vlieger. Rondes van 10 vragen met uitleg.",
+              "href": "/school/toetsen/vwo-wiskunde-vlakke-meetkunde/"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
