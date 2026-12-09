@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Rituelen en symbolen (hoofdstuk 4) | HAVO Levensbeschouwing | vuurvlieg.com</title>
+<style>
+:root{--bg:#eef1f6;--card:#ffffff;--ink:#1c2333;--muted:#586177;--line:#d5dbe6;--accent:#2f5fd0;--accent-ink:#ffffff;--ok:#1a7f48;--okbg:#e2f3ea;--bad:#b83227;--badbg:#fbe6e3;--svg:#1c2333;--mbody:#c9d1df;--mface:#fbfaf3;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121722;--card:#1b2232;--ink:#e8ecf5;--muted:#9aa4ba;--line:#2e3850;--accent:#7ea2ff;--accent-ink:#0f1626;--ok:#5fd394;--okbg:#17352a;--bad:#ff8f84;--badbg:#3b1f1d;--svg:#e8ecf5;--mbody:#38425a;--mface:#e9e6d8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121722;--card:#1b2232;--ink:#e8ecf5;--muted:#9aa4ba;--line:#2e3850;--accent:#7ea2ff;--accent-ink:#0f1626;--ok:#5fd394;--okbg:#17352a;--bad:#ff8f84;--badbg:#3b1f1d;--svg:#e8ecf5;--mbody:#38425a;--mface:#e9e6d8;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:520px;margin:0 auto;padding:16px 16px 40px}
+h1{font-size:30px;line-height:1.15;margin:12px 0 4px;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:20px;line-height:1.3;margin:0 0 12px;text-wrap:balance}
+h3{font-size:16px;margin:18px 0 6px}
+p{margin:0 0 10px}
+.sub{color:var(--muted);margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.menu{display:grid;gap:10px;margin-top:14px}
+.mode{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-height:64px}
+.mode b{display:block;font-size:17px}
+.mode span{color:var(--muted);font-size:14px}
+.lbl{font-size:13px;color:var(--muted);margin-top:16px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:14px;color:var(--muted)}
+.link{background:none;border:0;padding:8px 0;color:var(--accent);font-size:14px;min-height:44px}
+a.link{display:inline-flex;align-items:center;text-decoration:none}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.opts{display:grid;gap:8px}
+.ans{min-height:48px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px;font-size:16px;text-align:left}
+.ans.c{text-align:center}
+.ans.right{background:var(--okbg);border-color:var(--ok)}
+.ans.wrong{background:var(--badbg);border-color:var(--bad)}
+.ans:disabled{cursor:default}
+.primary{width:100%;min-height:50px;margin-top:10px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:16px}
+.primary:disabled{opacity:.45;cursor:default}
+.ghost{width:100%;min-height:48px;margin-top:8px;border:1px solid var(--line);background:var(--card);border-radius:10px;font-size:15px}
+.fb{margin-top:12px;padding:12px 14px;border-radius:10px;font-size:15px}
+.fb.ok{background:var(--okbg);border:1px solid var(--ok)}
+.fb.bad{background:var(--badbg);border:1px solid var(--bad)}
+.fb b{display:block;margin-bottom:2px}
+.small{font-size:13px;color:var(--muted);margin-top:8px}
+.big{font-size:44px;font-weight:800;line-height:1.1;margin:4px 0 6px}
+.numrow{display:flex;align-items:center;gap:10px}
+.numrow input{flex:1;min-width:0;min-height:50px;font:inherit;font-size:20px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.numrow input.right{border-color:var(--ok);background:var(--okbg)}
+.numrow input.wrong{border-color:var(--bad);background:var(--badbg)}
+.unit{font-size:18px;font-weight:700}
+svg.fig{width:100%;height:auto;display:block;margin:0 0 12px;background:color-mix(in srgb,var(--bg) 55%,var(--card));border-radius:10px}
+.w{stroke:var(--svg);stroke-width:3;fill:none;stroke-linecap:round}
+.sv{stroke:var(--svg);stroke-width:2.5;fill:none;stroke-linecap:round}
+.t{fill:var(--svg);font:600 13px system-ui,sans-serif}
+.mbody{fill:var(--mbody);stroke:var(--svg);stroke-width:1.5}
+.mface{fill:var(--mface);stroke:var(--svg);stroke-width:1.2}
+.mt{stroke:#1c2333;stroke-width:1.2}
+.mn{fill:#1c2333;font:600 13px system-ui,sans-serif}
+.needle{stroke:#1c2333;stroke-width:2.2;stroke-linecap:round}
+.term{fill:#1c2333;stroke:#1c2333}
+.termr{fill:#d43a2f;stroke:#7a1c15;stroke-width:1.5}
+.lead{stroke:#d43a2f;stroke-width:5;stroke-linecap:round}
+.mat{fill:color-mix(in srgb,var(--accent) 25%,var(--card));stroke:var(--svg);stroke-width:2}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 10px}
+.tbl td,.tbl th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
+ul.pts{margin:0 0 10px;padding-left:20px}
+ul.pts li{margin:3px 0}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+(function(){
+var app=document.getElementById('app');
+var S={mode:null,qs:[],i:0,score:0,done:false,answered:false,ok:false,wrong:[],pick:null};
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function nl(x){return String(+(+x).toFixed(4)).replace('.',',');}
+function rnd(x,d){return +(+x).toFixed(d);}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function m(x){return nl(x).replace('-','−');}
+function par(x){return x<0?'('+m(x)+')':m(x);}
+function N(prompt,ans,dec,unit,explain,svg){
+  var tail=dec===0?' Rond af op gehelen.':dec===1?' Rond af op één decimaal.':dec===2?' Rond af op twee decimalen.':'';
+  return {type:'num',prompt:prompt+tail,unit:unit,ans:dec==null?rnd(ans,4):rnd(ans,dec),dec:dec,explain:explain,svg:svg||''};
+}
+function sgnb(b){return b>0?' + '+m(b):b<0?' − '+m(-b):'';}
+function Fd(a,b,xv,yv){xv=xv||'x';yv=yv||'y';var c=a===1?xv:a===-1?'−'+xv:(a<0?'−':'')+nl(Math.abs(a))+xv;return yv+' = '+c+sgnb(b);}
+function Frev(a,b,xv,yv){xv=xv||'x';yv=yv||'y';return yv+' = '+m(b)+(a<0?' − ':' + ')+(Math.abs(a)===1?'':nl(Math.abs(a)))+xv;}
+function Ff(p,q,b){if(q<0){p=-p;q=-q;}var c;if(q===1){c=p===1?'x':p===-1?'−x':(p<0?'−':'')+Math.abs(p)+'x';}else{c=(p<0?'−':'')+'('+Math.abs(p)+'/'+q+')x';}return 'y = '+c+sgnb(b);}
+function Pt(x,y){return '('+m(x)+', '+m(y)+')';}
+function uniq(arr,correct,n){var out=[],seen={};seen[correct]=1;arr.forEach(function(s){if(!seen[s]&&out.length<n){seen[s]=1;out.push(s);}});return out;}
+function qMC(p){
+  var idx=shuffle(p[1].map(function(_,i){return i;}));
+  return {type:'mc',prompt:p[0],opts:idx.map(function(i){return p[1][i];}),answer:idx.indexOf(0),explain:p[2]};
+}
+
+function mcF(prompt,correct,wrongs,explain){return qMC([prompt,[correct].concat(uniq(wrongs,correct,3)),explain]);}
+function tableHTML(){return '';}
+
+var PSY=[
+ ['Wat is het verschil tussen een teken en een symbool?',['Een teken heeft één eenduidige boodschap, een symbool verwijst naar meerdere dingen','Een teken is groter dan een symbool','Een symbool staat alleen op borden','Er is geen verschil'],'Een teken is eenduidig (bijvoorbeeld een verkeersbord). Een symbool is meerduidig en verwijst ook naar zin en levensbeschouwing.'],
+ ['Waarom is het verkeersbord "verboden in te rijden" een teken en geen symbool?',['Het brengt maar één boodschap over en die is heel helder','Het is rood','Het hangt buiten','Het verwijst naar het christendom'],'De informatie die een teken geeft is eenduidig: hier niet inrijden!'],
+ ['Waarom is het kruis een symbool?',['Het verwijst naar meerdere dingen, zoals het christendom en de dood, en de betekenis is niet altijd helder','Het geeft één duidelijke opdracht','Het komt alleen in het christendom voor','Het is een verkeersteken'],'Een kruis kan verwijzen naar het christendom en naar de dood, maar ook naar de mens. Het komt in veel culturen voor en is veel ouder dan het christendom.'],
+ ['Wat betekent meerduidig?',['Er zijn meerdere betekenissen mogelijk','Er is maar één betekenis','Het betekent niets','Het is een teken'],'Een symbool is meerduidig: het kan naar meerdere dingen verwijzen.'],
+ ['Wat betekent eenduidig?',['Er is maar één duidelijke betekenis','Er zijn veel betekenissen','Het is een symbool','Het is verboden'],'Een teken is eenduidig, bijvoorbeeld een verkeersbord.'],
+ ['Naar wat verwijst een symbool ook, in tegenstelling tot een teken?',['Naar zin en levensbeschouwing','Naar de weg','Naar een prijs','Naar een uitgang'],'Een symbool kan onderdeel zijn van een levensbeschouwing. Een teken is niet levensbeschouwelijk van aard.'],
+ ['Waarmee is het kruis in het christendom verbonden?',['Met Jezus en zijn kruisdood','Met de hond','Met de zon','Met het water'],'Het symbool van het kruis is voor christenen verbonden met de persoon van Jezus en zijn kruisdood.'],
+ ['Waar staat de horizontale lijn van het kruis voor, als symbool voor de mens?',['Het aardse bestaan (de verticale lijn staat voor het verlangen naar het hogere)','Het verlangen naar het hogere','De dood','Het water'],'De horizontale lijn verwijst naar het aardse bestaan, de verticale lijn drukt het verlangen naar het hogere uit.'],
+ ['Kan alles een symbool worden?',['Ja, ook water, bloemen, dieren, voedsel en handelingen','Nee, alleen kruisen','Nee, alleen voorwerpen in een kerk','Nee, alleen verkeersborden'],'Niet alleen dingen maar ook handelingen kunnen tot symbool worden.'],
+ ['Waar is een hond een symbool voor?',['Trouw','Vrijheid','Honger','Ruzie'],'Een hond is bijvoorbeeld symbool van trouw.'],
+ ['Waar verwijst rijst strooien bij een bruiloft naar?',['Vruchtbaarheid','Geld','Honger','De dood'],'Je kunt rijst koken en opeten, maar bij een bruiloft krijgt de rijst een symbolische betekenis en verwijst naar vruchtbaarheid.'],
+ ['Wanneer is een kerstboom meer dan zomaar een boom?',['Als je hem versiert en van lichtjes voorziet om je verlangen naar de komst van het licht uit te drukken','Als hij groot is','Als hij nep is','Als je hem in de tuin zet'],'Door de boom te versieren krijgt hij een diepere betekenis: hij is een symbool geworden.']
+];
+var TS=[
+ ['Een verkeersbord dat zegt dat je ergens niet mag inrijden.','Teken'],
+ ['Het wiskundige teken ≠ (is niet gelijk aan).','Teken'],
+ ['Het eurotekentje € in de economie.','Teken'],
+ ['Het kruis dat verwijst naar Jezus, de dood en het verlangen naar het hogere.','Symbool'],
+ ['Een hond als beeld van trouw.','Symbool'],
+ ['De rijst die bij een bruiloft wordt gestrooid en verwijst naar vruchtbaarheid.','Symbool'],
+ ['De versierde kerstboom met lichtjes, die verwijst naar de komst van het licht.','Symbool'],
+ ['Water dat bij de doop wordt gebruikt en verwijst naar leven en dood.','Symbool']
+];
+function qTS(){var w=pick(TS),o=w[1]==='Teken'?'Symbool':'Teken';
+  return mcF('Teken of symbool? '+w[0],w[1],[o],w[1]==='Teken'?'Het heeft één eenduidige boodschap en is niet levensbeschouwelijk: een teken.':'Het verwijst naar meer dan één ding en naar zin en levensbeschouwing: een symbool.');}
+
+var PRI=[
+ ['Wat zijn de drie kenmerken van een ritueel?',['Symbolische handelingen, op een vast tijdstip of bij een bepaalde gelegenheid, volgens een vast patroon','Een lange duur, een kerk en een priester','Muziek, eten en kleding','Een plek, een boek en een leider'],'Ritueel: een handeling met 1 een symbolische betekenis die 2 op een vast tijdstip of bij een bepaalde gelegenheid plaatsvindt en 3 volgens een vast patroon wordt uitgevoerd.'],
+ ['Waarom is rijst gooien bij een huwelijk een symbolische handeling?',['Het gaat niet om praktisch nut maar om de betekenis van de handeling','Omdat rijst lekker is','Omdat het de bruid helpt','Omdat het een spel is'],'Je zou de rijst ook kunnen koken en opeten, maar bij een symbolische handeling gaat het om de betekenis.'],
+ ['Wat zijn voorbeelden van eenvoudige symbolische handelingen zonder voorwerp?',['Buigen voor iemand en knielen','Rijst koken en eten','Een kaars kopen','Een boek lezen'],'Er hoort geen voorwerp bij: de handeling zelf heeft de betekenis.'],
+ ['Wat gebeurt er bij een ritueel op symbolische wijze?',['Er wordt een boodschap overgebracht en mensen tonen hun gevoelens en diepe overtuigingen','Er wordt een toets gemaakt','Er wordt een spel gespeeld','Er wordt geld verdiend'],'Een ritueel laat mensen hun gevoelens en overtuigingen zien.'],
+ ['Wat betekent "een vast patroon" bij een ritueel?',['Het ritueel wordt steeds op dezelfde manier uitgevoerd','Het gebeurt op een willekeurig moment','Iedereen mag het zelf bedenken','Het is verboden'],'Een ritueel doe je precies op deze wijze en niet anders.'],
+ ['Waarom is een hand geven een ritueel, maar beide linkerbenen optillen niet?',['Een hand geven hoort bij het vaste patroon van kennismaken, het linkerbeen niet','Omdat een hand groter is dan een been','Omdat het been pijn doet','Omdat linkerbenen kleiner zijn'],'Het vaste patroon bepaalt wat bij het ritueel hoort.'],
+ ['Wat voor ritueel is "goedemorgen" zeggen tegen je huisgenoten?',['Een ontmoetingsritueel','Een afscheidsritueel','Een overgangsritueel','Een magisch ritueel'],'Ontmoetingsrituelen drukken uit dat men blij is elkaar te treffen. Bij afscheidsrituelen zeg je bijvoorbeeld tot ziens.'],
+ ['Wat voor ritueel is een kus en "tot ziens" zeggen na een bezoek aan opa en oma?',['Een afscheidsritueel','Een ontmoetingsritueel','Een huwelijksritueel','Een inwijdingsritueel'],'Dat is een afscheidsritueel: je neemt afscheid van elkaar.'],
+ ['Op welke dag vindt jaarlijks de Nationale Dodenherdenking plaats?',['Op 4 mei','Op 5 mei','Op 1 januari','Op 25 december'],'De herdenking vindt jaarlijks op een vaste dag plaats: 4 mei. Dat past bij kenmerk 2 van een ritueel.'],
+ ['Waar verwijst een rouwkrans onder meer naar?',['Naar oneindigheid, want een cirkel kent geen begin of eind','Naar vrolijkheid','Naar het weer','Naar geld'],'De vorm van een cirkel, zonder begin of eind, verwijst naar oneindigheid. Met een rouwkrans eert men de overledenen.'],
+ ['Waarom zijn rituelen vaak streekgebonden?',['In verschillende landen zijn er verschillende gebruiken, zoals zoenen in Frankrijk of buigen in Japan','Omdat iedereen hetzelfde doet','Omdat rituelen niet bestaan','Omdat rituelen uit boeken komen'],'Zo is het in Frankrijk normaal om klasgenoten te kussen, en in Japan buigen mensen naar elkaar in plaats van een hand te geven.'],
+ ['Wat betekent in Japan een diepe buiging?',['Wie het diepst buigt, staat het laagst in rang','Wie het diepst buigt, staat het hoogst in rang','Iedereen buigt even diep','Het betekent niets'],'Een buiging is daar een begroeting, en de diepte laat de rang zien.']
+];
+var KEN=[
+ ['Een hindoe neemt een ritueel bad in de Ganges.',1],
+ ['Een moslim wast zich voor het vrijdagavondgebed.',1],
+ ['Mensen buigen of knielen voor iemand.',1],
+ ['Elk jaar op 4 mei is de Nationale Dodenherdenking.',2],
+ ['In december wordt de kerstboom gezet, niet op een willekeurig moment.',2],
+ ['Voor het eten bidt men elke dag even.',2],
+ ['Bij kennismaking geef je een hand en niet een voet, en elke keer op dezelfde manier.',3],
+ ['Bij een huwelijkssluiting komt eerst muziek, dan een toespraak, dan het ja-woord en dan de ringen, altijd in die volgorde.',3]
+];
+var KN=['Kenmerk 1: symbolische handelingen','Kenmerk 2: op een vast tijdstip of bij een bepaalde gelegenheid','Kenmerk 3: volgens een vast patroon'];
+function qKen(){var w=pick(KEN),c=KN[w[1]-1];
+  return mcF('Welk kenmerk van een ritueel zie je hier vooral? '+w[0],c,KN.filter(function(x){return x!==c;}),c+'.');}
+var RIT=[
+ ['Elkaar een high five geven.',true],['Een vlag halfstok hangen.',true],['Elkaar omhelzen als begroeting.',true],['Een rouwkrans leggen bij een monument.',true],['Een stoel versieren voor de jarige.',true],['Zwaaien naar een bekende op afstand.',true],
+ ['Rijst koken om te eten.',false],['Een kopje thee maken omdat je dorst hebt.',false],['Een broodje smeren voor de lunch.',false]
+];
+function qRit(){var w=pick(RIT);
+  return mcF('Is dit een ritueel? '+w[0],w[1]?'Ja, het is een symbolische handeling met een vast patroon':'Nee, het gaat hier om praktisch nut',[w[1]?'Nee, het gaat hier om praktisch nut':'Ja, het is een symbolische handeling met een vast patroon'],w[1]?'Het gaat om de betekenis van de handeling en ze wordt steeds op dezelfde manier gedaan: een ritueel.':'Hier gaat het om praktisch nut en niet om een symbolische betekenis, dus geen ritueel.');}
+
+var POV=[
+ ['Wat zijn de belangrijkste overgangen in het leven van ieder mens?',['Geboorte en overlijden','Een nieuwe school en een nieuwe baan','Verjaardagen en vakanties','Winter en zomer'],'Op zulke momenten hebben mensen behoefte om hun diepste gevoelens en verlangens uit te drukken, vaak met rituelen.'],
+ ['Waarom vinden bij overgangen vaak rituelen plaats?',['Mensen willen hun diepste gevoelens en verlangens tot uitdrukking brengen','Het is verplicht','Het is gezellig','Het kost weinig tijd'],'Rituelen helpen om gevoelens te uiten, bijvoorbeeld bij afscheid en nieuw begin.'],
+ ['Wat kreeg de overledene waarschijnlijk mee in het graf bij de Neanderthalers?',['Een bijl, voor een veilige reis naar de andere wereld','Een boek','Een telefoon','Een schilderij'],'Waarschijnlijk kenden de Neanderthalers al begrafenisrituelen.'],
+ ['Welke gevoelens hoorden bij de overstap van de basisschool naar de middelbare school?',['Leuk, spannend, maar ook een beetje beangstigend','Alleen blijdschap','Alleen verdriet','Geen gevoelens'],'Je neemt afscheid van oude vrienden en leraren, en alles is nieuw. Daarom is er behoefte aan rituelen.'],
+ ['Wat is een voorbeeld van een ritueel bij het afscheid van de basisschool?',['Het afscheidsfeest met bijvoorbeeld een musical','Een toets','Een nieuwe tas kopen','Een nieuw rooster'],'Er wordt veel tijd en energie gestopt in zulke rituelen, zoals het instuderen van de musical.'],
+ ['Waar verwijzen de ringen bij een huwelijk naar?',['Naar liefde en trouw aan elkaar','Naar geld','Naar sieraden','Naar het weer'],'De ringen zijn niet zomaar een stukje edelmetaal, maar hebben een symbolische betekenis.'],
+ ['Wat is een choepa?',['Een baldakijn aan vier palen bij een joodse huwelijksinzegening','Een ring','Een gebed','Een tafel'],'Bruid en bruidegom staan onder een choepa. Het is ook een aanduiding voor de hele joodse huwelijksplechtigheid.'],
+ ['Waar verwijst de choepa naar?',['Naar de nieuwe levensfase: samen onder één dak wonen en vreugde en verdriet delen','Naar het weer','Naar de kerk','Naar de dood'],'De choepa verwijst naar het samen onder een dak wonen.'],
+ ['In welke volgorde verloopt een huwelijkssluiting meestal?',['Binnenkomst met muziek, toespraak, het ja-woord en dan de ringen','Eerst de ringen, dan de toespraak','Eerst het ja-woord, dan de muziek','Er is geen vaste volgorde'],'Bij zo’n ceremonie worden de rituele handelingen nauwkeurig en in de juiste volgorde uitgevoerd.'],
+ ['Wat is een ceremonie?',['Een plechtigheid met een vast patroon waarbij men rituelen voltrekt','Een toets op school','Een boek over rituelen','Een feestje zonder regels'],'Een voorbeeld is een huwelijksceremonie.'],
+ ['Waarom is een echtscheiding ook een overgangsmoment?',['Het is een pijnlijke overgang die ook de kinderen treft','Het is een feest','Het gebeurt elk jaar','Het is een sacrament'],'Ook hierbij kunnen mensen naar rituelen zoeken, die vaak positief werken voor het paar en de kinderen.'],
+ ['Wat gebeurde er bij de echtscheidingsceremonie van de ouders van Marco met de ringen?',['Ze gaven elkaar de ringen terug en beloofden ze te bewaren, een teken dat ze verbonden blijven','Ze gooiden de ringen weg','Ze verkochten de ringen','Ze droegen de ringen nog steeds'],'De ringen zijn een symbool dat ze op de een of andere manier verbonden blijven: samen blijven ze de ouders.'],
+ ['Wat beloofden de ouders van Marco in de ceremonie aan hun kinderen?',['Dat ze in goede harmonie voor hen zouden blijven zorgen','Dat ze bij elkaar blijven','Dat ze verhuizen','Dat ze nooit meer ruzie maken'],'Zij wilden voor hun kinderen blijven zorgen, ook al gingen ze uit elkaar.'],
+ ['Wat zijn sacramenten?',['Belangrijke christelijke gebruiken of rituelen','Boeken van de Bijbel','Feestdagen','Kerkgebouwen'],'Protestanten kennen er twee: doop en avondmaal. Katholieken kennen er meer.'],
+ ['Welke sacramenten kennen protestanten?',['Doop en avondmaal (of eucharistie)','Vormsel en biecht','Ziekenzalving en priesterwijding','Alleen het huwelijk'],'Katholieken kennen daarnaast het vormsel, de biecht, de ziekenzalving, de priesterwijding en het huwelijk.'],
+ ['Wat is de doop?',['Een inwijdingsritueel: iemand wordt opgenomen in de christelijke kerk','Een begrafenis','Een verjaardag','Een toets'],'Bij de doop wordt iemand opgenomen in de kerk. Water is daarbij een belangrijk symbool.'],
+ ['Welke betekenis heeft water bij de doop?',['Water kan leven schenken maar ook bedreigen: het oude leven sterft en de dopeling wordt opnieuw geboren als christen','Water is alleen om schoon te worden','Water betekent niets','Water is om te drinken'],'Beide betekenissen van water spelen een rol.'],
+ ['Wat wordt herdacht met het avondmaal (eucharistie)?',['De laatste maaltijd van Jezus met zijn leerlingen','De geboorte van Jezus','Het verhaal van Noach','De doop van Jezus'],'Katholieken zeggen eucharistie.'],
+ ['Wat is de biecht?',['Spijt betuigen voor gemaakte fouten','Een ring uitwisselen','Het besprenkelen met water','Een feestmaaltijd'],'De biecht is een katholiek sacrament.']
+];
+var PPL=[
+ ['Wat zijn heilige plaatsen?',['Bijzondere plaatsen die meer dan andere uitnodigen tot het voltrekken van rituelen, waar het heilige sterk aanwezig is','Plaatsen waar je mag winkelen','Plaatsen in een gebouw','Plaatsen die je niet mag bezoeken'],'Op zo’n plek is het heilige heel intens aanwezig.'],
+ ['Hoe beleefden mensen in oude culturen de wereld?',['Als één groot levend geheel met bijzondere krachten, waarin alles heilig was','Als een machine','Als een rekenopgave','Als een leeg gebied'],'Op enkele bijzondere plaatsen voelde men die diepere, heilige werkelijkheid extra sterk.'],
+ ['Welke gevoelens hadden mensen bij het heilige?',['Eerbied, maar ook angst','Alleen blijdschap','Alleen verveling','Geen gevoelens'],'Mensen hadden eerbied voor het heilige, maar waren er ook wel bang voor.'],
+ ['Welke plekken werden vroeger vaak als heilig aangevoeld?',['Hoge bergen, een opvallende heuvel, rivieren, een bron, een oude boom, een grot of een donker bos','Een supermarkt','Een school','Een parkeerplaats'],'Vooral plekken in het landschap die om een of andere reden opmerkelijk zijn.'],
+ ['Waarom waren heuvels in veengebieden bijzonder?',['Ze waren een veilig toevluchtsoord','Ze waren mooi gekleurd','Ze waren heel groot','Ze waren verboden'],'In ons land moest men altijd strijden tegen het water: bij overstroming kon je naar de heuvel vluchten (vergelijk vluchtheuvel).'],
+ ['Waarom waren grotten bijzonder?',['Ze waren een schuilplaats tegen barre weersomstandigheden en roofdieren, en er vonden al meer dan tienduizend jaar geleden rituelen plaats','Ze waren warm','Ze waren duur','Ze waren nieuw'],'Rotsschilderingen in grotten als Lascaux in Frankrijk laten dat zien.'],
+ ['Waarom staan in Nederland zoveel kerken op een heuvel?',['Een heuvel is veilig, was vaak al heilig en je staat er als het ware dichter bij God','Omdat het goedkoop is','Omdat er veel bergen zijn','Omdat de bouwvergunning dat vroeg'],'Een heuvel kan ook een symbolische functie hebben.'],
+ ['Wat gebeurde er vaak bij de komst van het christendom in Noord-Europa met heilige plaatsen?',['Er werden kerken gebouwd op plaatsen die al heilig waren','Alle heilige plaatsen werden verboden','Er werden alleen nieuwe plaatsen gekozen','Er werd niets gebouwd'],'Waar de oude Germanen of Kelten offers brachten, kon een christelijke kerk komen.'],
+ ['Wat betekent het dat een heilige plaats vaak met een verhaal samenhangt?',['Er horen verhalen over religieuze ervaringen bij','Er staat een bord','Er is een museum','Er is een winkel'],'Bij heilige plaatsen horen verhalen over religieuze ervaringen.']
+];
+var PL=[
+ ['Volgens de boeddhistische traditie kwam de Boeddha hier tot verlichting.','De Bodhiboom'],
+ ['Volgens de oude Grieken woonden de goden op de top hiervan.','De Olympus'],
+ ['Voor hindoes is deze rivier heilig. Veel hindoes hopen in de buurt te sterven zodat hun as hier kan worden uitgestrooid.','De Ganges'],
+ ['Voor moslims is de zwarte steen hier belangrijk.','De Kaäba in Mekka'],
+ ['Hier verscheen Maria in 1858 enkele keren aan Bernadette Soubirous.','De grot in Lourdes'],
+ ['Volgens het Nieuwe Testament verscheen Jezus na zijn verrijzenis hier aan zijn leerlingen.','De berg Tabor']
+];
+function qPl(){var w=pick(PL),o=PL.filter(function(x){return x!==w;}).map(function(x){return x[1];});
+  return mcF('Welke heilige plaats hoort hierbij? '+w[0],w[1],shuffle(o).slice(0,3),w[1]+' is voor die religie een heilige plaats.');}
+
+var BEGR=[
+ ['Ceremonie','Een plechtigheid met een vast patroon waarbij men rituelen voltrekt, bijvoorbeeld een huwelijksceremonie.'],
+ ['Choepa','Het huwelijksbaldakijn aan vier palen bij de joodse huwelijksceremonie.'],
+ ['Ritueel','Een handeling met een symbolische betekenis die op een vast tijdstip of bij een bepaalde gelegenheid plaatsvindt en volgens een vast patroon wordt uitgevoerd.'],
+ ['Symbool','Alles (voorwerpen, handelingen, dieren, bloemen of water) wat naar iets anders verwijst en een levensbeschouwelijke, meerduidige betekenis heeft.'],
+ ['Teken','Iets met een eenduidige boodschap die niet levensbeschouwelijk is, zoals een verkeersbord.'],
+ ['Sacrament','Een belangrijk christelijk gebruik of ritueel, zoals de doop en het avondmaal.'],
+ ['Inwijdingsritueel','Een ritueel waarbij iemand in een groep wordt opgenomen, bijvoorbeeld de doop.'],
+ ['Heilige plaats','Een bijzondere plaats die meer dan andere uitnodigt tot rituelen en waar het heilige intens aanwezig is.'],
+ ['Overgangsritueel','Een ritueel bij een belangrijke overgang in het leven, zoals geboorte, huwelijk of overlijden.']
+];
+function qBegr(){
+  var b=pick(BEGR),others=BEGR.filter(function(x){return x!==b;});
+  if(Math.random()<0.5){return mcF('Welk begrip hoort bij deze omschrijving: "'+b[1]+'"?',b[0],shuffle(others).slice(0,3).map(function(x){return x[0];}),b[0]+': '+b[1]);}
+  return mcF('Wat betekent het begrip "'+b[0]+'"?',b[1],shuffle(others).slice(0,3).map(function(x){return x[1];}),b[0]+': '+b[1]);
+}
+function make(mode){
+  var qs=[];
+  if(mode==='sy'){qs=mcs(PSY,6).concat([qTS(),qTS(),qTS(),qBegr()]);}
+  else if(mode==='ri'){qs=mcs(PRI,6).concat([qKen(),qKen(),qRit(),qRit()]);}
+  else if(mode==='ov'){qs=mcs(POV,8).concat([qBegr(),qBegr()]);}
+  else if(mode==='pl'){qs=mcs(PPL,5).concat([qPl(),qPl(),qPl(),qBegr(),qBegr()]);}
+  else if(mode==='begr'){var used={};while(qs.length<10){var q=qBegr();if(!used[q.prompt]){used[q.prompt]=1;qs.push(q);}}}
+  else{qs=mcs(PSY.concat(PRI,POV,PPL),4).concat([qTS(),qKen(),qRit(),qPl(),qBegr(),qBegr()]);}
+  return shuffle(qs);
+}
+function cyc(kinds,n,fn){var out=[],ks=shuffle(kinds);for(var i=0;i<n;i++){out.push(fn(ks[i%ks.length]));}return out;}
+function mcs(P,n){return shuffle(P).slice(0,n).map(qMC);}
+function start(mode,qs){S.mode=mode;S.qs=qs||make(mode);S.i=0;S.score=0;S.done=false;S.answered=false;S.ok=false;S.wrong=[];S.pick=null;render();window.scrollTo(0,0);}
+function home(){
+  app.innerHTML='<a class="link" href="/school/#havo/levensbeschouwing">← Alle oefentoetsen</a><h1>Hoofdstuk 4: Rituelen en symbolen</h1><p class="sub">Zonder de paragraaf over magische rituelen</p><div class="menu"><button class="mode" data-act="mode" data-v="toets"><b>Oefentoets hoofdstuk 4</b><span>10 vragen door elkaar.</span></button><button class="mode" data-act="mode" data-v="sy"><b>Over symbolen</b><span>Teken en symbool, alles kan symbool worden.</span></button><button class="mode" data-act="mode" data-v="ri"><b>Rituelen: drie kenmerken</b><span>Symbolische handelingen, vast tijdstip, vast patroon.</span></button><button class="mode" data-act="mode" data-v="ov"><b>Overgangsrituelen</b><span>Nieuwe school, huwelijk, echtscheiding en christelijke sacramenten.</span></button><button class="mode" data-act="mode" data-v="pl"><b>Rituelen en bijzondere plaatsen</b><span>Heilige plaatsen in de natuur.</span></button><button class="mode" data-act="mode" data-v="begr"><b>Begrippen</b><span>Oefen alle begrippen van het hoofdstuk.</span></button><button class="mode" data-act="mode" data-v="formules"><b>Op een rij</b><span>De stof kort samengevat.</span></button></div>';
+}
+function formules(){
+  app.innerHTML='<div class="top"><button class="link" data-act="back">← Menu</button></div><h1>Op een rij</h1><div class="card"><h3 style="margin-top:0">Teken en symbool</h3><ul class="pts"><li><b>Teken</b>: één eenduidige boodschap, niet levensbeschouwelijk (verkeersbord).</li><li><b>Symbool</b>: verwijst naar meerdere dingen (meerduidig) en naar zin en levensbeschouwing (kruis).</li><li>Alles kan symbool worden: water, bloemen, dieren, voedsel, voorwerpen en handelingen.</li></ul><h3>Drie kenmerken van een ritueel</h3><ul class="pts"><li>1 Symbolische handelingen.</li><li>2 Op een vast tijdstip of bij een bepaalde gelegenheid.</li><li>3 Volgens een vast patroon.</li><li>Rituelen zijn vaak streekgebonden.</li></ul><h3>Overgangsrituelen</h3><ul class="pts"><li>Geboorte en overlijden zijn de belangrijkste overgangen. Ook nieuwe school, huwelijk en echtscheiding.</li><li><b>Ceremonie</b>: plechtigheid met vast patroon waarbij men rituelen voltrekt. <b>Choepa</b>: huwelijksbaldakijn bij de joodse huwelijksceremonie.</li><li>Christelijke rituelen heten <b>sacramenten</b>. Protestanten: doop en avondmaal. Katholieken ook vormsel, biecht, ziekenzalving, priesterwijding en huwelijk.</li></ul><h3>Rituelen en bijzondere plaatsen</h3><ul class="pts"><li>Heilige plaatsen nodigen uit tot rituelen. Het heilige is er intens aanwezig. Mensen hebben eerbied, maar zijn er ook bang voor.</li><li>Voorbeelden: Bodhiboom, Olympus, Ganges, Kaäba in Mekka, grot in Lourdes, berg Tabor.</li><li>Kerken staan vaak op een heuvel: veilig, vaak al heilig en dichter bij God.</li></ul></div><button class="primary" data-act="mode" data-v="toets">Nu oefenen</button>';
+}
+function answerUI(q){
+  var dis=S.answered?' disabled':'',h='';
+  if(q.type==='mc'){
+    h+='<div class="opts">';
+    q.opts.forEach(function(t,i){var c='ans';if(S.answered&&i===q.answer){c+=' right';}else if(S.answered&&S.pick===i&&!S.ok){c+=' wrong';}h+='<button class="'+c+'" data-act="ans" data-v="'+i+'"'+dis+'>'+t+'</button>';});
+    h+='</div>';
+  }else{
+    var ic=S.answered?(S.ok?' right':' wrong'):'';
+    h+='<div class="numrow"><input id="num" class="'+ic.trim()+'" type="text" inputmode="decimal" autocomplete="off" placeholder="Jouw antwoord" aria-label="Jouw antwoord"'+dis+(S.answered?' value="'+S.pick+'"':'')+'><span class="unit">'+q.unit+'</span></div>';
+    if(!S.answered){h+='<button class="primary" data-act="check">Controleer</button><p class="small" id="hint">Schrijf een komma of punt, zoals 12,5. Negatief? Begin met een min.</p>';}
+  }
+  return h;
+}
+function feedback(q){
+  if(!S.answered){return '';}
+  var body=q.explain;
+  if(q.type==='num'&&!S.ok){body='Goed antwoord: '+nl(q.ans)+' '+q.unit+'. '+body;}
+  var t='<div class="fb '+(S.ok?'ok':'bad')+'"><b>'+(S.ok?'Goed!':'Niet goed.')+'</b>'+body+'</div>';
+  t+='<button class="primary" data-act="next">'+(S.i+1>=S.qs.length?'Bekijk resultaat':'Volgende vraag')+'</button>';
+  return t;
+}
+function question(){
+  var q=S.qs[S.i];
+  app.innerHTML='<div class="top"><button class="link" data-act="back">← Menu</button><span>Vraag '+(S.i+1)+' van '+S.qs.length+'</span><span>Goed: '+S.score+'</span></div>'
+  +'<div class="bar"><i style="width:'+(S.i/S.qs.length*100)+'%"></i></div><div class="card"><h2>'+q.prompt+'</h2>'+(q.svg||'')+answerUI(q)+feedback(q)+'</div>';
+  var n=document.getElementById('num');if(n&&!S.answered){n.focus({preventScroll:true});}
+}
+function finish(){
+  var n=S.qs.length,m=S.score>=n?'Alles goed. Top!':S.score>=Math.ceil(n*0.8)?'Bijna perfect.':S.score>=Math.ceil(n*0.6)?'Goed bezig, nog even oefenen.':'Blijf oefenen, het komt vanzelf.';
+  app.innerHTML='<div class="card"><h2>Klaar</h2><div class="big">'+S.score+' van '+n+'</div><p>'+m+'</p>'
+  +(S.wrong.length?'<button class="primary" data-act="retry">Alleen de foute vragen opnieuw ('+S.wrong.length+')</button>':'')
+  +'<button class="'+(S.wrong.length?'ghost':'primary')+'" data-act="again">Nieuwe ronde</button><button class="ghost" data-act="back">Terug naar menu</button></div>';
+}
+function render(){if(!S.mode){home();}else if(S.mode==='formules'){formules();}else if(S.done){finish();}else{question();}}
+function done(ok,val){var q=S.qs[S.i];S.answered=true;S.ok=ok;S.pick=val;if(ok){S.score++;}else{S.wrong.push(q);}render();}
+function checkNum(){
+  var q=S.qs[S.i],n=document.getElementById('num');if(!n||S.answered){return;}
+  var raw=n.value.trim().replace(/\s+/g,'').replace(',','.').replace('−','-'),h=document.getElementById('hint');
+  if(!/^-?\d*\.?\d+$/.test(raw)){if(h){h.textContent='Vul een getal in, bijvoorbeeld 12,5.';}return;}
+  var dd=(raw.split('.')[1]||'').length;
+  if(q.dec!=null&&dd>q.dec){if(h){h.textContent='Rond af: '+(['geen decimalen.','één decimaal.','twee decimalen.','drie decimalen.','vier decimalen.'][q.dec]);}return;}
+  done(Math.abs(parseFloat(raw)-q.ans)<1e-9,n.value.trim());
+}
+app.addEventListener('click',function(e){
+  var b=e.target.closest('[data-act]');if(!b||b.disabled){return;}
+  var act=b.getAttribute('data-act'),v=b.getAttribute('data-v'),q=S.qs[S.i];
+  if(act==='mode'){if(v==='formules'){S.mode='formules';render();window.scrollTo(0,0);}else{start(v);}}
+  else if(act==='back'){S.mode=null;render();window.scrollTo(0,0);}
+  else if(act==='ans'){if(S.answered){return;}var i=parseInt(v,10);done(i===q.answer,i);}
+  else if(act==='check'){checkNum();}
+  else if(act==='next'){S.i++;S.answered=false;S.ok=false;S.pick=null;if(S.i>=S.qs.length){S.done=true;}render();window.scrollTo(0,0);}
+  else if(act==='retry'){start(S.mode,shuffle(S.wrong));}
+  else if(act==='again'){start(S.mode);}
+});
+app.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='num'){e.preventDefault();checkNum();}});
+render();
+})();
+</script>
+</body>
+</html>

@@ -2,8 +2,8 @@
   "niveaus": [
     {
       "id": "havo",
-      "titel": "HAVO",
-      "omschrijving": "Oefentoetsen voor de havo.",
+      "titel": "HAVO klas 1",
+      "omschrijving": "Klas 1 havo, toetsweek 2.",
       "vakken": [
         {
           "id": "science",
@@ -28,13 +28,30 @@
               "href": "/school/toetsen/havo-muziek-noten-lezen/"
             }
           ]
+        },
+        {
+          "id": "levensbeschouwing",
+          "titel": "Levensbeschouwing",
+          "omschrijving": "Hoofdstuk 1 Over wat echt belangrijk is en hoofdstuk 4 Rituelen en symbolen.",
+          "toetsen": [
+            {
+              "titel": "Hoofdstuk 1 Over wat echt belangrijk is",
+              "omschrijving": "Levensvragen, levensbeschouwing, filosofie en een goed gesprek. Rondes van 10 meerkeuzevragen met uitleg.",
+              "href": "/school/toetsen/havo-levensbeschouwing-hoofdstuk-1/"
+            },
+            {
+              "titel": "Hoofdstuk 4 Rituelen en symbolen",
+              "omschrijving": "Teken en symbool, drie kenmerken van een ritueel, overgangsrituelen en heilige plaatsen (zonder magische rituelen). Rondes van 10 meerkeuzevragen met uitleg.",
+              "href": "/school/toetsen/havo-levensbeschouwing-hoofdstuk-4/"
+            }
+          ]
         }
       ]
     },
     {
       "id": "vwo",
-      "titel": "VWO",
-      "omschrijving": "Oefentoetsen voor het vwo.",
+      "titel": "VWO jaar 2",
+      "omschrijving": "Jaar 2 vwo, toetsweek 2.",
       "vakken": [
         {
           "id": "wiskunde",
