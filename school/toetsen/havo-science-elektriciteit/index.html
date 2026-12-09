@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Elektriciteit | HAVO Science | vuurvlieg.com</title>
+<style>
+:root{--bg:#eef1f6;--card:#ffffff;--ink:#1c2333;--muted:#586177;--line:#d5dbe6;--accent:#2f5fd0;--accent-ink:#ffffff;--ok:#1a7f48;--okbg:#e2f3ea;--bad:#b83227;--badbg:#fbe6e3;--svg:#1c2333;--mbody:#c9d1df;--mface:#fbfaf3;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121722;--card:#1b2232;--ink:#e8ecf5;--muted:#9aa4ba;--line:#2e3850;--accent:#7ea2ff;--accent-ink:#0f1626;--ok:#5fd394;--okbg:#17352a;--bad:#ff8f84;--badbg:#3b1f1d;--svg:#e8ecf5;--mbody:#38425a;--mface:#e9e6d8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121722;--card:#1b2232;--ink:#e8ecf5;--muted:#9aa4ba;--line:#2e3850;--accent:#7ea2ff;--accent-ink:#0f1626;--ok:#5fd394;--okbg:#17352a;--bad:#ff8f84;--badbg:#3b1f1d;--svg:#e8ecf5;--mbody:#38425a;--mface:#e9e6d8;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:520px;margin:0 auto;padding:16px 16px 40px}
+h1{font-size:30px;line-height:1.15;margin:12px 0 4px;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:20px;line-height:1.3;margin:0 0 12px;text-wrap:balance}
+h3{font-size:16px;margin:18px 0 6px}
+p{margin:0 0 10px}
+.sub{color:var(--muted);margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.menu{display:grid;gap:10px;margin-top:14px}
+.mode{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-height:64px}
+.mode b{display:block;font-size:17px}
+.mode span{color:var(--muted);font-size:14px}
+.lbl{font-size:13px;color:var(--muted);margin-top:16px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:14px;color:var(--muted)}
+.link{background:none;border:0;padding:8px 0;color:var(--accent);font-size:14px;min-height:44px}
+a.link{display:inline-flex;align-items:center;text-decoration:none}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.opts{display:grid;gap:8px}
+.ans{min-height:48px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px;font-size:16px;text-align:left}
+.ans.c{text-align:center}
+.ans.right{background:var(--okbg);border-color:var(--ok)}
+.ans.wrong{background:var(--badbg);border-color:var(--bad)}
+.ans:disabled{cursor:default}
+.primary{width:100%;min-height:50px;margin-top:10px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:16px}
+.primary:disabled{opacity:.45;cursor:default}
+.ghost{width:100%;min-height:48px;margin-top:8px;border:1px solid var(--line);background:var(--card);border-radius:10px;font-size:15px}
+.fb{margin-top:12px;padding:12px 14px;border-radius:10px;font-size:15px}
+.fb.ok{background:var(--okbg);border:1px solid var(--ok)}
+.fb.bad{background:var(--badbg);border:1px solid var(--bad)}
+.fb b{display:block;margin-bottom:2px}
+.small{font-size:13px;color:var(--muted);margin-top:8px}
+.big{font-size:44px;font-weight:800;line-height:1.1;margin:4px 0 6px}
+.numrow{display:flex;align-items:center;gap:10px}
+.numrow input{flex:1;min-width:0;min-height:50px;font:inherit;font-size:20px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.numrow input.right{border-color:var(--ok);background:var(--okbg)}
+.numrow input.wrong{border-color:var(--bad);background:var(--badbg)}
+.unit{font-size:18px;font-weight:700}
+svg.fig{width:100%;height:auto;display:block;margin:0 0 12px;background:color-mix(in srgb,var(--bg) 55%,var(--card));border-radius:10px}
+.w{stroke:var(--svg);stroke-width:3;fill:none;stroke-linecap:round}
+.sv{stroke:var(--svg);stroke-width:2.5;fill:none;stroke-linecap:round}
+.t{fill:var(--svg);font:600 13px system-ui,sans-serif}
+.mbody{fill:var(--mbody);stroke:var(--svg);stroke-width:1.5}
+.mface{fill:var(--mface);stroke:var(--svg);stroke-width:1.2}
+.mt{stroke:#1c2333;stroke-width:1.2}
+.mn{fill:#1c2333;font:600 13px system-ui,sans-serif}
+.needle{stroke:#1c2333;stroke-width:2.2;stroke-linecap:round}
+.term{fill:#1c2333;stroke:#1c2333}
+.termr{fill:#d43a2f;stroke:#7a1c15;stroke-width:1.5}
+.lead{stroke:#d43a2f;stroke-width:5;stroke-linecap:round}
+.mat{fill:color-mix(in srgb,var(--accent) 25%,var(--card));stroke:var(--svg);stroke-width:2}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 10px}
+.tbl td,.tbl th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
+ul.pts{margin:0 0 10px;padding-left:20px}
+ul.pts li{margin:3px 0}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+(function(){
+var app=document.getElementById('app');
+var S={mode:null,qs:[],i:0,score:0,done:false,answered:false,ok:false,wrong:[],pick:null};
+
+/* ---------- hulp ---------- */
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function nl(x){return String(+(+x).toFixed(4)).replace('.',',');}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+
+/* ---------- stoffen ---------- */
+var GEL=['koper','ijzer','aluminium','lood'];
+var ISO=['rubber','glas','plastic','lucht'];
+function whyStof(s){
+  if(GEL.indexOf(s)>-1){return cap(s)+' is een metaal. Alle metalen zijn geleiders.';}
+  if(s==='lucht'){return 'Lucht is een goede isolator. Daarom is er een open stroomkring als een schakelaar op uit staat.';}
+  return cap(s)+' laat geen stroom door. Rubber, glas en de meeste soorten plastic zijn isolatoren.';
+}
+
+/* ---------- tekeningen ---------- */
+function circuitSVG(el){
+  var s='<svg class="fig" viewBox="0 0 320 190" role="img" aria-label="Een stroomkring met een batterij, een lampje en een onderdeel onderaan">';
+  s+='<polyline class="w" points="50,92 50,40 133,40"/><polyline class="w" points="187,40 270,40 270,150 205,150"/><polyline class="w" points="115,150 50,150 50,106"/>';
+  s+='<line class="w" x1="34" y1="92" x2="66" y2="92"/><line class="w" x1="42" y1="106" x2="58" y2="106"/>';
+  s+='<text class="t" x="14" y="96">+</text><text class="t" x="14" y="112">−</text><text class="t" x="62" y="75">batterij</text>';
+  s+='<circle class="w" cx="160" cy="40" r="17"/><line class="sv" x1="148" y1="28" x2="172" y2="52"/><line class="sv" x1="172" y1="28" x2="148" y2="52"/><text class="t" x="160" y="15" text-anchor="middle">lampje</text>';
+  if(el.k==='schakelaar'){
+    s+='<circle cx="115" cy="150" r="4" class="t"/><circle cx="205" cy="150" r="4" class="t"/>';
+    s+=el.open?'<line class="w" x1="115" y1="150" x2="190" y2="118"/>':'<line class="w" x1="115" y1="150" x2="205" y2="150"/>';
+    s+='<text class="t" x="160" y="178" text-anchor="middle">schakelaar '+(el.open?'uit':'aan')+'</text>';
+  }else{
+    s+='<line class="w" x1="115" y1="150" x2="125" y2="150"/><line class="w" x1="195" y1="150" x2="205" y2="150"/>';
+    s+='<rect class="mat" x="125" y="136" width="70" height="28" rx="4"/><text class="t" x="160" y="155" text-anchor="middle">'+el.mat+'</text>';
+    s+='<text class="t" x="160" y="182" text-anchor="middle">stukje materiaal in de draad</text>';
+  }
+  return s+'</svg>';
+}
+function meterSVG(tenths,range){
+  var cx=150,cy=156,R=118,a0=-48,a1=48;
+  function pt(v,r){var th=(a0+(v/5)*(a1-a0))*Math.PI/180;return [cx+r*Math.sin(th),cy-r*Math.cos(th)];}
+  var s='<svg class="fig" viewBox="0 0 300 252" role="img" aria-label="Stroommeter met schaal van 0 tot 5 en het rode snoer op '+nl(range)+' A">';
+  s+='<rect class="mbody" x="10" y="8" width="280" height="236" rx="16"/><rect class="mface" x="30" y="22" width="240" height="140" rx="6"/>';
+  for(var t=0;t<=50;t++){
+    var v=t/10,big=t%10===0,mid=t%5===0,p1=pt(v,R),p2=pt(v,R-(big?16:mid?11:7));
+    s+='<line class="mt" x1="'+p1[0].toFixed(1)+'" y1="'+p1[1].toFixed(1)+'" x2="'+p2[0].toFixed(1)+'" y2="'+p2[1].toFixed(1)+'"/>';
+  }
+  for(var k=0;k<=5;k++){var q=pt(k,R-30);s+='<text class="mn" x="'+q[0].toFixed(1)+'" y="'+(q[1]+4).toFixed(1)+'" text-anchor="middle">'+k+'</text>';}
+  s+='<text class="mn" x="150" y="116" text-anchor="middle" style="font-size:20px">A</text>';
+  var tip=pt(tenths/10,R-6);
+  s+='<line class="needle" x1="150" y1="156" x2="'+tip[0].toFixed(1)+'" y2="'+tip[1].toFixed(1)+'"/><circle cx="150" cy="156" r="5" fill="#1c2333"/>';
+  [['5',5,80],['0,5',0.5,150],['0,05',0.05,220]].forEach(function(r){
+    var on=r[1]===range;
+    s+='<text class="mn" x="'+r[2]+'" y="188" text-anchor="middle">'+r[0]+'</text>';
+    if(on){s+='<line class="lead" x1="'+r[2]+'" y1="208" x2="'+(r[2]+26)+'" y2="246"/>';}
+    s+='<circle class="'+(on?'termr':'term')+'" cx="'+r[2]+'" cy="208" r="11"/>';
+  });
+  return s+'</svg>';
+}
+
+/* ---------- vragen ---------- */
+var POOL=[
+ {t:'Wat heb je nodig om een lampje op een batterij te laten branden?',o:['Een gesloten stroomkring','Een open stroomkring','Alleen een batterij','Alleen een snoer'],x:'De stroom moet van de ene kant van de batterij, door het lampje, terug naar de andere kant kunnen lopen. Dat is een gesloten stroomkring.'},
+ {t:'Waaruit bestaat een elektrische stroom?',o:['Bewegende lading','Stilstaande lading','Licht','Warmte'],x:'Een elektrische stroom is lading die beweegt.'},
+ {t:'Je onderbreekt de stroomkring. Wat gebeurt er met de lading?',o:['De lading is er nog, maar kan niet meer rondgaan','De lading verdwijnt','De lading gaat sneller','De lading wordt een isolator'],x:'De lading blijft aanwezig, maar de beweging valt stil omdat de kring niet meer rond is.'},
+ {t:'Hoe noem je stoffen die elektrische stroom goed doorlaten?',o:['Geleiders','Isolatoren','Schakelaars','Ampères'],x:'Stoffen die stroom goed doorlaten heten geleiders.'},
+ {t:'Hoe noem je stoffen die elektrische stroom niet of heel slecht doorlaten?',o:['Isolatoren','Geleiders','Stroommeters','Leds'],x:'Dat zijn isolatoren, zoals rubber, glas en de meeste soorten plastic.'},
+ {t:'Welke groep stoffen bestaat helemaal uit goede geleiders?',o:['Metalen','Plastics','Glassoorten','Gassen'],x:'Alle metalen zijn geleiders.'},
+ {t:'Waarom zit er plastic om het koperdraad in een elektriciteitssnoer?',o:['Plastic is een isolator, dus de stroom blijft in het koper','Plastic is een geleider, dus de stroom loopt eromheen','Plastic maakt de stroom sterker','Plastic is mooier'],x:'De stroom loopt door het koper (geleider). Het plastic (isolator) beschermt je en houdt de stroom in de draad.'},
+ {t:'Wat doet een schakelaar?',o:['Hij sluit of opent de stroomkring','Hij meet de stroomsterkte','Hij maakt de batterij sterker','Hij verandert plastic in koper'],x:'Met een schakelaar sluit of open je de stroomkring, zodat je de stroom in- of uitschakelt.'},
+ {t:'Een schakelaar staat uit. Wat is er dan met de stroomkring?',o:['De stroomkring is open','De stroomkring is gesloten','De stroomkring is kapot','De stroomkring is sterker'],x:'Bij uit zit er een opening (lucht) tussen de geleidende delen, dus de kring is open.'},
+ {t:'Welke drie onderdelen heb je (naast het lampje) minstens nodig om een lampje aan en uit te kunnen doen?',o:['Batterij, snoeren en schakelaar','Stroommeter, led en isolator','Alleen twee snoeren','Batterij, plastic en lucht'],x:'Je hebt een spanningsbron (batterij), snoeren en een schakelaar nodig.'},
+ {t:'Met welk apparaat meet je de stroomsterkte?',o:['Stroommeter (ampèremeter)','Schakelaar','Batterij','Led'],x:'Een stroommeter heet ook wel ampèremeter.'},
+ {t:'Wat is de eenheid van stroomsterkte?',o:['Ampère (A)','Seconde (s)','Gram (g)','Meter (m)'],x:'Stroomsterkte meet je in ampère, afgekort A.'},
+ {t:'Wat zegt de stroomsterkte?',o:['Hoeveel lading er per seconde voorbijkomt','Hoe lang de batterij meegaat','Hoe warm de draad is','Hoeveel lampjes er branden'],x:'Hoe meer lading er per seconde voorbijkomt, hoe groter de stroomsterkte.'},
+ {t:'Maakt het uit waar je de stroommeter in de stroomkring zet (links of rechts van het lampje)?',o:['Nee, de stroomsterkte is overal in de kring even groot','Ja, links van het lampje is hij groter','Ja, rechts van het lampje is hij groter','Ja, bij de batterij is hij kleiner'],x:'Er gaat evenveel lading het lampje in als eruit. De stroomsterkte is op elke plaats in de kring even groot.'},
+ {t:'Romi meet de stroomsterkte tussen de pluspool en het lampje. Daarna meet ze tussen het lampje en de minpool. Wat meet ze dan?',o:['Even groot als de eerste meting','Groter dan de eerste meting','Kleiner dan de eerste meting','Altijd 0 A'],x:'De stroom wordt niet verbruikt door het lampje. De stroomsterkte is overal even groot.'},
+ {t:'Waar staat led voor?',o:['Licht emitterende diode','Lamp en elektrische draad','Lading en elektronische dop','Lange elektrische draad'],x:'Led is een afkorting van licht emitterende diode.'},
+ {t:'In welke richting kan de stroom door een led?',o:['Maar in één richting','In beide richtingen','Alleen als het lampje uit is','Alleen bij een gesloten schakelaar'],x:'Bij een led loopt de stroom maar in één richting. Verkeerd om aangesloten betekent geen licht.'},
+ {t:'Welk aansluitpootje van een led verbind je met de pluskant van de batterij?',o:['Het langste pootje','Het kortste pootje','Allebei','Geen van beide'],x:'Het langste aansluitpootje gaat naar de pluskant van de batterij.'},
+ {t:'Een led geeft geen licht. De batterij, de led en de snoeren zijn heel. Wat is waarschijnlijk mis?',o:['De led zit verkeerd om aangesloten','De batterij is te sterk','De led is een geleider','Er zit te veel lucht in'],x:'Een led werkt maar in één richting. Draai hem om.'},
+ {t:'Wat is een voordeel van leds ten opzichte van gloeilampen?',o:['Ze verbruiken veel minder energie','Ze worden heter','Ze werken in beide richtingen','Ze hebben geen batterij nodig'],x:'Leds verbruiken ongeveer 90% minder energie, gaan lang mee en zijn goed bestand tegen schokken.'}
+];
+function qMC(p){
+  var idx=shuffle(p.o.map(function(_,i){return i;}));
+  return {type:'mc',prompt:p.t,opts:idx.map(function(i){return p.o[i];}),answer:idx.indexOf(0),explain:p.x};
+}
+function qStof(){
+  var geleider=Math.random()<0.5,s=pick(geleider?GEL:ISO);
+  return {type:'two',prompt:'Is '+s+' een geleider of een isolator?',opts:['geleider','isolator'],answer:geleider?'geleider':'isolator',explain:whyStof(s)};
+}
+function qCircuit(){
+  var r=Math.random(),el,burn,why;
+  if(r<0.4){var open=Math.random()<0.5;el={k:'schakelaar',open:open};burn=!open;
+    why=open?'De schakelaar staat uit. Tussen de geleidende delen zit lucht, dus de stroomkring is open en er loopt geen stroom.':'De schakelaar staat aan. De stroomkring is gesloten en de stroom kan rondgaan.';}
+  else{var g=Math.random()<0.5,m=pick(g?GEL:ISO);el={k:'materiaal',mat:m};burn=g;
+    why=g?cap(m)+' is een geleider. De stroomkring blijft gesloten, dus het lampje brandt.':cap(m)+' is een isolator. De stroom kan er niet doorheen, dus de stroomkring is open en het lampje brandt niet.';}
+  return {type:'two',svg:circuitSVG(el),prompt:'Brandt het lampje?',opts:['ja','nee'],labels:{ja:'Ja, het lampje brandt',nee:'Nee, het lampje brandt niet'},answer:burn?'ja':'nee',explain:why};
+}
+function qRekenen(){
+  var n=1+Math.floor(Math.random()*1500),toA=Math.random()<0.5;
+  if(toA){
+    if(Math.random()<0.5){n=1+Math.floor(Math.random()*99);}
+    return {type:'num',prompt:'Reken om: '+n+' mA = ... A',unit:'A',ans:n/1000,explain:n+' mA is '+n+' : 1000 = '+nl(n/1000)+' A. Schuif de komma drie plaatsen naar links.'};
+  }
+  var a=n/1000;
+  return {type:'num',prompt:'Reken om: '+nl(a)+' A = ... mA',unit:'mA',ans:n,explain:nl(a)+' A is '+nl(a)+' × 1000 = '+n+' mA. Schuif de komma drie plaatsen naar rechts.'};
+}
+function qMeter(){
+  var t=3+Math.floor(Math.random()*46),range=pick([5,0.5,0.05]);
+  var ans=t/10*range/5;
+  var how=range===5?'Het bereik is 5 A, dus je leest de schaal direct af.':range===0.5?'Het bereik is 0,5 A: de hele schaal is 0,5 A. Lees de schaal af en deel door 10.':'Het bereik is 0,05 A: de hele schaal is 0,05 A. Lees de schaal af en deel door 100.';
+  return {type:'num',svg:meterSVG(t,range),prompt:'Lees de stroomsterkte af. Het rode snoer zit op '+nl(range)+' A.',unit:'A',ans:ans,explain:'De naald staat op '+nl(t/10)+' van de schaal. '+how+' Antwoord: '+nl(ans)+' A.'};
+}
+function make(mode){
+  var qs=[],i;
+  if(mode==='rekenen'){for(i=0;i<10;i++){qs.push(qRekenen());}return qs;}
+  if(mode==='meter'){for(i=0;i<10;i++){qs.push(qMeter());}return qs;}
+  if(mode==='stoffen'){for(i=0;i<5;i++){qs.push(qStof());}for(i=0;i<5;i++){qs.push(qCircuit());}return shuffle(qs);}
+  shuffle(POOL).slice(0,4).forEach(function(p){qs.push(qMC(p));});
+  qs.push(qCircuit(),qCircuit(),qRekenen(),qRekenen(),qMeter(),qMeter());
+  return shuffle(qs);
+}
+function start(mode,qs){
+  S.mode=mode;S.qs=qs||make(mode);S.i=0;S.score=0;S.done=false;S.answered=false;S.ok=false;S.wrong=[];S.pick=null;
+  render();window.scrollTo(0,0);
+}
+
+/* ---------- schermen ---------- */
+function home(){
+  app.innerHTML='<a class="link" href="/school/#havo/science">← Alle oefentoetsen</a><h1>Elektriciteit</h1><p class="sub">Hoofdstuk 4 · 4.1 Een stroomkring maken</p>'
+  +'<div class="menu">'
+  +'<button class="mode" data-act="mode" data-v="toets"><b>Oefentoets 4.1</b><span>10 vragen door elkaar: stroomkring, stoffen, stroommeter en led.</span></button>'
+  +'<button class="mode" data-act="mode" data-v="rekenen"><b>Rekenen: mA en A</b><span>Omrekenen tussen milliampère en ampère.</span></button>'
+  +'<button class="mode" data-act="mode" data-v="meter"><b>Stroommeter aflezen</b><span>Schaal en meetbereik goed lezen.</span></button>'
+  +'<button class="mode" data-act="mode" data-v="stoffen"><b>Geleider of isolator</b><span>Welke stof, en brandt het lampje?</span></button>'
+  +'<button class="mode" data-act="mode" data-v="uitleg"><b>Samenvatting 4.1</b><span>De hoofdpunten op een rij.</span></button>'
+  +'</div>';
+}
+function uitleg(){
+  app.innerHTML='<div class="top"><button class="link" data-act="back">← Menu</button></div><h1>Samenvatting 4.1</h1>'
+  +'<div class="card"><h3 style="margin-top:0">Stroomkring</h3><ul class="pts">'
+  +'<li>Een lampje brandt alleen in een <b>gesloten</b> stroomkring: een ononderbroken lus van de batterij, door het lampje, terug naar de batterij.</li>'
+  +'<li>Een elektrische stroom is <b>bewegende lading</b>. Onderbreek je de kring, dan valt de beweging stil.</li>'
+  +'<li>Met een <b>schakelaar</b> open of sluit je de kring.</li></ul>'
+  +'<h3>Geleiders en isolatoren</h3><table class="tbl"><tr><th>Geleiders</th><th>Isolatoren</th></tr><tr><td>alle metalen: koper, aluminium, ijzer, lood</td><td>rubber, glas, de meeste soorten plastic, lucht</td></tr></table>'
+  +'<h3>Stroomsterkte meten</h3><ul class="pts">'
+  +'<li>Met een <b>stroommeter</b> (ampèremeter) meet je hoeveel lading er per seconde voorbijkomt.</li>'
+  +'<li>Eenheid: <b>ampère (A)</b>. Kleine stromen in milliampère (mA).</li>'
+  +'<li><b>1 A = 1000 mA</b>. Van mA naar A: delen door 1000. Van A naar mA: keer 1000.</li>'
+  +'<li>De stroomsterkte is <b>overal in de kring even groot</b>. Het maakt niet uit waar je de stroommeter zet.</li></ul>'
+  +'<h3>De stroommeter aflezen</h3><table class="tbl"><tr><th>Rode snoer op</th><th>Wat je doet</th></tr>'
+  +'<tr><td>5 A</td><td>schaal direct aflezen</td></tr><tr><td>0,5 A</td><td>schaal aflezen en delen door 10</td></tr><tr><td>0,05 A</td><td>schaal aflezen en delen door 100</td></tr></table>'
+  +'<h3>Led</h3><ul class="pts"><li>Led = licht emitterende diode.</li><li>De stroom gaat maar in één richting door. Het langste pootje naar de pluskant van de batterij.</li>'
+  +'<li>Voordelen: verbruikt veel minder energie dan een gloeilamp, gaat lang mee, bestand tegen schokken.</li></ul></div>'
+  +'<button class="primary" data-act="mode" data-v="toets">Nu oefenen</button>';
+}
+function answerUI(q){
+  var dis=S.answered?' disabled':'',h='';
+  if(q.type==='mc'){
+    h+='<div class="opts">';
+    q.opts.forEach(function(t,i){
+      var c='ans';if(S.answered&&i===q.answer){c+=' right';}else if(S.answered&&S.pick===i&&!S.ok){c+=' wrong';}
+      h+='<button class="'+c+'" data-act="ans" data-v="'+i+'"'+dis+'>'+t+'</button>';
+    });
+    h+='</div>';
+  }else if(q.type==='two'){
+    h+='<div class="opts">';
+    q.opts.forEach(function(v){
+      var c='ans c';if(S.answered&&v===q.answer){c+=' right';}else if(S.answered&&S.pick===v&&!S.ok){c+=' wrong';}
+      h+='<button class="'+c+'" data-act="ans" data-v="'+v+'"'+dis+'>'+((q.labels&&q.labels[v])||cap(v))+'</button>';
+    });
+    h+='</div>';
+  }else{
+    var ic=S.answered?(S.ok?' right':' wrong'):'';
+    h+='<div class="numrow"><input id="num" class="'+ic.trim()+'" type="text" inputmode="decimal" autocomplete="off" placeholder="Jouw antwoord" aria-label="Jouw antwoord"'+dis+(S.answered?' value="'+S.pick+'"':'')+'><span class="unit">'+q.unit+'</span></div>';
+    if(!S.answered){h+='<button class="primary" data-act="check">Controleer</button><p class="small" id="hint">Schrijf een komma of punt, zoals 0,37.</p>';}
+  }
+  return h;
+}
+function feedback(q){
+  if(!S.answered){return '';}
+  var body=q.explain;
+  if(q.type==='num'&&!S.ok){body='Goed antwoord: '+nl(q.ans)+' '+q.unit+'. '+body;}
+  var t='<div class="fb '+(S.ok?'ok':'bad')+'"><b>'+(S.ok?'Goed!':'Niet goed.')+'</b>'+body+'</div>';
+  t+='<button class="primary" data-act="next">'+(S.i+1>=S.qs.length?'Bekijk resultaat':'Volgende vraag')+'</button>';
+  return t;
+}
+function question(){
+  var q=S.qs[S.i];
+  app.innerHTML='<div class="top"><button class="link" data-act="back">← Menu</button><span>Vraag '+(S.i+1)+' van '+S.qs.length+'</span><span>Goed: '+S.score+'</span></div>'
+  +'<div class="bar"><i style="width:'+(S.i/S.qs.length*100)+'%"></i></div><div class="card"><h2>'+q.prompt+'</h2>'+(q.svg||'')+answerUI(q)+feedback(q)+'</div>';
+  var n=document.getElementById('num');if(n&&!S.answered){n.focus({preventScroll:true});}
+}
+function finish(){
+  var n=S.qs.length,m=S.score>=n?'Alles goed. Top!':S.score>=Math.ceil(n*0.8)?'Bijna perfect.':S.score>=Math.ceil(n*0.6)?'Goed bezig, nog even oefenen.':'Blijf oefenen, het komt vanzelf.';
+  app.innerHTML='<div class="card"><h2>Klaar</h2><div class="big">'+S.score+' van '+n+'</div><p>'+m+'</p>'
+  +(S.wrong.length?'<button class="primary" data-act="retry">Alleen de foute vragen opnieuw ('+S.wrong.length+')</button>':'')
+  +'<button class="'+(S.wrong.length?'ghost':'primary')+'" data-act="again">Nieuwe ronde</button><button class="ghost" data-act="back">Terug naar menu</button></div>';
+}
+function render(){
+  if(!S.mode){home();}else if(S.mode==='uitleg'){uitleg();}else if(S.done){finish();}else{question();}
+}
+
+/* ---------- antwoorden ---------- */
+function done(ok,val){
+  var q=S.qs[S.i];S.answered=true;S.ok=ok;S.pick=val;
+  if(ok){S.score++;}else{S.wrong.push(q);}
+  render();
+}
+function checkNum(){
+  var q=S.qs[S.i],n=document.getElementById('num');if(!n||S.answered){return;}
+  var raw=n.value.trim().replace(/\s+/g,'').replace(',','.');
+  if(!/^\d*\.?\d+$/.test(raw)){var h=document.getElementById('hint');if(h){h.textContent='Vul een getal in, bijvoorbeeld 0,37.';}return;}
+  done(Math.abs(parseFloat(raw)-q.ans)<1e-9,n.value.trim());
+}
+app.addEventListener('click',function(e){
+  var b=e.target.closest('[data-act]');if(!b||b.disabled){return;}
+  var act=b.getAttribute('data-act'),v=b.getAttribute('data-v'),q=S.qs[S.i];
+  if(act==='mode'){if(v==='uitleg'){S.mode='uitleg';render();window.scrollTo(0,0);}else{start(v);}}
+  else if(act==='back'){S.mode=null;render();window.scrollTo(0,0);}
+  else if(act==='ans'){if(S.answered){return;}if(q.type==='mc'){var i=parseInt(v,10);done(i===q.answer,i);}else{done(v===q.answer,v);}}
+  else if(act==='check'){checkNum();}
+  else if(act==='next'){S.i++;S.answered=false;S.ok=false;S.pick=null;if(S.i>=S.qs.length){S.done=true;}render();window.scrollTo(0,0);}
+  else if(act==='retry'){start(S.mode,shuffle(S.wrong));}
+  else if(act==='again'){start(S.mode);}
+});
+app.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='num'){e.preventDefault();checkNum();}});
+render();
+})();
+</script>
+</body>
+</html>

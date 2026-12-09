@@ -6,6 +6,18 @@
       "omschrijving": "Oefentoetsen voor de havo.",
       "vakken": [
         {
+          "id": "science",
+          "titel": "Science",
+          "omschrijving": "Elektriciteit, hoofdstuk 4.",
+          "toetsen": [
+            {
+              "titel": "Elektriciteit 4.1 Een stroomkring maken",
+              "omschrijving": "Stroomkring, geleiders en isolatoren, stroommeter aflezen, mA en A, en de led. Rondes van 10 vragen met uitleg.",
+              "href": "/school/toetsen/havo-science-elektriciteit/"
+            }
+          ]
+        },
+        {
           "id": "muziek",
           "titel": "Muziek",
           "omschrijving": "Noten lezen, kruis en mol, toonhoogte.",
