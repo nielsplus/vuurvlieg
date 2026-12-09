@@ -134,6 +134,40 @@ function meterSVG(tenths,range){
   return s+'</svg>';
 }
 
+function voltSVG(val,range){
+  var cx=150,cy=156,R=118,a0=-48,a1=48;
+  function pt(f,r){var th=(a0+f*(a1-a0))*Math.PI/180;return [cx+r*Math.sin(th),cy-r*Math.cos(th)];}
+  function ln(f,r1,r2){var a=pt(f,r1),b=pt(f,r2);return '<line class="mt" x1="'+a[0].toFixed(1)+'" y1="'+a[1].toFixed(1)+'" x2="'+b[0].toFixed(1)+'" y2="'+b[1].toFixed(1)+'"/>';}
+  var s='<svg class="fig" viewBox="0 0 300 252" role="img" aria-label="Spanningsmeter met een schaal van 0 tot 30 en een schaal van 0 tot 15, het rode snoer op '+range+' V">';
+  s+='<rect class="mbody" x="10" y="8" width="280" height="236" rx="16"/><rect class="mface" x="30" y="22" width="240" height="140" rx="6"/>';
+  var t;
+  for(t=0;t<=30;t++){s+=ln(t/30,R,R-(t%10===0?16:t%5===0?11:7));}
+  [0,10,20,30].forEach(function(k){var q=pt(k/30,R-28);s+='<text class="mn" x="'+q[0].toFixed(1)+'" y="'+(q[1]+4).toFixed(1)+'" text-anchor="middle">'+k+'</text>';});
+  for(t=0;t<=30;t++){s+=ln(t/30,72,72-(t%10===0?10:t%2===0?7:4));}
+  [0,5,10,15].forEach(function(k){var q=pt(k/15,50);s+='<text class="mn" x="'+q[0].toFixed(1)+'" y="'+(q[1]+4).toFixed(1)+'" text-anchor="middle">'+k+'</text>';});
+  s+='<text class="mn" x="252" y="50" text-anchor="middle" style="font-size:20px">V</text>';
+  var tip=pt(val/range,R-6);
+  s+='<line class="needle" x1="150" y1="156" x2="'+tip[0].toFixed(1)+'" y2="'+tip[1].toFixed(1)+'"/><circle cx="150" cy="156" r="5" fill="#1c2333"/>';
+  [['30',30,80],['15',15,150],['3',3,220]].forEach(function(r){
+    var on=r[1]===range;
+    s+='<text class="mn" x="'+r[2]+'" y="188" text-anchor="middle">'+r[0]+'</text>';
+    if(on){s+='<line class="lead" x1="'+r[2]+'" y1="208" x2="'+(r[2]+26)+'" y2="246"/>';}
+    s+='<circle class="'+(on?'termr':'term')+'" cx="'+r[2]+'" cy="208" r="11"/>';
+  });
+  return s+'</svg>';
+}
+function serieSVG(dirs,v){
+  var n=dirs.length,w=64,gap=12,off=(330-(n*(w+gap)-gap))/2,s='<svg class="fig" viewBox="0 0 330 100" role="img" aria-label="'+n+' batterijen van '+nl(v)+' V achter elkaar, de pluskant is aangegeven">';
+  dirs.forEach(function(d,i){
+    var x=off+i*(w+gap),nubx=d>0?x+w:x-5;
+    s+='<rect class="mat" x="'+x+'" y="34" width="'+w+'" height="34" rx="4"/><rect class="mat" x="'+nubx+'" y="44" width="5" height="14"/>';
+    s+='<text class="t" x="'+(d>0?x+w-16:x+8)+'" y="56">+</text><text class="t" x="'+(d>0?x+8:x+w-16)+'" y="56">−</text>';
+    s+='<text class="t" x="'+(x+w/2)+'" y="24" text-anchor="middle">'+nl(v)+' V</text>';
+    if(i<n-1){var x1=x+w+(d>0?5:0),x2=off+(i+1)*(w+gap)-(dirs[i+1]>0?0:5);s+='<line class="w" x1="'+x1+'" y1="51" x2="'+x2+'" y2="51"/>';}
+  });
+  return s+'</svg>';
+}
+
 /* ---------- vragen ---------- */
 var POOL=[
  {t:'Wat heb je nodig om een lampje op een batterij te laten branden?',o:['Een gesloten stroomkring','Een open stroomkring','Alleen een batterij','Alleen een snoer'],x:'De stroom moet van de ene kant van de batterij, door het lampje, terug naar de andere kant kunnen lopen. Dat is een gesloten stroomkring.'},
@@ -156,6 +190,30 @@ var POOL=[
  {t:'Welk aansluitpootje van een led verbind je met de pluskant van de batterij?',o:['Het langste pootje','Het kortste pootje','Allebei','Geen van beide'],x:'Het langste aansluitpootje gaat naar de pluskant van de batterij.'},
  {t:'Een led geeft geen licht. De batterij, de led en de snoeren zijn heel. Wat is waarschijnlijk mis?',o:['De led zit verkeerd om aangesloten','De batterij is te sterk','De led is een geleider','Er zit te veel lucht in'],x:'Een led werkt maar in één richting. Draai hem om.'},
  {t:'Wat is een voordeel van leds ten opzichte van gloeilampen?',o:['Ze verbruiken veel minder energie','Ze worden heter','Ze werken in beide richtingen','Ze hebben geen batterij nodig'],x:'Leds verbruiken ongeveer 90% minder energie, gaan lang mee en zijn goed bestand tegen schokken.'}
+];
+var POOL2=[
+ {t:'Welke van deze onderdelen is een spanningsbron?',o:['Een dynamo','Een schakelaar','Een snoer','Een lampje'],x:'Spanningsbronnen zijn batterijen, accu’s, dynamo’s en zonnecellen.'},
+ {t:'Welke rij noemt alleen spanningsbronnen?',o:['Batterij, accu, dynamo, zonnecel','Batterij, schakelaar, accu, led','Dynamo, lampje, zonnecel, snoer','Accu, stroommeter, batterij, schakelaar'],x:'De vier soorten uit de tekst: batterijen, accu’s, dynamo’s en zonnecellen (de panelen op daken).'},
+ {t:'Wat heb je altijd nodig om een stroomkring te maken?',o:['Een spanningsbron','Een isolator','Een condensator','Een voltmeter'],x:'Zonder spanningsbron gaat de lading niet rond. Een batterij is een voorbeeld.'},
+ {t:'In welke eenheid meet je spanning?',o:['Volt (V)','Ampère (A)','Milliampère (mA)','Gram (g)'],x:'Spanning meet je in volt, afgekort V. Stroomsterkte meet je in ampère.'},
+ {t:'Met welk apparaat meet je de spanning van een batterij?',o:['Een spanningsmeter (voltmeter)','Een stroommeter','Een schakelaar','Een transformator'],x:'Een spanningsmeter heet ook wel voltmeter, omdat spanning in volt wordt gemeten.'},
+ {t:'Hoe sluit je een spanningsmeter aan om de spanning van een batterij te meten?',o:['Verbinden met de pluspool en de minpool van de batterij','Alleen met de pluspool','Alleen met de minpool','Tussen de batterij en het lampje in de kring'],x:'Je verbindt de spanningsmeter met de pluspool en de minpool van de batterij.'},
+ {t:'Een ballon is ver opgeblazen. Wat is de spanning vergeleken met een halfvolle ballon?',o:['Hoger','Lager','Even groot','Nul'],x:'Een ver opgeblazen ballon staat strak gespannen, dus hoge spanning. Een halfvolle ballon heeft een lagere spanning.'},
+ {t:'Je laat lucht uit een ballon stromen. Wat gebeurt er met de spanning van de ballon?',o:['Die wordt kleiner','Die wordt groter','Die blijft even groot','Die wordt eerst nul en dan groot'],x:'Terwijl er lucht uitstroomt, daalt de spanning. Als de ballon leeg is, is de spanning weg en stroomt er niets meer.'},
+ {t:'Wat is stroomsterkte, vergeleken met de ballon?',o:['De hoeveelheid lucht (lading) die per seconde uitstroomt','De strakte van het rubber','De grootte van de ballon','De kleur van het rubber'],x:'Stroomsterkte is de hoeveelheid lading die per seconde voorbijkomt, net als de hoeveelheid lucht die per seconde uit de ballon stroomt.'},
+ {t:'Waarom is een condensator niet geschikt als spanningsbron in een zaklamp?',o:['De spanning wordt steeds lager, dus het lampje gaat al snel uit','De spanning is veel te hoog','Een condensator is een isolator','Een condensator heeft geen pluspool'],x:'Een condensator levert geen constante spanning. Hij ontlaadt eerst snel en daarna steeds langzamer, dus het lampje geeft steeds minder licht.'},
+ {t:'Welke spanning levert een batterij tijdens het gebruik?',o:['Een constante spanning','Een spanning die steeds sneller daalt','Een spanning die steeds groter wordt','Geen spanning'],x:'Batterijen en accu’s leveren een constante spanning. Daarom worden ze spanningsbronnen genoemd.'},
+ {t:'Waarom verandert de spanning van een batterij niet, ook al stroomt er steeds lading uit?',o:['In de batterij komt voortdurend nieuwe lading vrij','De batterij zit vol met lucht','De lading stroomt niet echt','De draden maken nieuwe lading'],x:'In een batterij komt voortdurend nieuwe lading vrij. Daardoor blijft de spanning op peil.'},
+ {t:'Wat bedoel je als je zegt dat een batterij leeg is?',o:['De stoffen in de batterij zijn bijna op, zodat er niet genoeg lading meer vrijkomt','De batterij weegt niets meer','Er zit geen metaal meer in','De pluspool is verdwenen'],x:'De lading komt van stoffen in de batterij. Zijn die bijna op, dan kan de batterij de spanning niet meer op peil houden.'},
+ {t:'Hoe laad je een herbruikbare batterij op?',o:['Je laat de stroom in omgekeerde richting door de batterij lopen','Je schudt hem flink','Je legt hem in de zon','Je haalt hem uit elkaar'],x:'Door de stroom andersom te laten lopen, worden de veranderingen in de batterij teruggedraaid. De oorspronkelijke stoffen komen dan terug.'},
+ {t:'Wat betekent het om twee batterijen in serie te schakelen?',o:['De pluspool van de ene verbind je met de minpool van de andere','Je verbindt twee pluspolen met elkaar','Je verbindt twee minpolen met elkaar','Je zet ze naast elkaar zonder verbinding'],x:'In serie betekent dat je de pluspool van de ene batterij met de minpool van de andere batterij verbindt.'},
+ {t:'Je schakelt batterijen in serie. Wat mag je optellen?',o:['De spanningen','De stroomsterktes','De gewichten van de lampjes','De lengtes van de snoeren'],x:'Als je batterijen in serie schakelt, mag je hun spanningen bij elkaar optellen.'},
+ {t:'Wat is de netspanning in Nederland?',o:['230 V','23 V','2,3 V','1,5 V'],x:'De netspanning is de spanning op het stopcontact: 230 V.'},
+ {t:'Waarom moeten apparaten die op 230 V werken goed geïsoleerd zijn?',o:['Zodat je geen onderdelen kunt aanraken waar spanning op staat','Zodat de batterij langer meegaat','Zodat de spanning hoger wordt','Zodat het apparaat sneller werkt'],x:'230 V is gevaarlijk. Met goede isolatie raak je geen delen aan waar spanning op staat.'},
+ {t:'Welke spanning wordt vaak als veilige grens genomen?',o:['24 V','230 V','1000 V','10 000 V'],x:'Spanningen tot ongeveer 24 V leveren geen risico op. Apparaten op batterijen blijven daar ruim onder.'},
+ {t:'Wat heb je nodig om een apparaat op lage spanning aan te sluiten op het stopcontact?',o:['Een transformator','Een condensator','Een isolator','Een extra batterij'],x:'Een transformator zet de netspanning van 230 V om in een lage spanning.'},
+ {t:'Waarom hoef je niet bang te zijn voor een schok van je mobiele telefoon?',o:['De spanning is ver onder de veilige grens van 24 V','De telefoon is gemaakt van metaal','Een telefoon heeft geen batterij','De spanning is juist heel hoog'],x:'Apparaten op batterijen werken op een lage spanning, ruim onder de veilige grens van 24 V.'},
+ {t:'In de adapter van een mobiele telefoon zit een transformator. Wat doet die?',o:['Hij zet 230 V om in een lage spanning, zoals 5 V','Hij zet 5 V om in 230 V','Hij laadt de condensator op','Hij meet de stroomsterkte'],x:'De transformator in de adapter zet de netspanning van 230 V om in een lage spanning van 5 V.'}
 ];
 function qMC(p){
   var idx=shuffle(p.o.map(function(_,i){return i;}));
@@ -188,10 +246,55 @@ function qMeter(){
   var how=range===5?'Het bereik is 5 A, dus je leest de schaal direct af.':range===0.5?'Het bereik is 0,5 A: de hele schaal is 0,5 A. Lees de schaal af en deel door 10.':'Het bereik is 0,05 A: de hele schaal is 0,05 A. Lees de schaal af en deel door 100.';
   return {type:'num',svg:meterSVG(t,range),prompt:'Lees de stroomsterkte af. Het rode snoer zit op '+nl(range)+' A.',unit:'A',ans:ans,explain:'De naald staat op '+nl(t/10)+' van de schaal. '+how+' Antwoord: '+nl(ans)+' A.'};
 }
+var VEILIG=[
+ {t:'de spanning van een staafbatterij (1,5 V)',v:1.5,ok:true},
+ {t:'de spanning van een 9 V-batterij',v:9,ok:true},
+ {t:'de spanning van een autoaccu (12 V)',v:12,ok:true},
+ {t:'de spanning van een oplaadbare batterij (1,2 V)',v:1.2,ok:true},
+ {t:'de spanning van een accu in een mobiele telefoon (3,7 V)',v:3.7,ok:true},
+ {t:'de spanning uit de adapter van een telefoonlader (5 V)',v:5,ok:true},
+ {t:'de spanning op een stopcontact (230 V)',v:230,ok:false}
+];
+function qVeilig(it){
+  var why=it.ok?nl(it.v)+' V ligt ruim onder de veilige grens van 24 V. Je voelt er niets van.':'230 V is de netspanning, veel hoger dan 24 V. Dat kan een pijnlijke of zelfs gevaarlijke schok geven. Daarom moeten apparaten op 230 V goed geïsoleerd zijn.';
+  return {type:'two',prompt:'Is '+it.t+' veilig of onveilig?',opts:['veilig','onveilig'],answer:it.ok?'veilig':'onveilig',explain:why};
+}
+function qSerie(){
+  var v=pick([1.5,1.2,3,9]),r=Math.random(),n,dirs=[],i,ans,pr,ex,svg='';
+  if(r<0.4){
+    n=2+Math.floor(Math.random()*3);for(i=0;i<n;i++){dirs.push(1);}
+    ans=Math.round(n*v*10)/10;svg=serieSVG(dirs,v);
+    pr='Deze '+n+' batterijen staan in serie. Welke spanning leveren ze samen?';
+    ex='Bij een serieschakeling tel je de spanningen op: '+n+' × '+nl(v)+' V = '+nl(ans)+' V.';
+  }else if(r<0.8){
+    n=3+Math.floor(Math.random()*2);for(i=0;i<n;i++){dirs.push(1);}
+    var k=Math.floor(Math.random()*n);dirs[k]=-1;
+    ans=Math.round((n-2)*v*10)/10;svg=serieSVG(dirs,v);
+    var terms=dirs.map(function(d,j){return (j===0?(d<0?'−':''):(d<0?' − ':' + '))+nl(v);}).join('');
+    pr='Alle batterijen zijn '+nl(v)+' V en staan in serie, maar één batterij zit verkeerd om. Welke spanning leveren ze samen?';
+    ex='Een batterij die verkeerd om zit, werkt tegen de andere in. Dus: '+terms+' = '+nl(ans)+' V.';
+  }else{
+    n=2+Math.floor(Math.random()*5);ans=v;
+    pr=n+' gelijke batterijen in serie leveren samen '+nl(Math.round(n*v*10)/10)+' V. Hoeveel V levert één batterij?';
+    ex='Samen '+nl(Math.round(n*v*10)/10)+' V door '+n+' gelijke batterijen: '+nl(Math.round(n*v*10)/10)+' : '+n+' = '+nl(v)+' V.';
+  }
+  return {type:'num',svg:svg,prompt:pr,unit:'V',ans:ans,explain:ex};
+}
+function qVolt(){
+  var range=pick([30,15,3]),val,how;
+  if(range===30){val=2+Math.floor(Math.random()*28);how='Het bereik is 30 V: lees de bovenste schaal (0 tot 30) direct af.';}
+  else if(range===15){val=(2+Math.floor(Math.random()*27))/2;how='Het bereik is 15 V: lees de onderste schaal (0 tot 15) direct af.';}
+  else{val=(2+Math.floor(Math.random()*27))/10;how='Het bereik is 3 V: lees de bovenste schaal af en deel door 10.';}
+  return {type:'num',svg:voltSVG(val,range),prompt:'Lees de spanning af. Het rode snoer zit op '+range+' V.',unit:'V',ans:val,explain:how+' Antwoord: '+nl(val)+' V.'};
+}
 function make(mode){
   var qs=[],i;
   if(mode==='rekenen'){for(i=0;i<10;i++){qs.push(qRekenen());}return qs;}
   if(mode==='meter'){for(i=0;i<10;i++){qs.push(qMeter());}return qs;}
+  if(mode==='toets2'){shuffle(POOL2).slice(0,5).forEach(function(p){qs.push(qMC(p));});qs.push(qSerie(),qSerie(),qVolt(),qVolt(),qVeilig(pick(VEILIG)));return shuffle(qs);}
+  if(mode==='serie'){for(i=0;i<10;i++){qs.push(qSerie());}return qs;}
+  if(mode==='volt'){for(i=0;i<10;i++){qs.push(qVolt());}return qs;}
+  if(mode==='veilig'){return shuffle(VEILIG).map(qVeilig);}
   if(mode==='stoffen'){for(i=0;i<5;i++){qs.push(qStof());}for(i=0;i<5;i++){qs.push(qCircuit());}return shuffle(qs);}
   shuffle(POOL).slice(0,4).forEach(function(p){qs.push(qMC(p));});
   qs.push(qCircuit(),qCircuit(),qRekenen(),qRekenen(),qMeter(),qMeter());
@@ -204,14 +307,45 @@ function start(mode,qs){
 
 /* ---------- schermen ---------- */
 function home(){
-  app.innerHTML='<a class="link" href="/school/#havo/science">← Alle oefentoetsen</a><h1>Elektriciteit</h1><p class="sub">Hoofdstuk 4 · 4.1 Een stroomkring maken</p>'
-  +'<div class="menu">'
+  app.innerHTML='<a class="link" href="/school/#havo/science">← Alle oefentoetsen</a><h1>Elektriciteit</h1><p class="sub">Hoofdstuk 4 · 4.1 en 4.2</p>'
+  +'<div class="lbl">4.2 Spanningsbronnen</div><div class="menu">'
+  +'<button class="mode" data-act="mode" data-v="toets2"><b>Oefentoets 4.2</b><span>10 vragen door elkaar: spanningsbronnen, serie, voltmeter, veilig.</span></button>'
+  +'<button class="mode" data-act="mode" data-v="serie"><b>Batterijen in serie</b><span>Spanningen optellen, ook als er één verkeerd om zit.</span></button>'
+  +'<button class="mode" data-act="mode" data-v="volt"><b>Voltmeter aflezen</b><span>Schaal en meetbereik (30, 15 of 3 V) goed lezen.</span></button>'
+  +'<button class="mode" data-act="mode" data-v="veilig"><b>Veilig of onveilig</b><span>Batterij, accu of stopcontact?</span></button>'
+  +'<button class="mode" data-act="mode" data-v="uitleg2"><b>Samenvatting 4.2</b><span>De hoofdpunten op een rij.</span></button>'
+  +'</div>'
+  +'<div class="lbl">4.1 Een stroomkring maken</div><div class="menu">'
   +'<button class="mode" data-act="mode" data-v="toets"><b>Oefentoets 4.1</b><span>10 vragen door elkaar: stroomkring, stoffen, stroommeter en led.</span></button>'
   +'<button class="mode" data-act="mode" data-v="rekenen"><b>Rekenen: mA en A</b><span>Omrekenen tussen milliampère en ampère.</span></button>'
   +'<button class="mode" data-act="mode" data-v="meter"><b>Stroommeter aflezen</b><span>Schaal en meetbereik goed lezen.</span></button>'
   +'<button class="mode" data-act="mode" data-v="stoffen"><b>Geleider of isolator</b><span>Welke stof, en brandt het lampje?</span></button>'
   +'<button class="mode" data-act="mode" data-v="uitleg"><b>Samenvatting 4.1</b><span>De hoofdpunten op een rij.</span></button>'
   +'</div>';
+}
+function uitleg2(){
+  app.innerHTML='<div class="top"><button class="link" data-act="back">← Menu</button></div><h1>Samenvatting 4.2</h1>'
+  +'<div class="card"><h3 style="margin-top:0">Spanningsbronnen</h3><ul class="pts">'
+  +'<li>Voor een stroomkring heb je een <b>spanningsbron</b> nodig: batterij, accu, dynamo of zonnecel.</li>'
+  +'<li>Spanning meet je in <b>volt (V)</b> met een <b>spanningsmeter</b> (voltmeter). Je verbindt hem met de pluspool en de minpool van de bron.</li>'
+  +'<li>Vergelijking: een ver opgeblazen ballon heeft een hoge spanning. Laat je lucht ontsnappen, dan daalt de spanning.</li>'
+  +'<li><b>Stroomsterkte</b> is de hoeveelheid lading die per seconde voorbijkomt (bij de ballon: de hoeveelheid lucht per seconde).</li></ul>'
+  +'<h3>Condensator en batterij</h3><ul class="pts">'
+  +'<li>Een <b>condensator</b> levert geen constante spanning: de spanning daalt steeds, eerst snel en dan langzamer. Niet geschikt voor een zaklamp.</li>'
+  +'<li>Een <b>batterij</b> of accu levert wel een constante spanning, omdat er voortdurend nieuwe lading vrijkomt.</li>'
+  +'<li>Leeg = de stoffen in de batterij zijn bijna op.</li>'
+  +'<li>Herbruikbare batterijen laad je op door de stroom in omgekeerde richting door te laten lopen.</li></ul>'
+  +'<h3>Batterijen in serie</h3><ul class="pts">'
+  +'<li>In serie: pluspool van de ene aan de minpool van de andere.</li>'
+  +'<li>Je <b>telt de spanningen op</b>. Vier batterijen van 1,5 V geven 6,0 V.</li>'
+  +'<li>Zit er één verkeerd om, dan werkt die tegen: 1,5 + 1,5 + 1,5 − 1,5 = 3,0 V.</li></ul>'
+  +'<h3>Veilig of onveilig</h3><ul class="pts">'
+  +'<li><b>Netspanning</b> in Nederland: <b>230 V</b>. Dat is gevaarlijk, dus apparaten moeten goed geïsoleerd zijn.</li>'
+  +'<li>Veilige grens: ongeveer <b>24 V</b>. Batterijen zitten er ruim onder.</li>'
+  +'<li>Een <b>transformator</b> zet 230 V om in een lage spanning, bijvoorbeeld 5 V in een telefoonlader.</li></ul>'
+  +'<h3>De voltmeter aflezen</h3><table class="tbl"><tr><th>Rode snoer op</th><th>Wat je doet</th></tr>'
+  +'<tr><td>30 V</td><td>bovenste schaal (0 tot 30) direct aflezen</td></tr><tr><td>15 V</td><td>onderste schaal (0 tot 15) direct aflezen</td></tr><tr><td>3 V</td><td>bovenste schaal aflezen en delen door 10</td></tr></table></div>'
+  +'<button class="primary" data-act="mode" data-v="toets2">Nu oefenen</button>';
 }
 function uitleg(){
   app.innerHTML='<div class="top"><button class="link" data-act="back">← Menu</button></div><h1>Samenvatting 4.1</h1>'
@@ -275,7 +409,7 @@ function finish(){
   +'<button class="'+(S.wrong.length?'ghost':'primary')+'" data-act="again">Nieuwe ronde</button><button class="ghost" data-act="back">Terug naar menu</button></div>';
 }
 function render(){
-  if(!S.mode){home();}else if(S.mode==='uitleg'){uitleg();}else if(S.done){finish();}else{question();}
+  if(!S.mode){home();}else if(S.mode==='uitleg'){uitleg();}else if(S.mode==='uitleg2'){uitleg2();}else if(S.done){finish();}else{question();}
 }
 
 /* ---------- antwoorden ---------- */
@@ -293,7 +427,7 @@ function checkNum(){
 app.addEventListener('click',function(e){
   var b=e.target.closest('[data-act]');if(!b||b.disabled){return;}
   var act=b.getAttribute('data-act'),v=b.getAttribute('data-v'),q=S.qs[S.i];
-  if(act==='mode'){if(v==='uitleg'){S.mode='uitleg';render();window.scrollTo(0,0);}else{start(v);}}
+  if(act==='mode'){if(v==='uitleg'||v==='uitleg2'){S.mode=v;render();window.scrollTo(0,0);}else{start(v);}}
   else if(act==='back'){S.mode=null;render();window.scrollTo(0,0);}
   else if(act==='ans'){if(S.answered){return;}if(q.type==='mc'){var i=parseInt(v,10);done(i===q.answer,i);}else{done(v===q.answer,v);}}
   else if(act==='check'){checkNum();}
