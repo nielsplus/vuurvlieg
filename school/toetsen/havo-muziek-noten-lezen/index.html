@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Noten lezen | HAVO Muziek | vuurvlieg.com</title>
+<style>
+:root{--bg:#eef1f6;--card:#ffffff;--ink:#1c2333;--muted:#586177;--line:#d5dbe6;--accent:#2f5fd0;--accent-ink:#ffffff;--ok:#1a7f48;--okbg:#e2f3ea;--bad:#b83227;--badbg:#fbe6e3;--staff:#1c2333;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121722;--card:#1b2232;--ink:#e8ecf5;--muted:#9aa4ba;--line:#2e3850;--accent:#7ea2ff;--accent-ink:#0f1626;--ok:#5fd394;--okbg:#17352a;--bad:#ff8f84;--badbg:#3b1f1d;--staff:#e8ecf5;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121722;--card:#1b2232;--ink:#e8ecf5;--muted:#9aa4ba;--line:#2e3850;--accent:#7ea2ff;--accent-ink:#0f1626;--ok:#5fd394;--okbg:#17352a;--bad:#ff8f84;--badbg:#3b1f1d;--staff:#e8ecf5;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:520px;margin:0 auto;padding:16px 16px 40px}
+h1{font-size:30px;line-height:1.15;margin:12px 0 4px;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:20px;line-height:1.3;margin:0 0 12px;text-wrap:balance}
+h3{font-size:16px;margin:18px 0 6px}
+p{margin:0 0 10px}
+.sub{color:var(--muted);margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.menu{display:grid;gap:10px;margin-top:14px}
+.mode{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-height:64px}
+.mode b{display:block;font-size:17px}
+.mode span{color:var(--muted);font-size:14px}
+.seg{display:flex;gap:6px;margin:6px 0 2px}
+.seg button{flex:1;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 10px;font-size:14px}
+.seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.lbl{font-size:13px;color:var(--muted);margin-top:16px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:14px;color:var(--muted)}
+a.link{display:inline-flex;align-items:center;text-decoration:none}
+.link{background:none;border:0;padding:8px 0;color:var(--accent);font-size:14px;min-height:44px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--accent)}
+svg.staff{width:100%;height:auto;display:block;margin:0 0 10px;background:color-mix(in srgb,var(--bg) 55%,var(--card));border-radius:10px}
+.sl{stroke:var(--staff);stroke-width:1.4}
+.clef{fill:none;stroke:var(--staff);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.clefdot{fill:var(--staff)}
+.nh{fill:var(--staff)}
+.st{stroke:var(--staff);stroke-width:2;fill:none}
+.acc{fill:var(--staff);font-family:"Segoe UI Symbol","Apple Symbols","Noto Sans Symbols 2",system-ui,sans-serif}
+.lab{fill:var(--muted);font:600 15px system-ui,sans-serif}
+svg.ok .nh,svg.ok .acc{fill:var(--ok)}svg.ok .st{stroke:var(--ok)}
+svg.bad .nh,svg.bad .acc{fill:var(--bad)}svg.bad .st{stroke:var(--bad)}
+.letters{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.opts{display:grid;gap:8px}
+.ans{min-height:48px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 10px;font-size:16px}
+.letters .ans{font-size:20px;font-weight:700;padding:8px 0}
+.ans[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.ans.right{background:var(--okbg);border-color:var(--ok)}
+.ans.wrong{background:var(--badbg);border-color:var(--bad)}
+.ans:disabled{cursor:default}
+.accrow{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.primary{width:100%;min-height:50px;margin-top:10px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:16px}
+.primary:disabled{opacity:.45;cursor:default}
+.ghost{width:100%;min-height:48px;margin-top:8px;border:1px solid var(--line);background:var(--card);border-radius:10px;font-size:15px}
+.fb{margin-top:12px;padding:12px 14px;border-radius:10px;font-size:15px}
+.fb.ok{background:var(--okbg);border:1px solid var(--ok)}
+.fb.bad{background:var(--badbg);border:1px solid var(--bad)}
+.fb b{display:block;margin-bottom:2px}
+.small{font-size:13px;color:var(--muted);margin-top:8px}
+.big{font-size:44px;font-weight:800;line-height:1.1;margin:4px 0 6px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 10px}
+.tbl td,.tbl th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+(function(){
+var app=document.getElementById('app');
+var LET=['c','d','e','f','g','a','b'];
+var SEMI=[0,2,4,5,7,9,11];
+var S={mode:null,level:'basis',qs:[],i:0,score:0,done:false,answered:false,ok:false,wrong:[],pick:{l:null,a:0},fb:''};
+
+/* ---------- muziekhulp ---------- */
+function letterOf(d){return LET[((d%7)+7)%7];}
+function midi(d,acc){var o=4+Math.floor(d/7);var s=((d%7)+7)%7;return 12*(o+1)+SEMI[s]+acc;}
+function freq(m){return 440*Math.pow(2,(m-69)/12);}
+function valid(l,a){if(a===0)return true;if(a===1)return 'cdfga'.indexOf(l)>-1;return 'degab'.indexOf(l)>-1;}
+function nameNL(l,a){if(a===0)return l;if(a===1)return l+'is';return {d:'des',e:'es',g:'ges',a:'as',b:'bes'}[l];}
+function disp(l,a){return a===0?l.toUpperCase():nameNL(l,a);}
+function withAcc(l,a){return a===0?'':' ('+l.toUpperCase()+(a>0?' met kruis':' met mol')+')';}
+function loc(d){
+  if(d>=2&&d<=10){return d%2===0?'op lijn '+((d-2)/2+1):'in spatie '+((d-3)/2+1);}
+  return d<2?'onder de notenbalk':'boven de notenbalk';
+}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function rngD(){var lo=S.level==='basis'?2:0,hi=S.level==='basis'?10:12;return lo+Math.floor(Math.random()*(hi-lo+1));}
+function canAudio(){return !!(window.AudioContext||window.webkitAudioContext);}
+
+/* ---------- notenbalk tekenen ---------- */
+function yOf(d){return 100-(d-2)*6;}
+function ledger(x,y){return '<line class="sl" x1="'+(x-13)+'" x2="'+(x+13)+'" y1="'+y+'" y2="'+y+'"/>';}
+function clef(){
+  return '<path class="clef" d="M50 110 C48 98 44 80 42 62 C40 46 42 34 47 34 C52 34 52 46 44 58 C38 66 28 52 34 62 C36 70 54 76 54 90 C54 100 38 102 34 94 C28 84 36 74 44 76 C50 78 50 88 43 88"/>'
+   +'<path class="clef" d="M50 110 C52 121 36 124 36 114"/><circle class="clefdot" cx="36" cy="114" r="3.2"/>';
+}
+function staff(notes,o){
+  o=o||{};var W=o.w||340;var vb='0 18 '+W+' '+(o.labels?146:116);
+  var s='<svg class="staff '+(o.state||'')+'" viewBox="'+vb+'" role="img" aria-label="Notenbalk met sleutel van G">';
+  for(var k=0;k<5;k++){var y=52+k*12;s+='<line class="sl" x1="8" x2="'+(W-8)+'" y1="'+y+'" y2="'+y+'"/>';}
+  s+=clef();
+  notes.forEach(function(n){
+    var x=n.x,y=yOf(n.d),e;
+    if(n.d<=0){for(e=0;e>=n.d;e-=2){s+=ledger(x,yOf(e));}}
+    if(n.d>=12){for(e=12;e<=n.d;e+=2){s+=ledger(x,yOf(e));}}
+    if(n.acc===1){s+='<text class="acc" x="'+(x-25)+'" y="'+(y+9)+'" font-size="28">♯</text>';}
+    if(n.acc===-1){s+='<text class="acc" x="'+(x-25)+'" y="'+(y+8)+'" font-size="28">♭</text>';}
+    s+='<ellipse class="nh" cx="'+x+'" cy="'+y+'" rx="7.5" ry="5.5" transform="rotate(-20 '+x+' '+y+')"/>';
+    if(n.d<6){s+='<line class="st" x1="'+(x+7)+'" x2="'+(x+7)+'" y1="'+(y-1)+'" y2="'+(y-34)+'"/>';}
+    else{s+='<line class="st" x1="'+(x-7)+'" x2="'+(x-7)+'" y1="'+(y+1)+'" y2="'+(y+34)+'"/>';}
+    if(n.label){s+='<text class="lab" x="'+x+'" y="148" text-anchor="middle">'+n.label+'</text>';}
+  });
+  return s+'</svg>';
+}
+
+/* ---------- geluid ---------- */
+var AC=null;
+function playSeq(fs){
+  try{
+    AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==='suspended'){AC.resume();}
+    var t=AC.currentTime+0.05;
+    fs.forEach(function(f){
+      var o=AC.createOscillator(),g=AC.createGain();
+      o.type='triangle';o.frequency.value=f;
+      g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(0.28,t+0.03);g.gain.exponentialRampToValueAtTime(0.001,t+0.75);
+      o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+0.8);t+=0.85;
+    });
+  }catch(e){S.fb='Geluid werkt hier niet op dit apparaat.';render();}
+}
+
+/* ---------- vragen maken ---------- */
+function qNote(mode,prevD){
+  var d,a,l,tries=0;
+  do{
+    d=rngD();l=letterOf(d);a=0;
+    if(mode==='kruismol'){a=pick([0,1,1,-1,-1]);if(!valid(l,a)){a=0;}}
+    tries++;
+  }while(d===prevD&&tries<20);
+  return {type:'note',mode:mode,d:d,l:l,acc:a,notes:[{d:d,acc:a,x:200}],
+    prompt:mode==='noten'?'Welke noot is dit?':'Welke noot is dit? Kies de letter en daarna geen teken, kruis of mol.'};
+}
+function qHigher(sameLine){
+  var d1,d2,a1=0,a2=0;
+  if(sameLine){
+    d1=d2=rngD();
+    var opts=[[0,1],[1,0],[0,-1],[-1,0]].filter(function(p){return valid(letterOf(d1),p[0])&&valid(letterOf(d1),p[1]);});
+    var p=pick(opts);a1=p[0];a2=p[1];
+  }else{d1=rngD();do{d2=rngD();}while(d2===d1);}
+  var m1=midi(d1,a1),m2=midi(d2,a2);
+  return {type:'higher',same:sameLine,notes:[{d:d1,acc:a1,x:160},{d:d2,acc:a2,x:260}],answer:m1>m2?'links':'rechts',prompt:'Welke noot klinkt hoger?'};
+}
+var POOL=[
+ {t:'Wat doet een kruis (♯) voor een noot?',o:['De noot wordt een halve toon hoger','De noot wordt een halve toon lager','De noot wordt een hele toon hoger','De noot blijft hetzelfde'],c:0,x:'Een kruis verhoogt de noot met een halve toon.'},
+ {t:'Wat doet een mol (♭) voor een noot?',o:['De noot wordt een halve toon lager','De noot wordt een halve toon hoger','De noot wordt een hele toon lager','De noot blijft hetzelfde'],c:0,x:'Een mol verlaagt de noot met een halve toon.'},
+ {t:'Welke noot klinkt hoger: fis of f?',o:['fis','f','Ze klinken even hoog'],c:0,x:'Fis is f met een kruis, dus een halve toon hoger.'},
+ {t:'Welke noot klinkt lager: bes of b?',o:['bes','b','Ze klinken even hoog'],c:0,x:'Bes is b met een mol, dus een halve toon lager.'},
+ {t:'Hoe heet een F met een kruis?',o:['fis','fes','fas','fos'],c:0,x:'Bij een kruis komt er “is” achter de letter: fis.'},
+ {t:'Hoe heet een B met een mol?',o:['bes','bis','bas','bos'],c:0,x:'De b met een mol heet bes.'},
+ {t:'Hoe heet een E met een mol?',o:['es','eis','ees','eses'],c:0,x:'De e met een mol heet es.'},
+ {t:'Hoe heet een A met een mol?',o:['as','ais','aes','aas'],c:0,x:'De a met een mol heet as.'},
+ {t:'Tussen welke twee noten is maar een halve toon?',o:['e en f','d en e','f en g','g en a'],c:0,x:'Tussen e en f en tussen b en c zit maar een halve toon.'},
+ {t:'Wat doet een herstellingsteken (♮)?',o:['De noot wordt weer gewoon, zonder kruis of mol','De noot wordt een halve toon hoger','De noot wordt een halve toon lager','De noot wordt stil'],c:0,x:'Een herstellingsteken heft een kruis of mol op.'},
+ {t:'Een noot staat hoger op de notenbalk. Hoe klinkt die toon?',o:['Hoger','Lager','Even hoog'],c:0,x:'Hoe hoger op de notenbalk, hoe hoger de toon.'}
+];
+function qMC(p){
+  var idx=shuffle(p.o.map(function(_,i){return i;}));
+  return {type:'mc',prompt:p.t,opts:idx.map(function(i){return p.o[i];}),answer:idx.indexOf(p.c),explain:p.x};
+}
+function qAudio(){
+  var m1=60+Math.floor(Math.random()*22),df=1+Math.floor(Math.random()*7),m2=Math.random()<0.5?m1+df:m1-df;
+  return {type:'audio',freqs:[freq(m1),freq(m2)],answer:m2>m1?'hoger':'lager',prompt:'Luister naar twee tonen. Is de tweede toon hoger of lager dan de eerste?'};
+}
+function makeQs(mode){
+  var qs=[],i,prev=-99,q;
+  if(mode==='noten'||mode==='kruismol'){
+    for(i=0;i<10;i++){q=qNote(mode,prev);prev=q.d;qs.push(q);}
+    return qs;
+  }
+  qs.push(qHigher(false),qHigher(false),qHigher(false),qHigher(true),qHigher(true));
+  shuffle(POOL).slice(0,3).forEach(function(p){qs.push(qMC(p));});
+  if(canAudio()){qs.push(qAudio(),qAudio());}else{qs.push(qHigher(false),qHigher(false));}
+  return shuffle(qs);
+}
+function start(mode,qs){
+  S.mode=mode;S.qs=qs||makeQs(mode);S.i=0;S.score=0;S.done=false;S.answered=false;S.ok=false;S.wrong=[];S.pick={l:null,a:0};S.fb='';
+  render();window.scrollTo(0,0);
+}
+
+/* ---------- schermen ---------- */
+function home(){
+  app.innerHTML='<a class="link" href="/school/#havo/muziek">\u2190 Alle oefentoetsen</a><h1>Noten lezen</h1><p class="sub">Oefen de sleutel van G: noten a tot g, kruis en mol, en toonhoogte.</p>'
+  +'<div class="lbl">Bereik van de noten</div>'
+  +'<div class="seg" role="group" aria-label="Bereik">'
+  +'<button data-act="level" data-v="basis" aria-pressed="'+(S.level==='basis')+'">Op en tussen de lijnen (e t/m f)</button>'
+  +'<button data-act="level" data-v="uit" aria-pressed="'+(S.level==='uit')+'">Met hulplijntjes (c t/m a)</button></div>'
+  +'<div class="menu">'
+  +'<button class="mode" data-act="mode" data-v="noten"><b>Noten a t/m g</b><span>Welke letter hoort bij de noot?</span></button>'
+  +'<button class="mode" data-act="mode" data-v="kruismol"><b>Kruis en mol</b><span>Noten met een kruis of mol benoemen, zoals fis en bes.</span></button>'
+  +'<button class="mode" data-act="mode" data-v="toonhoogte"><b>Toonhoogte</b><span>Hoger of lager, kijken en luisteren.</span></button>'
+  +'<button class="mode" data-act="mode" data-v="uitleg"><b>Uitleg</b><span>Lijnen, spaties, kruis en mol op een rij.</span></button>'
+  +'</div>';
+}
+function uitleg(){
+  var lines=[{d:2,x:100,label:'E'},{d:4,x:150,label:'G'},{d:6,x:200,label:'B'},{d:8,x:250,label:'D'},{d:10,x:300,label:'F'}];
+  var spaces=[{d:3,x:110,label:'F'},{d:5,x:170,label:'A'},{d:7,x:230,label:'C'},{d:9,x:290,label:'E'}];
+  app.innerHTML='<div class="top"><button class="link" data-act="back">← Menu</button></div><h1>Uitleg</h1>'
+  +'<div class="card"><h3 style="margin-top:0">Noten op de lijnen</h3>'
+  +'<p>Van onder naar boven: e, g, b, d, f.</p>'+staff(lines,{labels:true})
+  +'<h3>Noten in de spaties</h3><p>Van onder naar boven: f, a, c, e.</p>'+staff(spaces,{labels:true})
+  +'<h3>Hoger en lager</h3><p>Hoe hoger de noot op de notenbalk staat, hoe hoger de toon klinkt. De letters lopen op: c d e f g a b, en daarna weer c.</p>'
+  +'<h3>Kruis en mol</h3>'
+  +'<table class="tbl"><tr><th>Teken</th><th>Wat gebeurt er</th></tr>'
+  +'<tr><td>♯ kruis</td><td>een halve toon hoger</td></tr>'
+  +'<tr><td>♭ mol</td><td>een halve toon lager</td></tr>'
+  +'<tr><td>♮ herstelling</td><td>weer de gewone noot</td></tr></table>'
+  +'<p>Een kruis of mol bij een noot geldt tot het einde van de maat.</p>'
+  +'<table class="tbl"><tr><th>Met kruis</th><th>Met mol</th></tr>'
+  +'<tr><td>cis, dis, fis, gis, ais</td><td>des, es, ges, as, bes</td></tr></table>'
+  +'<p>Tussen e en f en tussen b en c is maar een halve toon. Alle andere letters op een rij liggen een hele toon uit elkaar.</p></div>'
+  +'<button class="primary" data-act="mode" data-v="noten">Nu oefenen</button>';
+}
+function answerUI(q){
+  var dis=S.answered?' disabled':'';var h='';
+  if(q.type==='note'){
+    h+='<div class="letters">';
+    LET.slice().sort().forEach(function(l){
+      var cls='ans';var pr=S.pick.l===l&&q.mode==='kruismol'&&!S.answered;
+      if(S.answered&&l===q.l){cls+=' right';}
+      else if(S.answered&&S.pick.l===l&&!S.ok){cls+=' wrong';}
+      h+='<button class="'+cls+'" data-act="letter" data-v="'+l+'" aria-pressed="'+pr+'"'+dis+'>'+l.toUpperCase()+'</button>';
+    });
+    h+='</div>';
+    if(q.mode==='kruismol'){
+      h+='<div class="accrow">';
+      [[0,'geen'],[1,'kruis ♯'],[-1,'mol ♭']].forEach(function(p){
+        var cls='ans';
+        if(S.answered&&p[0]===q.acc){cls+=' right';}
+        else if(S.answered&&S.pick.a===p[0]&&!S.ok){cls+=' wrong';}
+        h+='<button class="'+cls+'" data-act="acc" data-v="'+p[0]+'" aria-pressed="'+(S.pick.a===p[0]&&!S.answered)+'"'+dis+'>'+p[1]+'</button>';
+      });
+      h+='</div>';
+      if(!S.answered){h+='<button class="primary" data-act="check"'+(S.pick.l?'':' disabled')+'>Controleer</button>';}
+    }
+  }else if(q.type==='higher'){
+    h+='<div class="opts">';
+    [['links','Linker noot'],['rechts','Rechter noot']].forEach(function(p){
+      var cls='ans';
+      if(S.answered&&p[0]===q.answer){cls+=' right';}else if(S.answered&&S.pick.l===p[0]&&!S.ok){cls+=' wrong';}
+      h+='<button class="'+cls+'" data-act="ans" data-v="'+p[0]+'"'+dis+'>'+p[1]+'</button>';
+    });
+    h+='</div>';
+  }else if(q.type==='mc'){
+    h+='<div class="opts">';
+    q.opts.forEach(function(t,i){
+      var cls='ans';
+      if(S.answered&&i===q.answer){cls+=' right';}else if(S.answered&&S.pick.l===i&&!S.ok){cls+=' wrong';}
+      h+='<button class="'+cls+'" data-act="ans" data-v="'+i+'"'+dis+'>'+t+'</button>';
+    });
+    h+='</div>';
+  }else if(q.type==='audio'){
+    h+='<button class="ghost" data-act="hear" style="margin:0 0 10px">Speel de twee tonen af</button><div class="opts">';
+    ['hoger','lager'].forEach(function(v){
+      var cls='ans';
+      if(S.answered&&v===q.answer){cls+=' right';}else if(S.answered&&S.pick.l===v&&!S.ok){cls+=' wrong';}
+      h+='<button class="'+cls+'" data-act="ans" data-v="'+v+'"'+dis+'>De tweede toon is '+v+'</button>';
+    });
+    h+='</div><p class="small">Hoor je niets? Zet je telefoon niet op stil en zet het geluid aan.</p>';
+  }
+  return h;
+}
+function feedback(q){
+  if(!S.answered){return S.fb?'<p class="small">'+S.fb+'</p>':'';}
+  var t,body='';
+  if(q.type==='note'){
+    var nm=disp(q.l,q.acc)+withAcc(q.l,q.acc);
+    body=S.ok?'Dat is een '+nm+'.':'Het is een '+nm+'.';
+    body+=' De noot staat '+loc(q.d)+'.';
+    if(!S.ok&&q.mode==='noten'){body+=' Lijnen: e g b d f. Spaties: f a c e.';}
+  }else if(q.type==='higher'){
+    body=q.same?'Een kruis maakt de toon een halve toon hoger, een mol een halve toon lager.':'Hoger op de notenbalk betekent een hogere toon.';
+  }else if(q.type==='mc'){body=q.explain;}
+  else{body='De tweede toon was '+q.answer+' dan de eerste.';}
+  t='<div class="fb '+(S.ok?'ok':'bad')+'"><b>'+(S.ok?'Goed!':'Niet goed.')+'</b>'+body+'</div>';
+  if(q.type!=='mc'){t+='<button class="ghost" data-act="hear">Luister</button>';}
+  t+='<button class="primary" data-act="next">'+(S.i+1>=S.qs.length?'Bekijk resultaat':'Volgende vraag')+'</button>';
+  if(S.fb){t+='<p class="small">'+S.fb+'</p>';}
+  return t;
+}
+function question(){
+  var q=S.qs[S.i];
+  var h='<div class="top"><button class="link" data-act="back">← Menu</button><span>Vraag '+(S.i+1)+' van '+S.qs.length+'</span><span>Goed: '+S.score+'</span></div>'
+  +'<div class="bar"><i style="width:'+(S.i/S.qs.length*100)+'%"></i></div><div class="card"><h2>'+q.prompt+'</h2>';
+  if(q.notes){h+=staff(q.notes,{state:S.answered?(S.ok?'ok':'bad'):''});}
+  h+=answerUI(q)+feedback(q)+'</div>';
+  app.innerHTML=h;
+}
+function finish(){
+  var n=S.qs.length,m=S.score>=n?'Alles goed. Top!':S.score>=Math.ceil(n*0.8)?'Bijna perfect.':S.score>=Math.ceil(n*0.6)?'Goed bezig, nog even oefenen.':'Blijf oefenen, het komt vanzelf.';
+  app.innerHTML='<div class="card"><h2>Klaar</h2><div class="big">'+S.score+' van '+n+'</div><p>'+m+'</p>'
+  +(S.wrong.length?'<button class="primary" data-act="retry">Alleen de foute vragen opnieuw ('+S.wrong.length+')</button>':'')
+  +'<button class="'+(S.wrong.length?'ghost':'primary')+'" data-act="again">Nieuwe ronde</button>'
+  +'<button class="ghost" data-act="back">Terug naar menu</button></div>';
+}
+function render(){
+  if(!S.mode){home();}else if(S.mode==='uitleg'){uitleg();}else if(S.done){finish();}else{question();}
+}
+
+/* ---------- antwoorden ---------- */
+function answer(val){
+  var q=S.qs[S.i];if(S.answered){return;}
+  var ok;
+  if(q.type==='note'){S.pick={l:val.l,a:val.a};ok=(val.l===q.l&&val.a===q.acc);}
+  else if(q.type==='mc'){S.pick={l:val,a:0};ok=(val===q.answer);}
+  else{S.pick={l:val,a:0};ok=(val===q.answer);}
+  S.answered=true;S.ok=ok;S.fb='';
+  if(ok){S.score++;}else{S.wrong.push(q);}
+  render();
+}
+app.addEventListener('click',function(e){
+  var b=e.target.closest('[data-act]');if(!b||b.disabled){return;}
+  var act=b.getAttribute('data-act'),v=b.getAttribute('data-v'),q=S.qs[S.i];
+  if(act==='level'){S.level=v;home();}
+  else if(act==='mode'){if(v==='uitleg'){S.mode='uitleg';render();window.scrollTo(0,0);}else{start(v);}}
+  else if(act==='back'){S.mode=null;render();window.scrollTo(0,0);}
+  else if(act==='letter'){if(q.mode==='noten'){answer({l:v,a:0});}else{S.pick.l=v;render();}}
+  else if(act==='acc'){S.pick.a=parseInt(v,10);render();}
+  else if(act==='check'){if(S.pick.l){answer({l:S.pick.l,a:S.pick.a});}}
+  else if(act==='ans'){answer(q.type==='mc'?parseInt(v,10):v);}
+  else if(act==='hear'){
+    if(q.type==='audio'){playSeq(q.freqs);}
+    else if(q.notes){playSeq(q.notes.map(function(n){return freq(midi(n.d,n.acc));}));}
+  }
+  else if(act==='next'){
+    S.i++;S.answered=false;S.ok=false;S.pick={l:null,a:0};S.fb='';
+    if(S.i>=S.qs.length){S.done=true;}
+    render();window.scrollTo(0,0);
+  }
+  else if(act==='retry'){start(S.mode,shuffle(S.wrong));}
+  else if(act==='again'){start(S.mode);}
+});
+render();
+})();
+</script>
+</body>
+</html>

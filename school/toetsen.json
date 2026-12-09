@@ -1,0 +1,29 @@
+{
+  "niveaus": [
+    {
+      "id": "havo",
+      "titel": "HAVO",
+      "omschrijving": "Oefentoetsen voor de havo.",
+      "vakken": [
+        {
+          "id": "muziek",
+          "titel": "Muziek",
+          "omschrijving": "Noten lezen, kruis en mol, toonhoogte.",
+          "toetsen": [
+            {
+              "titel": "Noten lezen",
+              "omschrijving": "Noten a t/m g in de sleutel van G, kruis en mol, en toonhoogte. Rondes van 10 vragen met uitleg.",
+              "href": "/school/toetsen/havo-muziek-noten-lezen/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vwo",
+      "titel": "VWO",
+      "omschrijving": "Oefentoetsen voor het vwo.",
+      "vakken": []
+    }
+  ]
+}

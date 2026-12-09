@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>School | vuurvlieg.com</title>
+  <meta name="description" content="Oefentoetsen voor school, per niveau en vak.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/lumen/assets/lumen.css?v=2026-11-22">
+  <style>
+    .head { padding: 56px 0 8px; }
+    .crumbs { display: flex; flex-wrap: wrap; gap: 6px 10px; font-size: 13px; margin-bottom: 18px; color: var(--muted); }
+    .crumbs a { text-decoration: none; }
+    .crumbs span[aria-hidden] { opacity: .5; }
+    .list { display: grid; gap: 14px; margin: 26px 0 48px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .tile { display: block; text-decoration: none; color: var(--text); min-height: 112px; transition: border-color .3s, transform .3s; }
+    .tile:hover { border-color: var(--gold-soft); transform: translateY(-3px); color: var(--text); }
+    .tile h2 { font-family: var(--serif); font-weight: 600; font-size: 28px; line-height: 1.15; margin-bottom: 6px; }
+    .tile p { color: #c4beae; font-size: 15px; }
+    .tile .meta { display: block; margin-top: 10px; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); }
+    .test { display: grid; gap: 6px; }
+    .empty { color: var(--muted); margin: 26px 0 48px; }
+    .nav-simple { position: sticky; top: 0; z-index: 20; background: rgba(3,3,3,.8); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    .nav-simple .wrap { display: flex; align-items: center; height: 56px; }
+  </style>
+</head>
+<body>
+<nav class="nav-simple"><div class="wrap"><a class="lm-home" href="/"><span aria-hidden="true">←</span> VUURVLIEG</a></div></nav>
+<main id="app"></main>
+<footer class="lm-foot">School · oefentoetsen die ik zelf bouw. Een persoonlijk project.<a class="motto" href="/">LUMEN IN TENEBRIS</a></footer>
+<script>
+(function () {
+  var app = document.getElementById("app");
+  var DATA = null;
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function count(n, een, meer) { return n + " " + (n === 1 ? een : meer); }
+  function head(eyebrow, title, lead, crumbs) {
+    var c = crumbs.map(function (x, i) {
+      var last = i === crumbs.length - 1;
+      return (i ? '<span aria-hidden="true">/</span>' : "") + (last ? '<span aria-current="page">' + esc(x[1]) + "</span>" : '<a href="' + esc(x[0]) + '">' + esc(x[1]) + "</a>");
+    }).join(" ");
+    return '<section class="head"><div class="wrap"><nav class="crumbs" aria-label="Je bent hier">' + c + '</nav><div class="eyebrow">' + esc(eyebrow) + '</div><h1 class="lm-title">' + esc(title) + '</h1>' + (lead ? '<p class="lead" style="margin-top:16px">' + esc(lead) + "</p>" : "") + "</div></section>";
+  }
+  function tiles(items) { return '<section><div class="wrap"><div class="list">' + items.join("") + "</div></div></section>"; }
+  function tile(href, title, text, meta) {
+    return '<a class="lm-card tile" href="' + esc(href) + '"><h2>' + esc(title) + "</h2><p>" + esc(text) + '</p><span class="meta">' + esc(meta) + "</span></a>";
+  }
+  function nToetsen(v) { return v.toetsen.length; }
+  function nNiveau(n) { return n.vakken.reduce(function (a, v) { return a + nToetsen(v); }, 0); }
+  function render() {
+    if (!DATA) { app.innerHTML = '<div class="wrap"><p class="empty">Laden…</p></div>'; return; }
+    var parts = (location.hash || "").replace(/^#\/?/, "").split("/").filter(Boolean);
+    var niv = DATA.niveaus.filter(function (n) { return n.id === parts[0]; })[0];
+    var vak = niv && niv.vakken.filter(function (v) { return v.id === parts[1]; })[0];
+    var h = "";
+    if (!niv) {
+      document.title = "School | vuurvlieg.com";
+      h = head("School", "Oefentoetsen", "Kies een niveau, dan een vak, en daarna een oefentoets.", [["#", "School"]])
+        + tiles(DATA.niveaus.map(function (n) { return tile("#" + n.id, n.titel, n.omschrijving, count(nNiveau(n), "oefentoets", "oefentoetsen")); }));
+    } else if (!vak) {
+      document.title = niv.titel + " | School | vuurvlieg.com";
+      h = head(niv.titel, "Kies een vak", "", [["#", "School"], ["#" + niv.id, niv.titel]])
+        + (niv.vakken.length ? tiles(niv.vakken.map(function (v) { return tile("#" + niv.id + "/" + v.id, v.titel, v.omschrijving, count(nToetsen(v), "oefentoets", "oefentoetsen")); }))
+          : '<div class="wrap"><p class="empty">Hier staan nog geen vakken. Ze komen erbij zodra er oefentoetsen zijn.</p></div>');
+    } else {
+      document.title = vak.titel + " " + niv.titel + " | School | vuurvlieg.com";
+      h = head(niv.titel + " · " + vak.titel, "Oefentoetsen", "", [["#", "School"], ["#" + niv.id, niv.titel], ["#" + niv.id + "/" + vak.id, vak.titel]])
+        + tiles(vak.toetsen.map(function (t) { return tile(t.href, t.titel, t.omschrijving, "Start oefentoets"); }));
+    }
+    app.innerHTML = h;
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", render);
+  render();
+  fetch("/school/toetsen.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); })
+    .then(function (d) { DATA = d; render(); })
+    .catch(function () { app.innerHTML = '<div class="wrap"><p class="empty">De lijst met oefentoetsen kon niet worden geladen.</p></div>'; });
+})();
+</script>
+</body>
+</html>
