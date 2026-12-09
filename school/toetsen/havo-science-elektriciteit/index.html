@@ -168,6 +168,55 @@ function serieSVG(dirs,v){
   return s+'</svg>';
 }
 
+var SYM={snoer:'snoer',batterij:'batterij',lampje:'lampje',schakelaar_open:'schakelaar (open)',schakelaar_dicht:'schakelaar (dicht)',spanningsmeter:'spanningsmeter',stroommeter:'stroommeter',bel:'bel',motor:'motor',led:'led',gelijkspanning:'gelijkspanning',wisselspanning:'wisselspanning'};
+var SYMHINT={lampje:'Een cirkel met een kruis erin.',spanningsmeter:'Een cirkel met een V (van volt).',stroommeter:'Een cirkel met een A (van ampère).',motor:'Een cirkel met een M.',schakelaar_open:'Een open schakelaar heeft een schuin streepje: de kring is onderbroken.',schakelaar_dicht:'Bij een dichte schakelaar loopt de lijn door: de kring is gesloten.',batterij:'Een lange en een korte streep. De lange streep is de pluspool.',bel:'Een halve cirkel op een rechte lijn.',led:'Een driehoek met een streep, en pijltjes voor het licht.',snoer:'Een rechte lijn.',gelijkspanning:'Drie streepjes naast elkaar.',wisselspanning:'Een golflijntje.'};
+function L(x1,y1,x2,y2,c){return '<line class="'+(c||'w')+'" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'"/>';}
+function lampje(x,y){return '<circle class="w" cx="'+x+'" cy="'+y+'" r="14" style="fill:var(--card)"/>'+L(x-10,y-10,x+10,y+10,'sv')+L(x+10,y-10,x-10,y+10,'sv');}
+function symSVG(k){
+  var s='<svg class="fig" viewBox="0 0 160 70" role="img" aria-label="Een schakelsymbool">';
+  function C(txt){return L(10,35,58,35)+'<circle class="w" cx="80" cy="35" r="22" style="fill:var(--card)"/>'+(txt?'<text class="t" x="80" y="42" text-anchor="middle" style="font-size:20px">'+txt+'</text>':'')+L(102,35,150,35);}
+  function dot(x,y){return '<circle class="term" cx="'+x+'" cy="'+y+'" r="3.5"/>';}
+  if(k==='snoer'){s+=L(10,35,150,35);}
+  else if(k==='batterij'){s+=L(10,35,72,35)+L(88,35,150,35)+L(72,15,72,55)+'<line class="w" x1="88" y1="24" x2="88" y2="46" style="stroke-width:7"/>';}
+  else if(k==='lampje'){s+=C('')+L(65,20,95,50,'sv')+L(95,20,65,50,'sv');}
+  else if(k==='schakelaar_open'){s+=L(10,35,50,35)+L(110,35,150,35)+dot(50,35)+dot(110,35)+L(50,35,104,10);}
+  else if(k==='schakelaar_dicht'){s+=L(10,35,150,35)+dot(50,35)+dot(110,35);}
+  else if(k==='spanningsmeter'){s+=C('V');}
+  else if(k==='stroommeter'){s+=C('A');}
+  else if(k==='motor'){s+=C('M');}
+  else if(k==='bel'){s+=L(10,45,55,45)+'<path class="w" d="M55 45 V35 A25 25 0 0 1 105 35 V45"/>'+L(105,45,150,45);}
+  else if(k==='led'){s+=L(10,35,55,35)+'<polygon class="w" points="55,15 55,55 95,35" style="stroke-linejoin:round"/>'+L(95,15,95,55)+L(95,35,150,35)+L(100,22,112,10,'sv')+L(110,28,122,16,'sv');}
+  else if(k==='gelijkspanning'){s+=L(30,35,50,35)+L(70,35,90,35)+L(110,35,130,35);}
+  else if(k==='wisselspanning'){s+='<path class="w" d="M40 35 q 20 -28 40 0 t 40 0"/>';}
+  return s+'</svg>';
+}
+function batTop(x,y){return L(x-6,y-14,x-6,y+14)+'<line class="w" x1="'+(x+6)+'" y1="'+(y-8)+'" x2="'+(x+6)+'" y2="'+(y+8)+'" style="stroke-width:7"/>';}
+function serSVG(n){
+  var s='<svg class="fig" viewBox="0 0 320 170" role="img" aria-label="Schakelschema met een batterij en '+n+' lampjes">';
+  s+='<polyline class="w" points="150,30 40,30 40,130 280,130 280,30 166,30"/>'+batTop(160,30);
+  for(var i=0;i<n;i++){s+=lampje(40+240*(i+1)/(n+1),130);}
+  return s+'</svg>';
+}
+function parSVG(n){
+  var last=70+(n-1)*40,s='<svg class="fig" viewBox="0 0 320 '+(last+30)+'" role="img" aria-label="Schakelschema met een batterij en '+n+' lampjes naast elkaar">';
+  s+='<polyline class="w" points="150,30 40,30 40,'+last+'"/><polyline class="w" points="166,30 280,30 280,'+last+'"/>'+batTop(160,30);
+  for(var j=0;j<n;j++){var y=70+j*40;s+=L(40,y,280,y)+lampje(160,y);}
+  return s+'</svg>';
+}
+function swV(x,yc,open){
+  var s=L(x,yc-14,x,yc-14)+'<circle class="term" cx="'+x+'" cy="'+(yc-14)+'" r="3.5"/><circle class="term" cx="'+x+'" cy="'+(yc+14)+'" r="3.5"/>';
+  return s+(open?L(x,yc-14,x+16,yc+8):L(x,yc-14,x,yc+14));
+}
+function fig9SVG(aOpen,bOpen){
+  var s='<svg class="fig" viewBox="0 0 320 230" role="img" aria-label="Schakelschema met een batterij, twee lampjes en twee schakelaars A en B">';
+  s+='<polyline class="w" points="150,30 40,30 40,190 260,190 260,159"/><polyline class="w" points="166,30 260,30 260,51"/>'+batTop(160,30);
+  s+=L(260,79,260,100)+L(260,100,260,131)+L(40,100,260,100)+L(260,131,260,159)+L(260,159,260,190);
+  s+=lampje(150,100)+lampje(150,190);
+  s+=swV(260,65,aOpen)+swV(260,145,bOpen);
+  s+='<text class="t" x="288" y="69">A</text><text class="t" x="288" y="149">B</text><text class="t" x="150" y="76" text-anchor="middle">1</text><text class="t" x="150" y="166" text-anchor="middle">2</text>';
+  return s+'</svg>';
+}
+
 /* ---------- vragen ---------- */
 var POOL=[
  {t:'Wat heb je nodig om een lampje op een batterij te laten branden?',o:['Een gesloten stroomkring','Een open stroomkring','Alleen een batterij','Alleen een snoer'],x:'De stroom moet van de ene kant van de batterij, door het lampje, terug naar de andere kant kunnen lopen. Dat is een gesloten stroomkring.'},
@@ -214,6 +263,25 @@ var POOL2=[
  {t:'Wat heb je nodig om een apparaat op lage spanning aan te sluiten op het stopcontact?',o:['Een transformator','Een condensator','Een isolator','Een extra batterij'],x:'Een transformator zet de netspanning van 230 V om in een lage spanning.'},
  {t:'Waarom hoef je niet bang te zijn voor een schok van je mobiele telefoon?',o:['De spanning is ver onder de veilige grens van 24 V','De telefoon is gemaakt van metaal','Een telefoon heeft geen batterij','De spanning is juist heel hoog'],x:'Apparaten op batterijen werken op een lage spanning, ruim onder de veilige grens van 24 V.'},
  {t:'In de adapter van een mobiele telefoon zit een transformator. Wat doet die?',o:['Hij zet 230 V om in een lage spanning, zoals 5 V','Hij zet 5 V om in 230 V','Hij laadt de condensator op','Hij meet de stroomsterkte'],x:'De transformator in de adapter zet de netspanning van 230 V om in een lage spanning van 5 V.'}
+];
+var POOL3=[
+ {t:'Hoe moet je lampen schakelen om ze apart aan en uit te kunnen zetten?',o:['Parallel','In serie','Allebei werkt','Dat kan niet'],x:'In een parallelschakeling kun je elk apparaat met een eigen schakelaar aan- en uitdoen.'},
+ {t:'In welke schakeling is de stroomsterkte op alle plaatsen even groot?',o:['In een serieschakeling','In een parallelschakeling','In allebei','In geen van beide'],x:'In een serieschakeling is er maar één stroomkring, dus de stroomsterkte is overal even groot.'},
+ {t:'Waarom worden elektrische apparaten bijna altijd parallel geschakeld?',o:['Elk apparaat kan apart aan en uit, de andere blijven werken, en elk krijgt de volledige spanning','Ze verbruiken dan geen stroom','Er is dan maar één stroomkring nodig','Dan gaat de batterij nooit leeg'],x:'Drie voordelen: elk apparaat een eigen schakelaar, als er één kapotgaat blijven de andere werken, en elk apparaat krijgt de volledige spanning van de spanningsbron.'},
+ {t:'Wat wordt bedoeld met de totale stroomsterkte in een parallelschakeling?',o:['De stroomsterkte in het onvertakte deel, vóór de splitsing','De stroomsterkte in één tak','De spanning van de batterij','De stroomsterkte na het lampje'],x:'De stroomsterkte in de onvertakte delen is de totale stroomsterkte. Dat is alle stroom van de takken bij elkaar.'},
+ {t:'Wat is een schakelschema?',o:['Een tekening van een schakeling met speciale symbolen','Een foto van een schakeling','Een tabel met spanningen','Een lijst van onderdelen'],x:'Een schakelschema is een overzichtelijke tekening met vaste symbolen voor de onderdelen.'},
+ {t:'Eén lampje in een serieschakeling gaat stuk. Wat gebeurt er met de andere lampjes?',o:['Ze gaan ook uit','Ze blijven branden','Ze gaan feller branden','Ze worden isolatoren'],x:'Een serieschakeling heeft maar één stroomkring. Is die verbroken, dan gaan alle lampjes uit.'},
+ {t:'Eén lampje in een parallelschakeling gaat stuk. Wat gebeurt er met de andere lampjes?',o:['Ze blijven gewoon branden','Ze gaan ook uit','Ze gaan zwakker branden','De batterij is leeg'],x:'Elke tak is een eigen stroomkring. De andere takken blijven dus werken.'},
+ {t:'Hoe schakel je een schakelaar met het apparaat dat je ermee aan en uit wilt zetten?',o:['In serie','Parallel','Dat maakt niet uit','Zonder snoer'],x:'Een schakelaar schakel je in serie met het apparaat. Zo open of sluit je de stroomkring.'},
+ {t:'Hoe zijn de stopcontacten in een huis geschakeld?',o:['Parallel','In serie','Gemengd, maar nooit parallel','Helemaal niet'],x:'Apparaten worden bijna altijd parallel geschakeld, zodat ze elkaar niet beïnvloeden.'},
+ {t:'Waarom zijn de lampen in een auto parallel geschakeld?',o:['Zodat de andere lampen blijven branden als er één kapotgaat, en elke lamp de volledige spanning krijgt','Zodat alle lampen tegelijk uitgaan','Zodat er minder lampen nodig zijn','Zodat de accu sneller leegraakt'],x:'Bij parallel blijven de andere lampen werken als één lamp stukgaat, en elke lamp krijgt de volledige spanning.'},
+ {t:'Wat gebeurt er met de stroom op een plaats waar een parallelschakeling zich vertakt?',o:['De stroom splitst zich','De stroom verdwijnt','De stroom wordt groter','De stroom keert om'],x:'Op de plek van de vertakking splitst de stroom zich over de takken.'},
+ {t:'Welke spanning krijgt elk apparaat in een parallelschakeling?',o:['De volledige bronspanning','Een deel van de bronspanning','Geen spanning','Altijd 230 V'],x:'In een parallelschakeling is elk apparaat rechtstreeks op de spanningsbron aangesloten.'},
+ {t:'Drie dezelfde lampjes staan in serie op een batterij. Wat gebeurt er met de spanning?',o:['Die wordt over de lampjes verdeeld, elk lampje krijgt een derde','Elk lampje krijgt de volledige spanning','Alleen het eerste lampje krijgt spanning','De spanning verdwijnt'],x:'De spanning van de batterij wordt over de lampjes verdeeld. Bij drie dezelfde lampjes krijgt elk een derde van de bronspanning.'},
+ {t:'Wat is de bronspanning?',o:['De spanning van de spanningsbron, bijvoorbeeld de batterij','De spanning over één lampje','De stroomsterkte in de kring','De spanning van het stopcontact'],x:'De bronspanning is de spanning die de spanningsbron levert.'},
+ {t:'Waarom branden lampjes flauw als je er veel in serie zet?',o:['Elk lampje krijgt maar een klein deel van de bronspanning','Elk lampje krijgt te veel spanning','Serie werkt niet met lampjes','De draden zijn te lang'],x:'In serie wordt de spanning verdeeld. Hoe meer lampjes, hoe minder spanning elk lampje krijgt.'},
+ {t:'Drie dezelfde lampjes staan parallel. De totale stroomsterkte is 300 mA. Hoe groot is de stroom in één tak?',o:['100 mA','300 mA','900 mA','30 mA'],x:'De stroom splitst zich in drie gelijke delen: 300 mA : 3 = 100 mA per tak.'},
+ {t:'In welke schakeling kun je lampen niet apart uitzetten?',o:['In een serieschakeling','In een parallelschakeling met een schakelaar per tak','Allebei kan apart','In geen van beide'],x:'In serie gaan alle lampjes tegelijk uit, want er is maar één stroomkring.'}
 ];
 function qMC(p){
   var idx=shuffle(p.o.map(function(_,i){return i;}));
@@ -287,6 +355,36 @@ function qVolt(){
   else{val=(2+Math.floor(Math.random()*27))/10;how='Het bereik is 3 V: lees de bovenste schaal af en deel door 10.';}
   return {type:'num',svg:voltSVG(val,range),prompt:'Lees de spanning af. Het rode snoer zit op '+range+' V.',unit:'V',ans:val,explain:how+' Antwoord: '+nl(val)+' V.'};
 }
+function qSymbool(name){
+  var keys=Object.keys(SYM),k=name||pick(keys),others=shuffle(keys.filter(function(x){return x!==k;})).slice(0,3);
+  var opts=shuffle([k].concat(others));
+  return {type:'mc',svg:symSVG(k),prompt:'Bij welk onderdeel hoort dit symbool?',opts:opts.map(function(x){return cap(SYM[x]);}),answer:opts.indexOf(k),explain:'Dit is het symbool van een '+SYM[k].replace(/^gelijkspanning$/,'gelijkspanning (spanningsbron)').replace(/^wisselspanning$/,'wisselspanning')+'. '+SYMHINT[k]};
+}
+function qSchema(){
+  var par=Math.random()<0.5,n=2+Math.floor(Math.random()*2);
+  return {type:'two',svg:par?parSVG(n):serSVG(n),prompt:'Zijn de lampjes in dit schema in serie of parallel geschakeld?',opts:['serie','parallel'],labels:{serie:'In serie',parallel:'Parallel'},answer:par?'parallel':'serie',explain:par?'Elk lampje zit in een eigen tak. De schakeling vertakt zich, dus de lampjes zijn parallel geschakeld.':'Er is maar één weg voor de stroom: van lampje naar lampje. Er is geen vertakking, dus de lampjes staan in serie.'};
+}
+function qSchakelaars(){
+  var a=Math.random()<0.5,b=Math.random()<0.5,ans,why;
+  if(a){ans=0;why='Schakelaar A zit in de hoofdleiding, in serie met alles. Staat A open, dan is er nergens een gesloten stroomkring en brandt niets.';}
+  else if(b){ans=1;why='A is dicht, dus lampje 1 heeft een gesloten stroomkring. Schakelaar B zit in de tak van lampje 2. Staat B open, dan brandt alleen lampje 2 niet.';}
+  else{ans=3;why='A en B zijn dicht. Beide takken zijn gesloten, dus beide lampjes branden.';}
+  return {type:'mc',svg:fig9SVG(a,b),prompt:'Schakelaar A staat '+(a?'open':'dicht')+' en schakelaar B staat '+(b?'open':'dicht')+'. Welke lampjes branden?',opts:['Geen enkel lampje','Alleen lampje 1','Alleen lampje 2','Lampje 1 en lampje 2'],answer:ans,explain:why};
+}
+function qSpanningLamp(){
+  if(Math.random()<0.25){
+    var n2=2+Math.floor(Math.random()*3),each=pick([3,4.5,6]);
+    return {type:'num',prompt:n2+' identieke lampjes staan in serie. Elk lampje moet '+nl(each)+' V krijgen. Welke bronspanning heb je nodig?',unit:'V',ans:Math.round(n2*each*10)/10,explain:'De spanning wordt over de lampjes verdeeld. Dus '+n2+' × '+nl(each)+' V = '+nl(Math.round(n2*each*10)/10)+' V. Bijvoorbeeld door batterijen in serie te schakelen.'};
+  }
+  var c=pick([[9,3],[12,3],[12,4],[12,2],[18,3],[18,2],[6,2],[6,3],[9,3]]);
+  return {type:'num',prompt:c[1]+' identieke lampjes staan in serie op een batterij van '+c[0]+' V. Hoe groot is de spanning over één lampje?',unit:'V',ans:c[0]/c[1],explain:'De bronspanning wordt eerlijk verdeeld over de identieke lampjes: '+c[0]+' V : '+c[1]+' = '+nl(c[0]/c[1])+' V.'};
+}
+function qStroom(){
+  var r=Math.random(),n=2+Math.floor(Math.random()*3),ib=pick([50,60,100,150,200]);
+  if(r<0.4){return {type:'num',svg:parSVG(n),prompt:'Dit zijn '+n+' identieke lampjes parallel. De totale stroomsterkte is '+(n*ib)+' mA. Hoe groot is de stroom door één lampje?',unit:'mA',ans:ib,explain:'De stroom splitst zich in '+n+' gelijke delen: '+(n*ib)+' mA : '+n+' = '+ib+' mA.'};}
+  if(r<0.8){return {type:'num',svg:parSVG(n),prompt:'Dit zijn '+n+' identieke lampjes parallel. Door elk lampje loopt '+ib+' mA. Hoe groot is de totale stroomsterkte?',unit:'mA',ans:n*ib,explain:'De totale stroom is de stroom van alle takken samen: '+n+' × '+ib+' mA = '+(n*ib)+' mA.'};}
+  return {type:'num',svg:serSVG(n),prompt:'In deze serieschakeling meet je vóór het eerste lampje '+ib+' mA. Hoe groot is de stroomsterkte na het laatste lampje?',unit:'mA',ans:ib,explain:'In een serieschakeling is de stroomsterkte overal even groot: '+ib+' mA.'};
+}
 function make(mode){
   var qs=[],i;
   if(mode==='rekenen'){for(i=0;i<10;i++){qs.push(qRekenen());}return qs;}
@@ -295,6 +393,10 @@ function make(mode){
   if(mode==='serie'){for(i=0;i<10;i++){qs.push(qSerie());}return qs;}
   if(mode==='volt'){for(i=0;i<10;i++){qs.push(qVolt());}return qs;}
   if(mode==='veilig'){return shuffle(VEILIG).map(qVeilig);}
+  if(mode==='toets3'){shuffle(POOL3).slice(0,4).forEach(function(p){qs.push(qMC(p));});qs.push(qSymbool(),qSymbool(),qSchema(),qSchakelaars(),qSpanningLamp(),qStroom());return shuffle(qs);}
+  if(mode==='symbool'){return shuffle(Object.keys(SYM)).slice(0,10).map(qSymbool);}
+  if(mode==='schema'){for(i=0;i<4;i++){qs.push(qSchema());}for(i=0;i<6;i++){qs.push(qSchakelaars());}return shuffle(qs);}
+  if(mode==='rekenen3'){for(i=0;i<5;i++){qs.push(qSpanningLamp());}for(i=0;i<5;i++){qs.push(qStroom());}return shuffle(qs);}
   if(mode==='stoffen'){for(i=0;i<5;i++){qs.push(qStof());}for(i=0;i<5;i++){qs.push(qCircuit());}return shuffle(qs);}
   shuffle(POOL).slice(0,4).forEach(function(p){qs.push(qMC(p));});
   qs.push(qCircuit(),qCircuit(),qRekenen(),qRekenen(),qMeter(),qMeter());
@@ -307,7 +409,14 @@ function start(mode,qs){
 
 /* ---------- schermen ---------- */
 function home(){
-  app.innerHTML='<a class="link" href="/school/#havo/science">← Alle oefentoetsen</a><h1>Elektriciteit</h1><p class="sub">Hoofdstuk 4 · 4.1 en 4.2</p>'
+  app.innerHTML='<a class="link" href="/school/#havo/science">← Alle oefentoetsen</a><h1>Elektriciteit</h1><p class="sub">Hoofdstuk 4 · 4.1, 4.2 en 4.3</p>'
+  +'<div class="lbl">4.3 Schakelingen</div><div class="menu">'
+  +'<button class="mode" data-act="mode" data-v="toets3"><b>Oefentoets 4.3</b><span>10 vragen door elkaar: symbolen, serie en parallel, spanning en stroom.</span></button>'
+  +'<button class="mode" data-act="mode" data-v="symbool"><b>Schakelsymbolen</b><span>Welk onderdeel hoort bij welk symbool?</span></button>'
+  +'<button class="mode" data-act="mode" data-v="schema"><b>Schema’s lezen</b><span>Serie of parallel, en welke lampjes branden bij de schakelaars.</span></button>'
+  +'<button class="mode" data-act="mode" data-v="rekenen3"><b>Spanning en stroom verdelen</b><span>Lampjes in serie en parallel.</span></button>'
+  +'<button class="mode" data-act="mode" data-v="uitleg3"><b>Samenvatting 4.3</b><span>De hoofdpunten op een rij.</span></button>'
+  +'</div>'
   +'<div class="lbl">4.2 Spanningsbronnen</div><div class="menu">'
   +'<button class="mode" data-act="mode" data-v="toets2"><b>Oefentoets 4.2</b><span>10 vragen door elkaar: spanningsbronnen, serie, voltmeter, veilig.</span></button>'
   +'<button class="mode" data-act="mode" data-v="serie"><b>Batterijen in serie</b><span>Spanningen optellen, ook als er één verkeerd om zit.</span></button>'
@@ -322,6 +431,28 @@ function home(){
   +'<button class="mode" data-act="mode" data-v="stoffen"><b>Geleider of isolator</b><span>Welke stof, en brandt het lampje?</span></button>'
   +'<button class="mode" data-act="mode" data-v="uitleg"><b>Samenvatting 4.1</b><span>De hoofdpunten op een rij.</span></button>'
   +'</div>';
+}
+function uitleg3(){
+  app.innerHTML='<div class="top"><button class="link" data-act="back">← Menu</button></div><h1>Samenvatting 4.3</h1>'
+  +'<div class="card"><h3 style="margin-top:0">Schakelschema</h3><ul class="pts">'
+  +'<li>Een <b>schakelschema</b> is een tekening met vaste symbolen.</li>'
+  +'<li>Symbolen: snoer (lijn), batterij (lange en korte streep, lang = plus), lampje (cirkel met kruis), schakelaar (open met schuin streepje, dicht met rechte lijn), spanningsmeter (V in cirkel), stroommeter (A in cirkel), bel, motor (M in cirkel), led (driehoek met streep en pijltjes).</li></ul>'
+  +'<h3>Serieschakeling</h3><ul class="pts">'
+  +'<li>Maar <b>één stroomkring</b>, geen vertakkingen.</li>'
+  +'<li>Gaat één lampje stuk, dan gaan <b>alle</b> lampjes uit.</li>'
+  +'<li>Een schakelaar zet je <b>in serie</b> met het apparaat dat je aan en uit wilt doen.</li>'
+  +'<li>De stroomsterkte is <b>overal even groot</b>.</li>'
+  +'<li>De bronspanning wordt <b>verdeeld</b> over de lampjes. Drie dezelfde lampjes: elk een derde.</li></ul>'
+  +'<h3>Parallelschakeling</h3><ul class="pts">'
+  +'<li>Apparaten worden bijna altijd parallel geschakeld. Drie voordelen: (1) elk apparaat een eigen schakelaar, (2) gaat er één kapot, dan werken de andere door, (3) elk apparaat krijgt de <b>volledige bronspanning</b>.</li>'
+  +'<li>De stroom <b>splitst</b> zich bij de vertakking.</li>'
+  +'<li>In de onvertakte delen meet je de <b>totale stroomsterkte</b>.</li>'
+  +'<li>Drie identieke lampjes: de stroom in elke tak is een derde van de totale stroom.</li>'
+  +'<li>De stroomsterkte is dus <b>niet</b> overal even groot.</li></ul>'
+  +'<h3>Vergelijking</h3><table class="tbl"><tr><th></th><th>Serie</th><th>Parallel</th></tr>'
+  +'<tr><td>Stroomkringen</td><td>één</td><td>meerdere</td></tr><tr><td>Eén lamp kapot</td><td>alle uit</td><td>rest blijft aan</td></tr>'
+  +'<tr><td>Stroomsterkte</td><td>overal gelijk</td><td>splitst</td></tr><tr><td>Spanning</td><td>verdeeld</td><td>volledig per lamp</td></tr></table></div>'
+  +'<button class="primary" data-act="mode" data-v="toets3">Nu oefenen</button>';
 }
 function uitleg2(){
   app.innerHTML='<div class="top"><button class="link" data-act="back">← Menu</button></div><h1>Samenvatting 4.2</h1>'
@@ -409,7 +540,7 @@ function finish(){
   +'<button class="'+(S.wrong.length?'ghost':'primary')+'" data-act="again">Nieuwe ronde</button><button class="ghost" data-act="back">Terug naar menu</button></div>';
 }
 function render(){
-  if(!S.mode){home();}else if(S.mode==='uitleg'){uitleg();}else if(S.mode==='uitleg2'){uitleg2();}else if(S.done){finish();}else{question();}
+  if(!S.mode){home();}else if(S.mode==='uitleg'){uitleg();}else if(S.mode==='uitleg2'){uitleg2();}else if(S.mode==='uitleg3'){uitleg3();}else if(S.done){finish();}else{question();}
 }
 
 /* ---------- antwoorden ---------- */
@@ -427,7 +558,7 @@ function checkNum(){
 app.addEventListener('click',function(e){
   var b=e.target.closest('[data-act]');if(!b||b.disabled){return;}
   var act=b.getAttribute('data-act'),v=b.getAttribute('data-v'),q=S.qs[S.i];
-  if(act==='mode'){if(v==='uitleg'||v==='uitleg2'){S.mode=v;render();window.scrollTo(0,0);}else{start(v);}}
+  if(act==='mode'){if(v==='uitleg'||v==='uitleg2'||v==='uitleg3'){S.mode=v;render();window.scrollTo(0,0);}else{start(v);}}
   else if(act==='back'){S.mode=null;render();window.scrollTo(0,0);}
   else if(act==='ans'){if(S.answered){return;}if(q.type==='mc'){var i=parseInt(v,10);done(i===q.answer,i);}else{done(v===q.answer,v);}}
   else if(act==='check'){checkNum();}
