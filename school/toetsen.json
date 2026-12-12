@@ -6,6 +6,18 @@
       "omschrijving": "Klas 1 havo, toetsweek 2.",
       "vakken": [
         {
+          "id": "wiskunde",
+          "titel": "Wiskunde",
+          "omschrijving": "Hoofdstuk 2 Getallen en bewerkingen.",
+          "toetsen": [
+            {
+              "titel": "Deel 1: Negatieve getallen 2.3 t/m 2.5",
+              "omschrijving": "Optellen, aftrekken, vermenigvuldigen, delen en negatieve breuken. Rondes van 10 of 12 vragen met uitleg.",
+              "href": "/school/toetsen/havo-wiskunde-negatieve-getallen/"
+            }
+          ]
+        },
+        {
           "id": "science",
           "titel": "Science",
           "omschrijving": "Elektriciteit, hoofdstuk 4.",

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Negatieve getallen | HAVO Wiskunde | vuurvlieg.com</title>
+<style>
+:root{--bg:#eef1f6;--card:#ffffff;--ink:#1c2333;--muted:#586177;--line:#d5dbe6;--accent:#2f5fd0;--accent-ink:#ffffff;--ok:#1a7f48;--okbg:#e2f3ea;--bad:#b83227;--badbg:#fbe6e3;--svg:#1c2333;--mbody:#c9d1df;--mface:#fbfaf3;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121722;--card:#1b2232;--ink:#e8ecf5;--muted:#9aa4ba;--line:#2e3850;--accent:#7ea2ff;--accent-ink:#0f1626;--ok:#5fd394;--okbg:#17352a;--bad:#ff8f84;--badbg:#3b1f1d;--svg:#e8ecf5;--mbody:#38425a;--mface:#e9e6d8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121722;--card:#1b2232;--ink:#e8ecf5;--muted:#9aa4ba;--line:#2e3850;--accent:#7ea2ff;--accent-ink:#0f1626;--ok:#5fd394;--okbg:#17352a;--bad:#ff8f84;--badbg:#3b1f1d;--svg:#e8ecf5;--mbody:#38425a;--mface:#e9e6d8;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:520px;margin:0 auto;padding:16px 16px 40px}
+h1{font-size:30px;line-height:1.15;margin:12px 0 4px;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:20px;line-height:1.3;margin:0 0 12px;text-wrap:balance}
+h3{font-size:16px;margin:18px 0 6px}
+p{margin:0 0 10px}
+.sub{color:var(--muted);margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.menu{display:grid;gap:10px;margin-top:14px}
+.mode{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-height:64px}
+.mode b{display:block;font-size:17px}
+.mode span{color:var(--muted);font-size:14px}
+.lbl{font-size:13px;color:var(--muted);margin-top:16px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:14px;color:var(--muted)}
+.link{background:none;border:0;padding:8px 0;color:var(--accent);font-size:14px;min-height:44px}
+a.link{display:inline-flex;align-items:center;text-decoration:none}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.opts{display:grid;gap:8px}
+.ans{min-height:48px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px;font-size:16px;text-align:left}
+.ans.c{text-align:center}
+.ans.right{background:var(--okbg);border-color:var(--ok)}
+.ans.wrong{background:var(--badbg);border-color:var(--bad)}
+.ans:disabled{cursor:default}
+.primary{width:100%;min-height:50px;margin-top:10px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:16px}
+.primary:disabled{opacity:.45;cursor:default}
+.ghost{width:100%;min-height:48px;margin-top:8px;border:1px solid var(--line);background:var(--card);border-radius:10px;font-size:15px}
+.fb{margin-top:12px;padding:12px 14px;border-radius:10px;font-size:15px}
+.fb.ok{background:var(--okbg);border:1px solid var(--ok)}
+.fb.bad{background:var(--badbg);border:1px solid var(--bad)}
+.fb b{display:block;margin-bottom:2px}
+.small{font-size:13px;color:var(--muted);margin-top:8px}
+.big{font-size:44px;font-weight:800;line-height:1.1;margin:4px 0 6px}
+.numrow{display:flex;align-items:center;gap:10px}
+.numrow input{flex:1;min-width:0;min-height:50px;font:inherit;font-size:20px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.numrow input.right{border-color:var(--ok);background:var(--okbg)}
+.numrow input.wrong{border-color:var(--bad);background:var(--badbg)}
+.unit{font-size:18px;font-weight:700}
+svg.fig{width:100%;height:auto;display:block;margin:0 0 12px;background:color-mix(in srgb,var(--bg) 55%,var(--card));border-radius:10px}
+.w{stroke:var(--svg);stroke-width:3;fill:none;stroke-linecap:round}
+.sv{stroke:var(--svg);stroke-width:2.5;fill:none;stroke-linecap:round}
+.t{fill:var(--svg);font:600 13px system-ui,sans-serif}
+.mbody{fill:var(--mbody);stroke:var(--svg);stroke-width:1.5}
+.mface{fill:var(--mface);stroke:var(--svg);stroke-width:1.2}
+.mt{stroke:#1c2333;stroke-width:1.2}
+.mn{fill:#1c2333;font:600 13px system-ui,sans-serif}
+.needle{stroke:#1c2333;stroke-width:2.2;stroke-linecap:round}
+.term{fill:#1c2333;stroke:#1c2333}
+.termr{fill:#d43a2f;stroke:#7a1c15;stroke-width:1.5}
+.lead{stroke:#d43a2f;stroke-width:5;stroke-linecap:round}
+.mat{fill:color-mix(in srgb,var(--accent) 25%,var(--card));stroke:var(--svg);stroke-width:2}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 10px}
+.tbl td,.tbl th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
+ul.pts{margin:0 0 10px;padding-left:20px}
+ul.pts li{margin:3px 0}
+.ex{white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;font-size:.85em;margin:0 2px}
+.fr i{font-style:normal;padding:0 3px;white-space:nowrap}
+.fr i+i{border-top:1.5px solid currentColor}
+.key{min-width:48px;min-height:50px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:22px}
+h2 .ex{display:inline-block}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+(function(){
+var app=document.getElementById('app');
+var S={mode:null,qs:[],i:0,score:0,done:false,answered:false,ok:false,wrong:[],pick:null};
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function nz(a,b){var x;do{x=ri(a,b);}while(x===0);return x;}
+function m(x){return String(x).replace('.',',').replace(/-/g,'−');}
+function gcd(a,b){return b?gcd(b,a%b):Math.abs(a);}
+function lcm(a,b){return a*b/gcd(a,b);}
+/* breuken */
+function red(n,d){if(d<0){n=-n;d=-d;}var g=gcd(n,d)||1;return [n/g,d/g];}
+function st(n,d){return '<span class="fr"><i>'+n+'</i><i>'+d+'</i></span>';}
+function fr(n,d){return (n<0?'−':'')+st(Math.abs(n),d);}
+function mix(neg,w,n,d){return (neg?'−':'')+w+st(n,d);}
+function show(v){var n=v[0],d=v[1];if(d===1){return m(n);}var a=Math.abs(n),w=Math.floor(a/d),s=n<0?'−':'';return w?s+st(a,d)+' = '+s+w+st(a%d,d):s+st(a,d);}
+function ex(x){return '<span class="ex">'+x+'</span>';}
+
+function N(prompt,ans,explain,svg,unit){return {type:'num',prompt:prompt,ans:ans,explain:explain,svg:svg||'',unit:unit||''};}
+function F(prompt,v,explain){return {type:'frac',prompt:prompt,ans:v,explain:explain,svg:'',unit:''};}
+function MC(prompt,correct,wrongs,explain,svg){
+  var seen={},opts=[correct];seen[correct]=1;
+  wrongs.forEach(function(w){if(!seen[w]&&opts.length<4){seen[w]=1;opts.push(w);}});
+  var idx=shuffle(opts.map(function(_,i){return i;}));
+  return {type:'mc',prompt:prompt,opts:idx.map(function(i){return opts[i];}),answer:idx.indexOf(0),explain:explain,svg:svg||''};
+}
+function calc(e){return 'Bereken '+ex(e)+'';}
+
+/* ---------- 2.3 ---------- */
+function lineSVG(a,b){
+  var lo=Math.min(a,b,0)-1,hi=Math.max(a,b,0)+1,W=320,step=(W-30)/(hi-lo);
+  function X(v){return 15+(v-lo)*step;}
+  var s='<svg class="fig" viewBox="0 0 320 90" role="img" aria-label="Getallenlijn met een pijl van '+m(a)+' naar '+m(b)+'"><line class="sv" x1="5" y1="55" x2="315" y2="55"/>';
+  for(var v=lo;v<=hi;v++){s+='<line class="sv" x1="'+X(v)+'" y1="49" x2="'+X(v)+'" y2="61"/><text class="t" x="'+X(v)+'" y="78" text-anchor="middle" style="font-size:'+(hi-lo>12?10:12)+'px">'+m(v)+'</text>';}
+  var d=b>a?-9:9;
+  s+='<line x1="'+X(a)+'" y1="30" x2="'+X(b)+'" y2="30" style="stroke:var(--accent);stroke-width:3"/><circle cx="'+X(a)+'" cy="30" r="4" style="fill:var(--accent)"/><polyline points="'+(X(b)+d)+',23 '+X(b)+',30 '+(X(b)+d)+',37" style="fill:none;stroke:var(--accent);stroke-width:3"/>';
+  return s+'</svg>';
+}
+function term(a,op,b){return m(a)+' '+(op>0?'+':'−')+' '+m(b);}
+function stap(a,op,b){
+  var v=a+op*b;
+  if(b<0){return 'Eerst de tussenstap: '+(op>0?'+ − is hetzelfde als −':'− − is hetzelfde als +')+'. Dus '+ex(term(a,op,b)+' = '+term(a,-op,-b)+' = '+m(v))+'.';}
+  return 'Begin op de getallenlijn bij '+m(a)+' en ga '+b+' naar '+(op>0?'rechts':'links')+'. Je komt bij '+m(v)+'.';
+}
+var K23={
+  plusmin:function(){var a=nz(-25,25),b=nz(-25,25),op=pick([1,-1]);return N(calc(term(a,op,b)),a+op*b,stap(a,op,b));},
+  dubbelmin:function(){var a=ri(-30,30),b=-ri(2,30);return N(calc(term(a,-1,b)),a-b,stap(a,-1,b));},
+  plusneg:function(){var a=ri(-30,30),b=-ri(2,30);return N(calc(term(a,1,b)),a+b,stap(a,1,b));},
+  drie:function(){var a=nz(-20,20),b=nz(-20,20),c=nz(-20,20),o=pick([1,-1]),p=pick([1,-1]);var e=term(a,o,b)+' '+(p>0?'+':'−')+' '+m(c);return N(calc(e),a+o*b+p*c,'Werk van links naar rechts: eerst '+ex(term(a,o,b)+' = '+m(a+o*b))+', daarna '+ex(term(a+o*b,p,c)+' = '+m(a+o*b+p*c))+'.');},
+  haakjes:function(){var a=nz(-15,15),b=nz(-15,15),c=nz(-15,15),o=pick([1,-1]),p=pick([1,-1]),h=b+p*c;var e=m(a)+' '+(o>0?'+':'−')+' ('+term(b,p,c)+')';return N(calc(e),a+o*h,'Eerst wat binnen de haakjes staat: '+ex(term(b,p,c)+' = '+m(h))+'. Dan '+ex(term(a,o,h)+' = '+m(a+o*h))+'.');},
+  pijl:function(){var a=ri(-6,4),d=pick([-7,-6,-5,-4,-3,3,4,5,6,7]),b=a+d,k=Math.abs(d),r=d>0;
+    return MC('Welke som hoort bij de pijl op de getallenlijn?',m(a)+(r?' + ':' − ')+k+' = '+m(b),[m(a)+(r?' − ':' + ')+k+' = '+m(b),m(b)+(r?' + ':' − ')+k+' = '+m(a),m(-a)+(r?' + ':' − ')+k+' = '+m(b),m(a)+(r?' + ':' − ')+k+' = '+m(-b)],'De pijl begint bij '+m(a)+' en gaat '+k+' naar '+(r?'rechts (optellen)':'links (aftrekken)')+'.',lineSVG(a,b));},
+  teken:function(){var t=pick(['int','int','half','derde','gelijk','nul']),L,R,x,y,why='';
+    if(t==='int'){x=ri(-30,5);do{y=ri(-30,30);}while(y===x);L=m(x);R=m(y);}
+    else if(t==='half'){var w=ri(1,9);var p=shuffle([[1,2],[1,4]]);x=-(w+p[0][0]/p[0][1]);y=-(w+p[1][0]/p[1][1]);L=mix(true,w,p[0][0],p[0][1]);R=mix(true,w,p[1][0],p[1][1]);}
+    else if(t==='derde'){var q=shuffle([1,2]),dd=pick([3,5,7]);x=-q[0]/dd;y=-q[1]/dd;L=fr(-q[0],dd);R=fr(-q[1],dd);}
+    else if(t==='gelijk'){var g=ri(1,9);x=y=-(g+0.5);L=mix(true,g,1,2);R=m(-(g+0.5));}
+    else{var k=pick([5,10,20,100]);x=0;y=-1/k;L='0';R=fr(-1,k);if(Math.random()<0.5){var tl=L;L=R;R=tl;var tx=x;x=y;y=tx;}}
+    var c=x<y?'&lt;':x>y?'&gt;':'=';
+    return MC('Vul &lt;, &gt; of = in: '+ex(L+' … '+R),c,['&lt;','&gt;','='].filter(function(s){return s!==c;}),c==='='?'Het is hetzelfde getal, alleen anders geschreven.':'Op de getallenlijn ligt het kleinste getal links. Hier is '+ex(L+' '+c+' '+R)+'.');},
+  volgorde:function(){var w=ri(1,3),items=[{v:-ri(20,900)},{v:ri(2,6)},{v:-(w+0.5),h:mix(true,w,1,2)},{v:-w},{v:pick([1,2,3])/4}];
+    items[4].h=fr(items[4].v*4,4);
+    var s=items.slice().sort(function(a,b){return a.v-b.v;});function txt(l){return l.map(function(o){return o.h||m(o.v);}).join(' ; ');}
+    var f1=s.slice();var i=f1.findIndex(function(o){return o.v===-(w+0.5);});var t=f1[i];f1[i]=f1[i+1];f1[i+1]=t;
+    var f2=s.slice().reverse(),f3=items.slice().sort(function(a,b){return Math.abs(a.v)-Math.abs(b.v);});
+    return MC('Welke rij staat van klein naar groot?',txt(s),[txt(f1),txt(f2),txt(f3)],'Hoe verder naar links op de getallenlijn, hoe kleiner. Bij negatieve getallen is het getal met de grootste cijfers dus het kleinst.');},
+  temp:function(){var a=ri(-9,6),d=ri(3,14),t=pick(['daal','stijg','verschil']);
+    if(t==='daal'){return N('Het is '+m(a)+' °C. De temperatuur daalt '+d+' graden. Hoe warm is het dan?',a-d,ex(term(a,-1,d)+' = '+m(a-d))+' °C.','','°C');}
+    if(t==='stijg'){var s=-ri(5,18);return N('Het is '+m(s)+' °C. De temperatuur stijgt '+d+' graden. Hoe warm is het dan?',s+d,ex(term(s,1,d)+' = '+m(s+d))+' °C.','','°C');}
+    var lo=-ri(2,40),hi=ri(5,45);return N('De ene dag is het '+m(lo)+' °C, de andere dag '+m(hi)+' °C. Hoeveel graden is het verschil?',hi-lo,ex(term(hi,-1,lo)+' = '+hi+' + '+(-lo)+' = '+(hi-lo))+' graden.','','graden');},
+  bank:function(){var a=-ri(4,30)*5,b=ri(3,40)*5;return N('Noor staat '+(-a)+' euro rood. Er wordt '+b+' euro op haar rekening gestort. Wat is haar saldo nu? (Rood staan is een min.)',a+b,ex(term(a,1,b)+' = '+m(a+b))+' euro.','','euro');},
+  piramide:function(){var a=nz(-20,20),b=nz(-20,20);return N('In een getallenpiramide is elk getal de som van de twee getallen eronder. Bovenin staat '+m(a+b)+', linksonder staat '+m(a)+'. Welk getal staat rechtsonder?',b,ex(m(a)+' + … = '+m(a+b))+', dus reken '+ex(term(a+b,-1,a)+' = '+m(b))+'.');},
+  nul:function(){return pick([
+    function(){return MC('Wat klopt over het getal 0?','0 is niet positief en niet negatief',['0 is een positief getal','0 is een negatief getal','0 is positief en negatief'],'Positieve getallen liggen rechts van 0, negatieve links. 0 zelf hoort bij geen van beide.');},
+    function(){return MC('Waar is '+ex('+ −')+' hetzelfde als?','−',['+','·',':'],'Bijvoorbeeld '+ex('15 + −4 = 15 − 4')+'.');},
+    function(){return MC('Waar is '+ex('− −')+' hetzelfde als?','+',['−','·',':'],'Bijvoorbeeld '+ex('15 − −4 = 15 + 4')+'.');}])();}
+};
+
+/* ---------- 2.4 ---------- */
+function sign(v){return v<0?'Een van de twee is negatief, dus de uitkomst is negatief.':v>0?'Gelijke tekens geven een positieve uitkomst.':'Is er een 0 bij, dan is de uitkomst 0.';}
+var K24={
+  keer:function(){var a=nz(-12,12),b=nz(-12,12);if(a>0&&b>0){b=-b;}return N(calc(m(a)+' · '+m(b)),a*b,sign(a*b)+' '+ex(m(a)+' · '+m(b)+' = '+m(a*b))+'.');},
+  deel:function(){var q=nz(-12,12),d=nz(-12,12);if(q>0&&d>0){d=-d;}return N(calc(m(q*d)+' : '+m(d)),q,sign(q)+' Controle: '+ex(m(q)+' · '+m(d)+' = '+m(q*d))+'.');},
+  keer3:function(){var a=nz(-6,6),b=nz(-6,6),c=pick([-5,-4,-3,-2,-1,0,2,3]);return N(calc(m(a)+' · '+m(b)+' · '+m(c)),a*b*c+0,'Van links naar rechts: '+ex(m(a)+' · '+m(b)+' = '+m(a*b))+', daarna '+ex(m(a*b)+' · '+m(c)+' = '+m(a*b*c+0))+'.');},
+  teken:function(){var n=ri(5,8),l=[],neg=0,i;for(i=0;i<n;i++){var x=pick([-9,-7,-5,-3,-2,-1,2,3,4,6]);if(x<0){neg++;}l.push(x);}
+    var c=neg%2?'Negatief':'Positief';return MC('Zonder uit te rekenen: is '+ex(l.map(m).join(' · '))+' positief of negatief?',c,[neg%2?'Positief':'Negatief'],'Tel de negatieve getallen: '+neg+'. Een even aantal geeft positief, een oneven aantal negatief.');},
+  verschil:function(){var a=-ri(3,12),b=ri(3,12),t=pick([0,1,2]);var e=t===0?m(a)+' − '+b:t===1?m(a)+' · '+m(-b):m(a)+' − '+m(-b),v=t===0?a-b:t===1?a*-b:a+b;
+    return N('Let goed op het teken. '+calc(e),v,t===1?'Dit is een vermenigvuldiging: '+ex(e+' = '+m(v))+'.':'Dit is een aftrekking: '+ex(e+(t===2?' = '+m(a)+' + '+b:'')+' = '+m(v))+'.');},
+  volg1:function(){var a=nz(-12,12),b=ri(2,9),c=-ri(2,9),p=b*c;return N(calc(m(a)+' − '+b+' · '+m(c)),a-p,'Vermenigvuldigen gaat voor: '+ex(b+' · '+m(c)+' = '+m(p))+'. Dan '+ex(m(a)+' − '+m(p)+' = '+m(a)+' + '+(-p)+' = '+m(a-p))+'.');},
+  volg2:function(){var a=nz(-9,9),b=ri(1,6),c=b+ri(1,6),d=nz(-8,8),h=b-c,p=h*d;var e=m(a)+' − ('+b+' − '+c+') · '+m(d);
+    return N(calc(e),a-p,'1) Haakjes: '+ex(b+' − '+c+' = '+m(h))+'. 2) Keer: '+ex(m(h)+' · '+m(d)+' = '+m(p))+'. 3) '+ex(m(a)+' − '+m(p)+' = '+m(a-p))+'.');},
+  volg3:function(){var d=pick([-6,-5,-4,-3,-2,2,3,4,5]),q=nz(-6,6),s=d*q,a=ri(-20,20),c=nz(-12,12);if(a===0){a=1;}var b=s-a;
+    var e='('+m(a)+' '+(b<0?'− '+(-b):'+ '+b)+') : '+m(d)+' − '+m(c);return N(calc(e),q-c,'Haakjes eerst: '+m(s)+'. Dan delen: '+ex(m(s)+' : '+m(d)+' = '+m(q))+'. Dan '+ex(m(q)+' − '+m(c)+' = '+m(q-c))+'.');},
+  volg4:function(){var d=-ri(2,8),q=nz(-8,8),f=-ri(2,6),r=nz(-8,8);var e=m(q*d)+' : '+m(d)+' − '+m(r*f)+' : '+m(f);return N(calc(e),q-r,'Eerst de twee delingen: '+m(q)+' en '+m(r)+'. Dan '+ex(m(q)+' − '+m(r)+' = '+m(q-r))+'.');},
+  volg5:function(){var b=pick([2,4,5,10]),c=-pick([2,3,4]),q=nz(-9,9),k=nz(-6,6),a=q*b;return N(calc(m(a)+' : '+b+' · '+m(c)+' + '+m(k)),q*c+k,'Delen en keer van links naar rechts: '+ex(m(a)+' : '+b+' = '+m(q))+', dan '+ex(m(q)+' · '+m(c)+' = '+m(q*c))+'. Dan '+ex(m(q*c)+' + '+m(k)+' = '+m(q*c+k))+'.');},
+  invul:function(){var a=-pick([4,6,8,9,12]),b=-pick([2,3,4,6]),p=a*b,c=pick([2,3,4,6,8,12].filter(function(x){return p%x===0;}));
+    return N('Welk getal hoort op de puntjes? '+ex(m(a)+' · '+m(b)+' = '+c+' · …'),p/c,'Links staat '+m(p)+'. Dus '+ex(m(p)+' : '+c+' = '+m(p/c))+'.');},
+  context:function(){if(Math.random()<0.5){var a=ri(3,12),k=ri(2,5);return N('Sam duikt tot −'+a+' meter. Zijn instructeur duikt '+k+' keer zo diep. Tot hoeveel meter duikt de instructeur?',-a*k,ex(k+' · −'+a+' = '+m(-a*k))+'.','','meter');}
+    var b=ri(3,19)*5;return N('Elke maand gaat er −'+b+' euro van een rekening voor internet en telefoon. Hoeveel is dat in een jaar?',-12*b,ex('12 · −'+b+' = '+m(-12*b))+' euro.','','euro');}
+};
+
+/* ---------- 2.5 ---------- */
+var DEN=[2,3,4,5,6,8,9,10,12];
+function proper(){var d=pick(DEN),n;do{n=ri(1,d-1);}while(gcd(n,d)>1);return [n,d];}
+function uitleg(a,b,op){var k=lcm(a[1],b[1]),x=a[0]*(k/a[1]),y=b[0]*(k/b[1]),t=x+op*y,v=red(t,k);
+  return 'Maak gelijknamig (noemer '+k+'): '+ex(fr(x,k)+' '+(op>0?'+':'−')+' '+st(y,k)+' = '+fr(t,k))+(v[1]!==k||Math.abs(v[0])>v[1]?' = '+ex(show(v)):'')+'.';}
+function som(a,b,op){var k=lcm(a[1],b[1]);return red(a[0]*(k/a[1])+op*b[0]*(k/b[1]),k);}
+var K25={
+  streep:function(){var d=pick([-9,-8,-6,-5,-4,-3,-2,2,3,4,5,6,8,9]),q=nz(-12,12);if(q>0&&d>0){d=-d;}return N(calc(st(m(q*d),m(d))),q,'De deelstreep betekent delen: '+ex(m(q*d)+' : '+m(d)+' = '+m(q))+'.');},
+  boven:function(){var d=pick([-8,-6,-5,-4,-3,-2,2,3,4,5,6,8]),q=nz(-9,9),s=d*q,a=-ri(2,30),b=s-a,x=ri(1,9),y=x+d;
+    var top=m(a)+' '+(b<0?'− '+(-b):'+ '+b),bot=(y<0?'−'+(-y):y)+' − '+x;return N(calc(st(top,bot)),q,'Eerst boven en onder apart: boven '+m(s)+', onder '+m(d)+'. Dan '+ex(m(s)+' : '+m(d)+' = '+m(q))+'.');},
+  bovenkeer:function(){var x=-ri(2,6),y=ri(2,6),d=x*y,q=nz(-6,6),s=d*q,a=-ri(2,20),b=a-s;var top=m(a)+' − '+m(b);
+    return N(calc(st(top,y+' · '+m(x))),q,'Boven: '+ex(top+' = '+m(s))+'. Onder: '+ex(y+' · '+m(x)+' = '+m(d))+'. Dan '+ex(m(s)+' : '+m(d)+' = '+m(q))+'.');},
+  vereenv:function(){var p=proper(),k=ri(2,9),s=pick([[-1,1],[1,-1],[-1,-1]]),n=s[0]*p[0]*k,d=s[1]*p[1]*k,v=red(n,d);
+    return F('Vereenvoudig '+ex(st(m(n),m(d))),v,(s[0]*s[1]>0?'Twee mintekens vallen weg.':'Zet eerst het minteken voor de breuk.')+' Deel daarna teller en noemer door '+k+': '+ex(show(v))+'.');},
+  helen:function(){var p=proper(),w=ri(1,5),k=pick([1,2,3]),n=-(w*p[1]+p[0])*k,d=p[1]*k,v=red(n,d);return F('Vereenvoudig en haal de helen eruit: '+ex(st(m(n),d)),v,'Zet het minteken voor de breuk'+(k>1?' en deel teller en noemer door '+k:'')+': '+ex(show(v))+'.');},
+  gelijkeN:function(){var d=pick([5,7,9,11,13]),a=nz(-d+1,d-1),b=ri(1,d-1),op=pick([1,-1]),t=a+op*b,v=red(t,d);
+    return F(calc(fr(a,d)+' '+(op>0?'+':'−')+' '+st(b,d)),v,'De noemer blijft '+d+'. Reken met de tellers: '+ex(m(a)+' '+(op>0?'+':'−')+' '+b+' = '+m(t))+'. Uitkomst: '+ex(show(v))+'.');},
+  ongelijk:function(){var a,b,op=pick([1,-1]),v;do{a=proper();b=proper();if(Math.random()<0.7){a=[-a[0],a[1]];}v=som(a,b,op);}while(a[1]===b[1]||v[0]===0);
+    return F(calc(fr(a[0],a[1])+' '+(op>0?'+':'−')+' '+st(b[0],b[1])),v,uitleg(a,b,op));},
+  gemengd:function(){var a,b,w1=ri(1,3),w2=ri(1,3),s=pick([1,-1]),op=pick([1,-1]),v,A,B;do{a=proper();b=proper();A=[s*(w1*a[1]+a[0]),a[1]];B=[w2*b[1]+b[0],b[1]];v=som(A,B,op);}while(v[0]===0||lcm(a[1],b[1])>40);
+    return F(calc(mix(s<0,w1,a[0],a[1])+' '+(op>0?'+':'−')+' '+w2+st(b[0],b[1])),v,'Breng eerst de helen in de breuk: '+ex(fr(A[0],A[1])+' en '+st(B[0],B[1]))+'. '+uitleg(A,B,op));},
+  heelmin:function(){var p=proper(),w=ri(2,6),v=red(p[0]-w*p[1],p[1]);return F(calc(st(p[0],p[1])+' − '+w),v,'Schrijf '+w+' als '+ex(st(w*p[1],p[1]))+'. Dan '+ex(fr(p[0]-w*p[1],p[1]))+' = '+ex(show(v))+'.');},
+  maal:function(){var a=proper(),b=proper(),s=pick([[-1,1],[-1,-1],[1,-1]]),n=s[0]*a[0]*s[1]*b[0],d=a[1]*b[1],v=red(n,d);
+    return F(calc(fr(s[0]*a[0],a[1])+' · '+fr(s[1]*b[0],b[1])),v,'Teller keer teller en noemer keer noemer: '+ex(fr(n,d))+(v[1]!==d?' = '+ex(show(v)):'')+'. '+(n<0?'Eén min, dus negatief.':'Twee keer min, dus positief.'));},
+  maalgem:function(){var a=proper(),b=proper(),w1=ri(1,2),w2=ri(1,3),s=pick([[-1,1],[-1,-1],[1,-1]]),A=s[0]*(w1*a[1]+a[0]),B=s[1]*(w2*b[1]+b[0]),v=red(A*B,a[1]*b[1]);
+    return F(calc(mix(s[0]<0,w1,a[0],a[1])+' · '+mix(s[1]<0,w2,b[0],b[1])),v,'Helen eerst in de breuk: '+ex(fr(A,a[1])+' · '+fr(B,b[1])+' = '+fr(A*B,a[1]*b[1]))+' = '+ex(show(v))+'.');},
+  plek:function(){var p=proper(),n=p[0],d=p[1];return MC('Welke is gelijk aan '+ex(st(m(-n),d))+'?','−'+st(n,d),[st(m(-n),m(-d)),st(n,d),'−'+st(m(-n),d)],'Eén minteken mag boven, onder of voor de breuk staan. Twee mintekens vallen weg.');}
+};
+
+/* extra soorten uit gemengde opgaven, leerdoelentest en herhaling */
+K24.slang=function(){var s=nz(-9,9),a=nz(-12,12),b=s+a,k=pick([-4,-3,-2,2,3]),c=b*k;
+  return N('Rekenslang: '+ex(m(s)+' → + ? → '+m(b)+' → × ? → '+m(c))+'. Welk getal hoort bij het tweede vraagteken (×)?',k,ex(m(b)+' × … = '+m(c))+', dus '+ex(m(c)+' : '+m(b)+' = '+m(k))+'.');};
+K24.volg6=function(){if(Math.random()<0.5){var a=ri(2,6),b=-ri(2,5),dd=pick([2,3]),c=dd*ri(2,9),d=-dd,e=ri(2,5),f=ri(5,30),h=a*b-c/d,v=-h*e+f;
+    var t='−(('+a+' · '+m(b)+' − '+c+' : '+m(d)+') · '+e+' − '+f+')';
+    return N(calc(t),v,'Binnenste haakjes: '+ex(a+' · '+m(b)+' = '+m(a*b))+' en '+ex(c+' : '+m(d)+' = '+m(c/d))+', samen '+m(h)+'. Dan '+ex(m(h)+' · '+e+' − '+f+' = '+m(h*e-f))+'. De min voor de haakjes geeft '+m(v)+'.');}
+  var p=ri(2,12),q=p+ri(2,12),r=-ri(2,6),x=nz(-30,30),h2=p-q,w=x-h2*r;
+  return N(calc(m(x)+' + ('+p+' − '+q+') · '+m(-r)),x+h2*(-r),'Haakjes: '+m(h2)+'. Dan keer: '+ex(m(h2)+' · '+(-r)+' = '+m(h2*-r))+'. Dan '+ex(m(x)+' + '+m(h2*-r)+' = '+m(x+h2*-r))+'.');};
+function klein(){var d=pick([2,3,4,5,6]),n;do{n=ri(1,d-1);}while(gcd(n,d)>1);return [n,d];}
+K25.maal3=function(){var a=klein(),b=klein(),c=klein(),w=1,A=w*a[1]+a[0],n=A*b[0]*c[0],d=a[1]*b[1]*c[1],v=red(n,d);
+  return F(calc(mix(false,w,a[0],a[1])+' · '+fr(-b[0],b[1])+' · '+fr(-c[0],c[1])),v,'Twee minnen vallen weg. '+ex(st(A,a[1])+' · '+st(b[0],b[1])+' · '+st(c[0],c[1])+' = '+st(n,d))+(v[1]!==d?' = '+ex(show(v)):'')+'.');};
+K25.maalplus=function(){var a=klein(),b=klein(),c=klein(),s=pick([1,-1]),p=red(-b[0]*c[0],b[1]*c[1]),x=[s*a[0],a[1]],v=som(x,p,1);
+  return F(calc(fr(x[0],x[1])+' + '+st(b[0],b[1])+' · '+fr(-c[0],c[1])),v,'Eerst vermenigvuldigen: '+ex(st(b[0],b[1])+' · '+fr(-c[0],c[1])+' = '+fr(p[0],p[1]))+'. Daarna optellen. '+uitleg(x,p,1));};
+K25.haakfrac=function(){var a,b,h,c;do{a=klein();b=klein();h=som(a,b,-1);}while(a[1]===b[1]||h[0]===0);c=klein();var v=red(h[0]*c[0],h[1]*c[1]);
+  return F(calc('('+st(a[0],a[1])+' − '+st(b[0],b[1])+') · '+fr(-c[0],c[1])),red(-v[0],v[1]),'Haakjes eerst: '+ex(st(a[0],a[1])+' − '+st(b[0],b[1])+' = '+fr(h[0],h[1]))+'. Dan keer '+ex(fr(-c[0],c[1]))+' = '+ex(show(red(-v[0],v[1])))+'.');};
+K25.lang=function(){var d=pick([2,3,4,6]),q=-ri(2,6),x=ri(2,5),e=-pick([2,4,5]),r=-ri(2,8),y=ri(1,9),top=q*d;
+  var t=ri(2,4)+'',k=+t,v=k*q-(r-y)*-1;
+  return N(calc(k+' · '+st(m(top),d)+' − ('+st(m(r*e),m(e))+' − '+y+') · −1'),v,'Breuken eerst: '+ex(m(top)+' : '+d+' = '+m(q))+' en '+ex(m(r*e)+' : '+m(e)+' = '+m(r))+'. Dan '+ex(k+' · '+m(q)+' − ('+m(r)+' − '+y+') · −1 = '+m(v))+'.');};
+var SETS={p23:K23,p24:K24,p25:K25};
+function draw(set,n){var keys=[],out=[],names=Object.keys(set);while(keys.length<n){keys=keys.concat(shuffle(names));}keys.slice(0,n).forEach(function(k){var q=set[k]();q.kind=k;out.push(q);});return out;}
+function make(mode){
+  if(mode==='toets'){return shuffle(draw(K23,4).concat(draw(K24,4),draw(K25,4)));}
+  return draw(SETS[mode],10);
+}
+function start(mode,qs){S.mode=mode;S.qs=qs||make(mode);S.i=0;S.score=0;S.done=false;S.answered=false;S.ok=false;S.wrong=[];S.pick=null;render();window.scrollTo(0,0);}
+
+/* ---------- schermen ---------- */
+function home(){
+  app.innerHTML='<a class="link" href="/school/#havo/wiskunde">← Alle oefentoetsen</a><h1>Negatieve getallen</h1><p class="sub">Deel 1 · Hoofdstuk 2, paragraaf 2.3 t/m 2.5</p><div class="menu">'
+  +[['toets','Oefentoets 2.3 t/m 2.5','12 vragen door elkaar.'],['p23','2.3 Optellen en aftrekken','Getallenlijn, kleiner en groter, + − en − −, temperatuur.'],['p24','2.4 Vermenigvuldigen en delen','Tekenregels en rekenvolgorde.'],['p25','2.5 Negatieve breuken','Deelstreep, vereenvoudigen en rekenen met breuken.'],['formules','Regels op een rij','Eerst even doorlezen.']]
+  .map(function(x){return '<button class="mode" data-act="mode" data-v="'+x[0]+'"><b>'+x[1]+'</b><span>'+x[2]+'</span></button>';}).join('')+'</div>';
+}
+function formules(){
+  app.innerHTML='<div class="top"><button class="link" data-act="back">← Menu</button></div><h1>Op een rij</h1><div class="card">'
+  +'<h3 style="margin-top:0">2.3 Optellen en aftrekken</h3><ul class="pts"><li>Op de getallenlijn: naar rechts wordt groter, naar links kleiner.</li><li>0 is niet positief en niet negatief.</li><li>Erbij is naar rechts, eraf is naar links.</li><li><b>+ − is hetzelfde als −</b>: '+ex('9 + −3 = 9 − 3 = 6')+'</li><li><b>− − is hetzelfde als +</b>: '+ex('8 − −3 = 8 + 3 = 11')+'</li></ul>'
+  +'<h3>2.4 Vermenigvuldigen en delen</h3><ul class="pts"><li>Gelijke tekens: uitkomst <b>positief</b>.</li><li>Verschillende tekens: uitkomst <b>negatief</b>.</li><li>Dit geldt voor · én voor :</li><li>Rekenvolgorde: 1) haakjes, 2) · en : van links naar rechts, 3) + en − van links naar rechts.</li></ul>'
+  +'<h3>2.5 Negatieve breuken</h3><ul class="pts"><li>De deelstreep betekent delen. Reken eerst boven en onder apart uit.</li><li>Geen minteken in teller of noemer laten staan: '+ex(st('−7','12')+' = −'+st(7,12))+'</li><li>Optellen en aftrekken: eerst gelijknamig maken.</li><li>Vermenigvuldigen: teller · teller en noemer · noemer.</li><li>Gemengde getallen: eerst de helen in de breuk.</li><li>Vereenvoudig zo ver mogelijk.</li></ul></div>'
+  +'<button class="primary" data-act="mode" data-v="toets">Nu oefenen</button>';
+}
+function answerUI(q){
+  var dis=S.answered?' disabled':'',h='';
+  if(q.type==='mc'){
+    h+='<div class="opts">';
+    q.opts.forEach(function(t,i){var c='ans';if(S.answered&&i===q.answer){c+=' right';}else if(S.answered&&S.pick===i&&!S.ok){c+=' wrong';}h+='<button class="'+c+'" data-act="ans" data-v="'+i+'"'+dis+'>'+t+'</button>';});
+    return h+'</div>';
+  }
+  var ic=S.answered?(S.ok?'right':'wrong'):'',isF=q.type==='frac';
+  h+='<div class="numrow">'+(S.answered?'':'<button class="key" data-act="min" aria-label="Minteken aan of uit">−</button>')
+    +'<input id="num" class="'+ic+'" type="text" inputmode="'+(isF?'text':'decimal')+'" autocomplete="off" autocapitalize="off" placeholder="Jouw antwoord" aria-label="Jouw antwoord"'+dis+(S.answered?' value="'+S.pick+'"':'')+'>'
+    +(isF&&!S.answered?'<button class="key" data-act="slash" aria-label="Breukstreep">/</button>':'')+'<span class="unit">'+q.unit+'</span></div>';
+  if(!S.answered){h+='<button class="primary" data-act="check">Controleer</button><p class="small" id="hint">'+(isF?'Breuk: typ 3/4. Met helen: 1, spatie, 3/4. De knop − zet een min ervoor.':'Negatief? Tik op de knop −.')+'</p>';}
+  return h;
+}
+function feedback(q){
+  if(!S.answered){return '';}
+  var body=q.explain;
+  if(!S.ok&&q.type!=='mc'){body='Goed antwoord: '+ex(q.type==='frac'?show(q.ans):m(q.ans))+' '+q.unit+'<br>'+body;}
+  return '<div class="fb '+(S.ok?'ok':'bad')+'"><b>'+(S.ok?'Goed!':'Niet goed.')+'</b>'+body+'</div><button class="primary" data-act="next">'+(S.i+1>=S.qs.length?'Bekijk resultaat':'Volgende vraag')+'</button>';
+}
+function question(){
+  var q=S.qs[S.i];
+  app.innerHTML='<div class="top"><button class="link" data-act="back">← Menu</button><span>Vraag '+(S.i+1)+' van '+S.qs.length+'</span><span>Goed: '+S.score+'</span></div>'
+  +'<div class="bar"><i style="width:'+(S.i/S.qs.length*100)+'%"></i></div><div class="card"><h2>'+q.prompt+'</h2>'+(q.svg||'')+answerUI(q)+feedback(q)+'</div>';
+}
+function finish(){
+  var n=S.qs.length,t=S.score>=n?'Alles goed. Top!':S.score>=Math.ceil(n*0.8)?'Bijna perfect.':S.score>=Math.ceil(n*0.6)?'Goed bezig, nog even oefenen.':'Blijf oefenen, het komt vanzelf.';
+  app.innerHTML='<div class="card"><h2>Klaar</h2><div class="big">'+S.score+' van '+n+'</div><p>'+t+'</p>'
+  +(S.wrong.length?'<button class="primary" data-act="retry">Alleen de foute vragen opnieuw ('+S.wrong.length+')</button>':'')
+  +'<button class="'+(S.wrong.length?'ghost':'primary')+'" data-act="again">Nieuwe ronde</button><button class="ghost" data-act="back">Terug naar menu</button></div>';
+}
+function render(){if(!S.mode){home();}else if(S.mode==='formules'){formules();}else if(S.done){finish();}else{question();}}
+function done(ok,val){var q=S.qs[S.i];S.answered=true;S.ok=ok;S.pick=val;if(ok){S.score++;}else{S.wrong.push(q);}render();}
+/* leest 5, -2,5, -3/4 en -1 1/15; geeft null als het geen getal is */
+function parse(raw){
+  var s=raw.trim().replace(/[−–—]/g,'-').replace(/,/g,'.').replace(/\s*\/\s*/g,'/').replace(/^-\s+/,'-').replace(/\s+/g,' ');
+  var x=s.match(/^(-?)(?:(\d+) )?(\d+)\/(\d+)$/);
+  if(x){var w=+(x[2]||0),n=+x[3],d=+x[4];if(!d){return null;}return {v:(x[1]?-1:1)*(w+n/d),reduced:gcd(n,d)===1&&d>1&&(!x[2]||n<d)};}
+  if(/^-?(\d+\.?\d*|\.\d+)$/.test(s)){return {v:+s,reduced:true};}
+  return null;
+}
+function check(){
+  var q=S.qs[S.i],n=document.getElementById('num');if(!n||S.answered){return;}
+  var h=document.getElementById('hint'),p=parse(n.value);
+  if(!p){h.textContent=q.type==='frac'?'Typ bijvoorbeeld -3/4 of 1 1/2.':'Vul een getal in, bijvoorbeeld -12.';return;}
+  var target=q.type==='frac'?q.ans[0]/q.ans[1]:q.ans,ok=Math.abs(p.v-target)<1e-9;
+  if(ok&&q.type==='frac'&&!p.reduced){h.textContent='De waarde klopt. Vereenvoudig nog verder.';return;}
+  done(ok,n.value.trim());
+}
+app.addEventListener('click',function(e){
+  var b=e.target.closest('[data-act]');if(!b||b.disabled){return;}
+  var act=b.getAttribute('data-act'),v=b.getAttribute('data-v'),q=S.qs[S.i],n=document.getElementById('num');
+  if(act==='mode'){if(v==='formules'){S.mode='formules';render();window.scrollTo(0,0);}else{start(v);}}
+  else if(act==='back'){S.mode=null;render();window.scrollTo(0,0);}
+  else if(act==='ans'){if(S.answered){return;}var i=parseInt(v,10);done(i===q.answer,i);}
+  else if(act==='min'){n.value=/^\s*[-−]/.test(n.value)?n.value.replace(/^\s*[-−]\s*/,''):'-'+n.value;n.focus();}
+  else if(act==='slash'){n.value+='/';n.focus();}
+  else if(act==='check'){check();}
+  else if(act==='next'){S.i++;S.answered=false;S.ok=false;S.pick=null;if(S.i>=S.qs.length){S.done=true;}render();window.scrollTo(0,0);}
+  else if(act==='retry'){start(S.mode,shuffle(S.wrong));}
+  else if(act==='again'){start(S.mode);}
+});
+app.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='num'){e.preventDefault();check();}});
+render();
+})();
+</script>
+</body>
+</html>
