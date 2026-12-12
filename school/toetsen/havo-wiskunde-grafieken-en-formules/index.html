@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Grafieken en formules | HAVO Wiskunde | vuurvlieg.com</title>
+<style>
+:root{--bg:#eef1f6;--card:#ffffff;--ink:#1c2333;--muted:#586177;--line:#d5dbe6;--accent:#2f5fd0;--accent-ink:#ffffff;--ok:#1a7f48;--okbg:#e2f3ea;--bad:#b83227;--badbg:#fbe6e3;--svg:#1c2333;--mbody:#c9d1df;--mface:#fbfaf3;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121722;--card:#1b2232;--ink:#e8ecf5;--muted:#9aa4ba;--line:#2e3850;--accent:#7ea2ff;--accent-ink:#0f1626;--ok:#5fd394;--okbg:#17352a;--bad:#ff8f84;--badbg:#3b1f1d;--svg:#e8ecf5;--mbody:#38425a;--mface:#e9e6d8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121722;--card:#1b2232;--ink:#e8ecf5;--muted:#9aa4ba;--line:#2e3850;--accent:#7ea2ff;--accent-ink:#0f1626;--ok:#5fd394;--okbg:#17352a;--bad:#ff8f84;--badbg:#3b1f1d;--svg:#e8ecf5;--mbody:#38425a;--mface:#e9e6d8;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:520px;margin:0 auto;padding:16px 16px 40px}
+h1{font-size:30px;line-height:1.15;margin:12px 0 4px;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:20px;line-height:1.3;margin:0 0 12px;text-wrap:balance}
+h3{font-size:16px;margin:18px 0 6px}
+p{margin:0 0 10px}
+.sub{color:var(--muted);margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.menu{display:grid;gap:10px;margin-top:14px}
+.mode{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-height:64px}
+.mode b{display:block;font-size:17px}
+.mode span{color:var(--muted);font-size:14px}
+.lbl{font-size:13px;color:var(--muted);margin-top:16px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:14px;color:var(--muted)}
+.link{background:none;border:0;padding:8px 0;color:var(--accent);font-size:14px;min-height:44px}
+a.link{display:inline-flex;align-items:center;text-decoration:none}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.opts{display:grid;gap:8px}
+.ans{min-height:48px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px;font-size:16px;text-align:left}
+.ans.c{text-align:center}
+.ans.right{background:var(--okbg);border-color:var(--ok)}
+.ans.wrong{background:var(--badbg);border-color:var(--bad)}
+.ans:disabled{cursor:default}
+.primary{width:100%;min-height:50px;margin-top:10px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:16px}
+.primary:disabled{opacity:.45;cursor:default}
+.ghost{width:100%;min-height:48px;margin-top:8px;border:1px solid var(--line);background:var(--card);border-radius:10px;font-size:15px}
+.fb{margin-top:12px;padding:12px 14px;border-radius:10px;font-size:15px}
+.fb.ok{background:var(--okbg);border:1px solid var(--ok)}
+.fb.bad{background:var(--badbg);border:1px solid var(--bad)}
+.fb b{display:block;margin-bottom:2px}
+.small{font-size:13px;color:var(--muted);margin-top:8px}
+.big{font-size:44px;font-weight:800;line-height:1.1;margin:4px 0 6px}
+.numrow{display:flex;align-items:center;gap:10px}
+.numrow input{flex:1;min-width:0;min-height:50px;font:inherit;font-size:20px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.numrow input.right{border-color:var(--ok);background:var(--okbg)}
+.numrow input.wrong{border-color:var(--bad);background:var(--badbg)}
+.unit{font-size:18px;font-weight:700}
+svg.fig{width:100%;height:auto;display:block;margin:0 0 12px;background:color-mix(in srgb,var(--bg) 55%,var(--card));border-radius:10px}
+.w{stroke:var(--svg);stroke-width:3;fill:none;stroke-linecap:round}
+.sv{stroke:var(--svg);stroke-width:2.5;fill:none;stroke-linecap:round}
+.t{fill:var(--svg);font:600 13px system-ui,sans-serif}
+.mbody{fill:var(--mbody);stroke:var(--svg);stroke-width:1.5}
+.mface{fill:var(--mface);stroke:var(--svg);stroke-width:1.2}
+.mt{stroke:#1c2333;stroke-width:1.2}
+.mn{fill:#1c2333;font:600 13px system-ui,sans-serif}
+.needle{stroke:#1c2333;stroke-width:2.2;stroke-linecap:round}
+.term{fill:#1c2333;stroke:#1c2333}
+.termr{fill:#d43a2f;stroke:#7a1c15;stroke-width:1.5}
+.lead{stroke:#d43a2f;stroke-width:5;stroke-linecap:round}
+.mat{fill:color-mix(in srgb,var(--accent) 25%,var(--card));stroke:var(--svg);stroke-width:2}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 10px}
+.tbl td,.tbl th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
+ul.pts{margin:0 0 10px;padding-left:20px}
+ul.pts li{margin:3px 0}
+.ex{white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;font-size:.85em;margin:0 2px}
+.fr i{font-style:normal;padding:0 3px;white-space:nowrap}
+.fr i+i{border-top:1.5px solid currentColor}
+.key{min-width:48px;min-height:50px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:22px}
+h2 .ex{display:inline-block}
+.f{display:block;font-size:.95em;margin:0 0 8px;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+.tab{border-collapse:collapse;margin:8px 0;font-size:15px;width:100%}
+.tab td,.tab th{border:1px solid var(--line);padding:5px 3px;text-align:center}
+.ans svg{display:block;margin:0 auto}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+(function(){
+var app=document.getElementById('app');
+var S={mode:null,qs:[],i:0,score:0,done:false,answered:false,ok:false,wrong:[],pick:null};
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function nz(a,b){var x;do{x=ri(a,b);}while(x===0);return x;}
+function m(x){return String(x).replace('.',',').replace(/-/g,'−');}
+function gcd(a,b){return b?gcd(b,a%b):Math.abs(a);}
+function lcm(a,b){return a*b/gcd(a,b);}
+/* breuken */
+function red(n,d){if(d<0){n=-n;d=-d;}var g=gcd(n,d)||1;return [n/g,d/g];}
+function st(n,d){return '<span class="fr"><i>'+n+'</i><i>'+d+'</i></span>';}
+function fr(n,d){return (n<0?'−':'')+st(Math.abs(n),d);}
+function mix(neg,w,n,d){return (neg?'−':'')+w+st(n,d);}
+function show(v){var n=v[0],d=v[1];if(d===1){return m(n);}var a=Math.abs(n),w=Math.floor(a/d),s=n<0?'−':'';return w?s+st(a,d)+' = '+s+w+st(a%d,d):s+st(a,d);}
+function ex(x){return '<span class="ex">'+x+'</span>';}
+
+function r2(x){return Math.round(x*100)/100;}
+function eur(x){return (x<0?'−':'')+'€ '+(Number.isInteger(x)?Math.abs(x):Math.abs(x).toFixed(2).replace('.',','));}
+function N(prompt,ans,explain,svg,unit){return {type:'num',prompt:prompt,ans:r2(ans)+0,explain:explain,svg:svg||'',unit:unit||''};}
+function P(prompt,x,y,explain,svg){return {type:'point',prompt:prompt,ans:[x,y],explain:explain,svg:svg||'',unit:''};}
+function MC(prompt,correct,wrongs,explain,svg){
+  var seen={},opts=[correct];seen[correct]=1;
+  wrongs.forEach(function(w){if(!seen[w]&&opts.length<4){seen[w]=1;opts.push(w);}});
+  var idx=shuffle(opts.map(function(_,i){return i;}));
+  return {type:'mc',prompt:prompt,opts:idx.map(function(i){return opts[i];}),answer:idx.indexOf(0),explain:explain,svg:svg||''};
+}
+function pt(x,y){return '('+m(x)+', '+m(y)+')';}
+function min(x){return x<0?'−'+m(-x):m(x);}
+
+/* ---------- tekeningen ---------- */
+function T(x,y,s,a,extra){return '<text class="t" x="'+x+'" y="'+y+'" text-anchor="'+(a||'middle')+'" style="font-size:'+(extra||12)+'px">'+s+'</text>';}
+function L(x1,y1,x2,y2,col,w){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" style="stroke:'+col+';stroke-width:'+(w||1)+'"/>';}
+function grid(pts,R,lines){
+  R=R||5;var W=320,s=(W-30)/(2*R);function X(v){return 15+(v+R)*s;}function Y(v){return 15+(R-v)*s;}
+  var h='<svg class="fig" viewBox="0 0 320 320" role="img" aria-label="Assenstelsel">',v;
+  for(v=-R;v<=R;v++){h+=L(X(v),Y(-R),X(v),Y(R),'var(--line)')+L(X(-R),Y(v),X(R),Y(v),'var(--line)');}
+  h+=L(X(-R),Y(0),X(R),Y(0),'currentColor',1.6)+L(X(0),Y(-R),X(0),Y(R),'currentColor',1.6);
+  for(v=-R+1;v<R;v++){if(v){h+=T(X(v),Y(0)+13,m(v),'middle',10)+T(X(0)-4,Y(v)+4,m(v),'end',10);}}
+  h+=T(X(0)-5,Y(0)+13,'O','end',11)+T(X(R)+9,Y(0)+4,'x')+T(X(0),Y(R)-5,'y');
+  (lines||[]).forEach(function(l){h+=L(X(l[0]),Y(l[1]),X(l[2]),Y(l[3]),'var(--accent)',2);});
+  pts.forEach(function(p){h+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="4.5" style="fill:var(--accent)"/>'+T(X(p[0])+10,Y(p[1])-6,p[2],'middle',15);});
+  return h+'</svg>';
+}
+var C2='#d9480f';
+/* o: x0,x1,xs,y0,y1,ys,xl,yl,series:[{p:[[x,y]],n:naam}],xf */
+function chart(o){
+  var W=320,Hh=230,l=34,rr=12,t=24,b=34;
+  function X(v){return l+(v-o.x0)/(o.x1-o.x0)*(W-l-rr);}function Y(v){return Hh-b-(v-o.y0)/(o.y1-o.y0)*(Hh-t-b);}
+  var h='<svg class="fig" viewBox="0 0 320 230" role="img" aria-label="Grafiek: '+o.yl+' tegen '+o.xl+'">',v,i=0;
+  for(v=o.x0;v<=o.x1+1e-9;v+=o.xs){h+=L(X(v),Y(o.y0),X(v),Y(o.y1),'var(--line)')+T(X(v),Hh-b+14,o.xf?o.xf(v):m(r2(v)),'middle',10);}
+  for(v=o.y0;v<=o.y1+1e-9;v+=o.ys){h+=L(X(o.x0),Y(v),X(o.x1),Y(v),'var(--line)')+T(l-5,Y(v)+3,m(r2(v)),'end',10);}
+  h+=L(X(o.x0),Y(Math.max(0,o.y0)),X(o.x1),Y(Math.max(0,o.y0)),'currentColor',1.4)+L(X(o.x0),Y(o.y0),X(o.x0),Y(o.y1),'currentColor',1.4);
+  o.series.forEach(function(sr,k){var col=k?C2:'var(--accent)';
+    h+='<polyline points="'+sr.p.map(function(p){return X(p[0])+','+Y(p[1]);}).join(' ')+'" style="fill:none;stroke:'+col+';stroke-width:2.6"/>';
+    if(sr.n){h+='<circle cx="'+(200+k*62)+'" cy="10" r="4" style="fill:'+col+'"/>'+T(207+k*62,14,sr.n,'start',11);}});
+  return h+T(2,14,o.yl,'start',11)+T(W-rr,Hh-4,o.xl,'end',11)+'</svg>';
+}
+/* globale grafiek: hoogtes per knikpunt */
+function glob(v,yl,letters){
+  var n=v.length-1,s=280/n;function X(i){return 24+i*s;}function Y(u){return 130-u*30;}
+  var d='M'+X(0)+' '+Y(v[0]),h='',i;
+  for(i=0;i<n;i++){d+=' C'+(X(i)+s*0.4)+' '+Y(v[i])+' '+(X(i+1)-s*0.4)+' '+Y(v[i+1])+' '+X(i+1)+' '+Y(v[i+1]);
+    if(letters){h+=T(X(i)+s/2,Y((v[i]+v[i+1])/2)-9,'abcdefghij'[i],'middle',15);}}
+  return '<svg class="fig" viewBox="0 0 320 160" role="img" aria-label="Globale grafiek van '+yl+'">'+L(20,8,20,138,'currentColor',1.4)+L(20,138,310,138,'currentColor',1.4)+T(26,14,yl,'start',12)+T(310,154,'tijd','end',12)+'<path d="'+d+'" style="fill:none;stroke:var(--accent);stroke-width:2.6"/>'+h+'</svg>';
+}
+function mini(path,label){return '<svg viewBox="0 0 100 76" width="112" height="85" role="img" aria-label="'+label+'">'+L(10,6,10,66,'currentColor',1.3)+L(10,66,94,66,'currentColor',1.3)+'<path d="'+path+'" style="fill:none;stroke:var(--accent);stroke-width:3"/></svg>';}
+
+/* ---------- 3.1 ---------- */
+function vier(){var p=[],used={};while(p.length<4){var x=nz(-4,4),y=nz(-4,4);if(!used[x]&&!used['y'+y]&&Math.abs(x)!==Math.abs(y)){used[x]=used['y'+y]=1;p.push([x,y,'ABCD'[p.length]]);}}return p;}
+function loop(x,y){return (x<0?m(-x)+' naar links':m(x)+' naar rechts')+' en '+(y<0?m(-y)+' omlaag':m(y)+' omhoog');}
+var A={
+aflezen:function(){var x=ri(-4,4),y=ri(-4,4);if(Math.random()<0.3){x=pick([-3.5,-2.5,-1.5,-0.5,0.5,1.5,2.5,3.5]);}return P('Wat zijn de coördinaten van punt P?',x,y,'Vanuit O: '+loop(x,y)+'. Eerst x (opzij), dan y (omhoog of omlaag): P'+pt(x,y)+'.',grid([[x,y,'P']]));},
+letter:function(){var p=vier(),q=p[0];return MC('Welke letter staat bij het punt '+pt(q[0],q[1])+'?',q[2],['B','C','D'],'Eerst '+m(q[0])+' opzij, dan '+m(q[1])+' omhoog of omlaag. Dat is '+q[2]+'.',grid(p));},
+lopen:function(){var x=nz(-9,9),y=nz(-9,9);return P('Je begint in O en gaat '+loop(x,y)+'. In welk punt kom je uit?',x,y,'Links en omlaag zijn min: '+pt(x,y)+'.');},
+hokjes:function(){var x=ri(-6,12),y=ri(-6,80),k=ri(2,7),d=pick([['rechts van',k,0],['links van',-k,0],['boven',0,k],['onder',0,-k]]);return P(k+' hokjes '+d[0]+' punt A'+pt(x,y)+' ligt punt B. Wat zijn de coördinaten van B?',x+d[1],y+d[2],(d[1]?'Opzij verandert alleen x':'Omhoog of omlaag verandert alleen y')+': B'+pt(x+d[1],y+d[2])+'.');},
+regelmaat:function(){var x=ri(-6,6),y=ri(-6,6),a=nz(-5,5),b=nz(-5,5),l=[0,1,2,3].map(function(i){return pt(x+i*a,y+i*b);});return P('Er zit regelmaat in deze punten: '+l.join(' &nbsp; ')+'. Wat is het volgende punt?',x+4*a,y+4*b,'x gaat steeds met '+m(a)+' en y met '+m(b)+'. Dus '+pt(x+4*a,y+4*b)+'.');},
+as:function(){var as=pick(['x','y']),k=nz(-6,6),a=nz(-6,6),b=nz(-6,6);var c=as==='x'?pt(k,0):pt(0,k),f=as==='x'?pt(0,k):pt(k,0);return MC('Welk punt ligt op de '+as+'-as?',c,[f,pt(a,b),pt(b,-a)],'Op de '+as+'-as is de '+(as==='x'?'y':'x')+'-coördinaat 0.');},
+rooster:function(){var h=pick(['½','¼']),a=ri(1,4),b=nz(-5,5);var c=Math.random()<0.5?'('+a+h+', '+m(b)+')':'('+m(b)+', −'+a+h+')';return MC('Welk punt is <b>geen</b> roosterpunt?',c,[pt(nz(-6,6),0),pt(nz(-6,-1),nz(1,6)),pt(nz(1,6),nz(-6,-1))],'Bij een roosterpunt zijn beide coördinaten gehele getallen.');},
+tussen:function(){var p=-ri(1,5),q=ri(1,5),y=nz(-4,4);return N('Hoeveel roosterpunten hebben y-coördinaat '+m(y)+' en een x-coördinaat tussen '+m(p)+' en '+q+'?',q-p-1,'Tussen betekent: '+m(p)+' en '+q+' tellen niet mee. Van '+m(p+1)+' t/m '+m(q-1)+' zijn dat er '+(q-p-1)+'.','','punten');},
+vierkant:function(){var x=ri(-4,0),y=ri(-4,0),s=ri(2,4),c=[[x,y],[x+s,y],[x+s,y+s],[x,y+s]],k=ri(0,3),shown=c.map(function(p,i){return [p[0],p[1],'ABCD'[i]];}).filter(function(_,i){return i!==k;});return P('ABCD is een vierkant. Wat zijn de coördinaten van punt '+'ABCD'[k]+'?',c[k][0],c[k][1],'Maak het vierkant af met zijden van '+s+' hokjes: '+'ABCD'[k]+pt(c[k][0],c[k][1])+'.',grid(shown));},
+midden:function(){var x=ri(-4,0),y=ri(-4,0),w=ri(2,5),h=ri(2,5),c=[[x,y,'A'],[x+w,y,'B'],[x+w,y+h,'C'],[x,y+h,'D']],l=[[x,y,x+w,y],[x+w,y,x+w,y+h],[x+w,y+h,x,y+h],[x,y+h,x,y]];return P('ABCD is een rechthoek. In welk punt S snijden de diagonalen elkaar?',x+w/2,y+h/2,'S ligt precies in het midden: x halverwege '+m(x)+' en '+m(x+w)+', y halverwege '+m(y)+' en '+m(y+h)+'. S'+pt(x+w/2,y+h/2)+'.',grid(c,5,l));}
+};
+
+/* ---------- 3.2 ---------- */
+function temps(){var v=[pick([-4,-2,0,2])],i;var shape=[-1,-1,1,1,1,-1];for(i=0;i<6;i++){v.push(v[i]+shape[i]*pick([0,2]));}v[4]=v[3]+4;v[5]=v[4]+2;v[6]=v[5]-4;return v;}
+function tempChart(v){var p=v.map(function(y,i){return [i*4,y];}),lo=Math.min.apply(null,v),hi=Math.max.apply(null,v);return chart({x0:0,x1:24,xs:4,y0:lo-(lo%2?1:0)-2,y1:hi+2,ys:2,xl:'tijd in uren',yl:'temperatuur in °C',series:[{p:p}]});}
+function fiets(){var a=ri(2,4)*2,pz=pick([10,20]),c=ri(1,3)*2+4;var k1=a,k2=a+c;return {a:a,pz:pz,c:c,svg:chart({x0:0,x1:60,xs:10,y0:0,y1:24,ys:2,xl:'tijd in minuten',yl:'afstand in km',series:[{p:[[0,0],[20,k1],[20+pz,k1],[20+pz+20,k2],[60,k2]]}]})};}
+var B={
+temp:function(){var v=temps(),i=ri(1,5);return N('Hoeveel graden was het om '+(i*4)+' uur?',v[i],'Ga vanaf '+(i*4)+' uur recht omhoog of omlaag naar de grafiek en lees links af.',tempChart(v),'°C');},
+warmst:function(){var v=temps();return N('Hoe laat was het het warmst?',20,'Het hoogste punt van de grafiek ligt bij 20 uur ('+m(v[5])+' °C).',tempChart(v),'uur');},
+stijging:function(){var v=temps();return N('Hoeveel graden is de temperatuur gestegen tussen 12 uur en 20 uur?',v[5]-v[3],ex(m(v[5])+' − '+m(v[3])+' = '+m(v[5]-v[3]))+' graden.',tempChart(v),'graden');},
+pauze:function(){var f=fiets();return N('Hoeveel minuten heeft Xian gepauzeerd tussen de eerste en tweede rit?',f.pz,'In een afstandgrafiek is stilstaan een horizontaal stuk. Hier van 20 tot '+(20+f.pz)+' minuten.',f.svg,'minuten');},
+snelheid:function(){var f=fiets();return N('Met hoeveel km per uur fietste Xian in de eerste 20 minuten?',f.a*3,'In 20 minuten '+f.a+' km. Een uur is 3 keer 20 minuten, dus '+ex('3 · '+f.a+' = '+(f.a*3))+' km per uur.',f.svg,'km/u');},
+afstand:function(){var f=fiets();return N('Hoeveel km heeft Xian in totaal gefietst?',f.a+f.c,'De grafiek eindigt op '+(f.a+f.c)+' km.',f.svg,'km');},
+inhalen:function(){var t=pick([2,3,4]),d=pick([4,6,8])*10/2;d=pick([30,40,50,60]);var tim=[[0,0],[6,d/t*6]];var sp=d/(t-1);var ali=[[0,0],[1,0],[6,sp*5]];var top=Math.ceil(Math.max(d/t*6,sp*5)/20)*20;var svg=chart({x0:0,x1:6,xs:1,y0:0,y1:top,ys:20,xl:'tijd in uren',yl:'afstand in km',series:[{p:tim,n:'Tim'},{p:ali,n:'Ali'}]});
+  return pick([function(){return N('Ali vertrekt later dan Tim. Na hoeveel uur (op de tijd-as) haalt Ali Tim in?',t,'Inhalen is waar de twee lijnen elkaar snijden: bij '+t+' uur.',svg,'uur');},function(){return MC('Wie heeft na '+(t+1)+' uur de grootste afstand afgelegd?','Ali',['Tim','Allebei evenveel'],'Kijk welke lijn bij '+(t+1)+' uur het hoogst ligt.',svg);}])();},
+groei:function(){var v=[ri(2,6)*10],d=shuffle([2,3,5,6,8,11]),i;for(i=0;i<5;i++){v.push(v[i]+d[i]*5);}
+  var tab='<table class="tab"><tr><th>week</th>'+v.map(function(_,i){return '<td>'+i+'</td>';}).join('')+'</tr><tr><th>cm</th>'+v.map(function(x){return '<td>'+x+'</td>';}).join('')+'</tr></table>';
+  var w=ri(1,5),best=0;for(i=1;i<=5;i++){if(v[i]-v[i-1]>best){best=v[i]-v[i-1];var bw=i;}}
+  return Math.random()<0.5?N('Hoeveel cm groeit de zonnebloem in de '+['eerste','tweede','derde','vierde','vijfde'][w-1]+' week?',v[w]-v[w-1],'De '+['eerste','tweede','derde','vierde','vijfde'][w-1]+' week loopt van week '+(w-1)+' tot week '+w+': '+ex(v[w]+' − '+v[w-1]+' = '+(v[w]-v[w-1]))+'.',tab,'cm'):MC('In welke week groeit de zonnebloem het meest?','week '+bw,[1,2,3,4,5].filter(function(x){return x!==bw;}).map(function(x){return 'week '+x;}),'Het grootste verschil is '+best+' cm, in week '+bw+'. In de grafiek is dat het steilste stuk.',tab);},
+aslengte:function(){var n=ri(6,12),stap=pick([50,100,200]),cm=ri(5,9),top=stap*cm;return N('Een tabel loopt van dag 0 t/m dag '+n+'. Het grootste gewicht is '+top+' gram. Je neemt 1 cm per dag en 1 cm per '+stap+' gram. Hoeveel cm wordt de verticale as?',cm,ex(top+' : '+stap+' = '+cm)+' cm. (De horizontale as wordt '+n+' cm.)','','cm');},
+globaal:function(){var v=[0,3,3,1,1,4,2],i=ri(0,5),w=v[i+1]>v[i]?'stijgend':v[i+1]<v[i]?'dalend':'constant';return MC('Is stuk <b>'+'abcdef'[i]+'</b> stijgend, dalend of constant?',w,['stijgend','dalend','constant'],'Omhoog is stijgend, omlaag is dalend, horizontaal is constant.',glob(v,'snelheid',true));},
+stil:function(){var v=pick([[0,3,3,0,0,3,3,1,1,0],[0,2,2,0,0,3,0,0,2,0],[0,3,1,1,3,3,0,0,2,0],[0,3,3,1,1,3,0,0,2,0]]),n=0,i;for(i=1;i<v.length-2;i++){if(v[i]===0&&v[i+1]===0){n++;}}return N('Dit is een grafiek van de <b>snelheid</b> op een fietstocht. Hoe vaak heeft de fietser onderweg stilgestaan?',n,'Stilstaan is snelheid 0: een horizontaal stuk helemaal onderaan. Een horizontaal stuk hoger is gewoon doorfietsen met dezelfde snelheid.',glob(v,'snelheid'),'keer');},
+verhaal:function(){var G={ijs:mini('M10 66 L40 40 L64 40 L92 16','recht omhoog, vlak, weer omhoog'),terug:mini('M10 66 L50 20 L92 66','omhoog en weer omlaag'),sneller:mini('M10 66 Q60 62 90 10','steeds steiler'),trager:mini('M10 66 Q28 16 92 12','steeds vlakker')};
+  var q=pick([['ijs','Jasmijn fietst met constante snelheid en stopt halverwege om een ijsje te eten.'],['terug','Sem fietst naar een vriend en meteen dezelfde weg terug. De grafiek toont de afstand tot huis.'],['sneller','Noor gaat steeds harder fietsen. De grafiek toont de afgelegde afstand.'],['trager','Daan wordt moe en fietst steeds langzamer. De grafiek toont de afgelegde afstand.']]);
+  return MC(q[1]+' Welke grafiek past erbij? (tijd naar rechts, afstand omhoog)',G[q[0]],Object.keys(G).filter(function(k){return k!==q[0];}).map(function(k){return G[k];}),'Steil is snel, vlak is stil of langzaam.');},
+vaas:function(){var G={recht:mini('M10 66 L88 12','rechte lijn'),steeds:mini('M10 66 Q62 58 88 12','steeds steiler'),minder:mini('M10 66 Q30 22 92 12','steeds vlakker'),knik:mini('M10 66 L62 40 L84 10','eerst vlak, dan steil'),kniktwee:mini('M10 66 L32 36 L92 12','eerst steil, dan vlak')};
+  function V(p){return '<svg class="fig" viewBox="0 0 320 110" role="img" aria-label="Een vaas"><path d="'+p+'" style="fill:none;stroke:var(--accent);stroke-width:3"/></svg>';}
+  var q=pick([['recht','M130 10 V100 H190 V10'],['steeds','M148 10 L120 100 H200 L172 10'],['minder','M115 10 L148 100 H172 L205 10'],['knik','M145 10 V55 H115 V100 H205 V55 H175 V10'],['kniktwee','M115 10 V55 H145 V100 H175 V55 H205 V10']]);
+  return MC('De vaas wordt gevuld met een constante stroom water. Welke grafiek van de waterhoogte past erbij?',G[q[0]],shuffle(Object.keys(G).filter(function(k){return k!==q[0];})).map(function(k){return G[k];}),'Smal: het water stijgt snel (steil). Breed: het water stijgt langzaam (vlak).',V(q[1]));}
+};
+
+/* ---------- 3.3 ---------- */
+function ctx(){return pick([
+ function(){var s=ri(3,8),p=ri(2,4);return {f:'bedrag = '+s+' + '+p+' · aantal km',b:s,a:p,x:ri(4,30),v:'aantal km',y:'het bedrag in euro\'s',eur:true,story:'Een taxi rekent '+s+' euro starttarief en '+p+' euro per km.',naam:'bedrag'};},
+ function(){var p=pick([2,3,4,5,6]),n=ri(5,9);return {f:'lengte = '+(p*n)+' − '+p+' · aantal branduren',b:p*n,a:-p,x:ri(1,n-1),v:'aantal branduren',y:'de lengte in cm',story:'Een kaars is '+(p*n)+' cm lang en wordt per branduur '+p+' cm korter.',naam:'lengte'};},
+ function(){var s=pick([20,25,30]),p=pick([40,50,75]);return {f:'bedrag = '+s+' + '+p+' · aantal dagen',b:s,a:p,x:ri(2,9),v:'aantal dagen',y:'het bedrag in euro\'s',eur:true,story:'Een scooter huren kost '+p+' euro per dag en eenmalig '+s+' euro bezorgkosten.',naam:'bedrag'};},
+ function(){var s=pick([15,18,21]),p=pick([2,4,6]);return {f:'temperatuur = '+s+' − '+p+' · aantal km',b:s,a:-p,x:ri(2,5),v:'aantal km',y:'de temperatuur in °C',story:'Aan de voet van een berg is het '+s+' °C. Elke km hoger is het '+p+' graden kouder.',naam:'temperatuur'};},
+ function(){var s=ri(2,6)*2,p=pick([2,2.5,3]);return {f:'bedrag = '+m(p===2.5?'2,50':p)+' · aantal rondjes + '+s,b:s,a:p,x:ri(3,12)*2,v:'aantal rondjes',y:'het bedrag in euro\'s',eur:true,story:'Bij een sponsorloop krijg je '+s+' euro vast en '+(p===2.5?'2,50':p)+' euro per rondje.',naam:'bedrag'};}
+])();}
+function reken(c,x){return r2(c.b+c.a*x);}
+function invul(c,x){var k=Math.abs(c.a);return c.f.indexOf('rondjes + ')>0?m(k)+' · '+x+' + '+c.b+' = '+m(reken(c,x)):c.b+(c.a<0?' − ':' + ')+m(k)+' · '+x+' = '+m(reken(c,x));}
+function formText(n,b,a,v){return n+' = '+b+(a<0?' − ':' + ')+m(Math.abs(a))+' · '+v;}
+var Cc={
+invullen:function(){var c=ctx();return N('<span class="f">'+c.f+'</span>Bereken '+c.y+' bij '+c.v+' = '+c.x+'.',reken(c,c.x),'Eerst vermenigvuldigen: '+ex(invul(c,c.x))+'.');},
+terug:function(){var c=ctx(),u=reken(c,c.x);return N('<span class="f">'+c.f+'</span>De uitkomst ('+c.naam+') is '+min(u)+'. Wat is het '+c.v+'?',c.x,'Reken terug: '+ex(c.a<0?c.b+' − '+min(u)+' = '+(c.b-u):m(u)+' − '+c.b+' = '+m(r2(u-c.b)))+', daarna '+ex(m(r2(Math.abs(u-c.b)))+' : '+m(Math.abs(c.a))+' = '+c.x)+'.');},
+vast:function(){var c=ctx(),t=Math.random()<0.5;return N('<span class="f">'+c.f+'</span>'+(t?'Welke uitkomst hoort bij '+c.v+' = 0?':'Met hoeveel verandert de uitkomst als het '+c.v+' 1 groter wordt? (Een daling is een min.)'),t?c.b:c.a,t?'Vul 0 in: dan blijft '+c.b+' over (het begin).':'Dat is het getal bij '+c.v+': '+m(c.a)+'.');},
+opstellen:function(){var c=ctx(),k=m(Math.abs(c.a)),v=c.v,g=function(b,a,s){return c.naam+' = '+b+' '+s+' '+a+' · '+v;},good=g(c.b,k,c.a<0?'−':'+');return MC(c.story+' Welke woordformule hoort hierbij?',good,[g(k,c.b,c.a<0?'−':'+'),g(c.b,k,c.a<0?'+':'−'),g(k,c.b,'+'),g(c.b,k,'·')],'Vast of begin staat los. Het bedrag "per" staat bij '+v+'.');},
+dubbel:function(){var s=ri(3,8),p=ri(2,4),k=ri(5,20),a=s+p*k,b=s+p*2*k;return MC('<span class="f">bedrag = '+s+' + '+p+' · aantal km</span>Betaal je voor '+(2*k)+' km twee keer zoveel als voor '+k+' km?','Nee: € '+b+' en niet € '+(2*a),['Ja: € '+(2*a),'Ja: € '+b,'Nee: € '+(b+s)+' en niet € '+(2*a)],ex(s+' + '+p+' · '+k+' = '+a)+' en '+ex(s+' + '+p+' · '+(2*k)+' = '+b)+'. Het vaste bedrag betaal je maar één keer.');},
+lucifers:function(){var t=pick([['driehoeken',2,1,3],['vierkanten',3,1,4]]),n=ri(8,30),a=t[1],b=t[2],intro='Je legt een rij aan elkaar vastgemaakte '+t[0]+' met lucifers. Figuur 1 heeft '+t[3]+' lucifers, figuur 2 heeft '+(t[3]+a)+', figuur 3 heeft '+(t[3]+2*a)+'. ';
+  return pick([function(){return N(intro+'Hoeveel lucifers heeft figuur '+n+'?',a*n+b,'Er komen steeds '+a+' bij: '+ex('aantal = '+a+' · nummer + '+b+' = '+(a*n+b))+'.','','lucifers');},function(){return N(intro+'Welke figuur heeft precies '+(a*n+b)+' lucifers?',n,ex((a*n+b)+' − '+b+' = '+(a*n))+' en '+ex((a*n)+' : '+a+' = '+n)+'.');},function(){return N(intro+'Een figuur heeft '+(a*n+b)+' lucifers. Hoeveel heeft de volgende figuur?',a*n+b+a,'Er komen er steeds '+a+' bij.','','lucifers');}])();},
+kubus:function(){var t=pick([['op een rij naast elkaar (1, 2, 3 ... kubussen)',3,2],['in een dubbele toren naast elkaar (2, 4, 6 ... kubussen)',4,4]]),n=ri(5,30);if(t[1]===4){t=['op een rij naast elkaar (1, 2, 3 ... kubussen)',3,2];}return N('Sofie verft bouwwerken van kubussen '+t[0]+', de onderkant niet. Bouwwerk 1 heeft 5 geverfde vierkanten, bouwwerk 2 heeft 8. Hoeveel heeft bouwwerk '+n+'?',3*n+2,ex('aantal = 3 · nummer + 2 = '+(3*n+2))+'.','','vierkanten');},
+caravan:function(){var hoog=Math.random()<0.5,p=hoog?90:75,s=hoog?100:50,a=ri(20,28),b=ri(3,12),n=30-a+1+b;return N('<span class="f">huurprijs = '+s+' + '+p+' · aantal dagen</span>Een familie huurt een stacaravan van '+a+' juni tot en met '+b+' juli. Hoeveel euro betalen ze?',s+p*n,'Juni heeft 30 dagen. Van '+a+' t/m 30 juni zijn '+(31-a)+' dagen, plus '+b+' in juli: '+n+' dagen. '+ex(s+' + '+p+' · '+n+' = '+(s+p*n))+'.','','euro');}
+};
+
+/* ---------- 3.4 ---------- */
+function vul(expr,letter,v,val,stappen){return N('Bereken '+ex(expr)+' voor '+ex(letter+' = '+m(v))+'',val,stappen);}
+var D={
+ax:function(){var a=nz(-9,9),v=nz(-8,8),l=pick(['a','b','t','u']);return vul(m(a)+l,l,v,a*v,m(a)+l+' betekent '+ex(m(a)+' · '+l)+'. Dus '+ex(m(a)+' · '+m(v)+' = '+m(a*v))+'.');},
+axb:function(){var a=ri(2,9),b=ri(2,20),v=nz(-8,9),s=pick([1,-1]),l=pick(['a','d','n','e']);return vul(b+(s>0?' + ':' − ')+a+l,l,v,b+s*a*v,'Eerst vermenigvuldigen: '+ex(a+' · '+m(v)+' = '+m(a*v))+'. Dan '+ex(b+(s>0?' + ':' − ')+m(a*v)+' = '+m(b+s*a*v))+'.');},
+min:function(){var a=nz(-9,9),b=ri(2,12),v=nz(-9,9),l=pick(['a','f','p']);return vul(m(a)+l+' − '+b,l,v,a*v-b,ex(m(a)+' · '+m(v)+' = '+m(a*v))+', dan '+ex(m(a*v)+' − '+b+' = '+m(a*v-b))+'.');},
+haak:function(){var k=-ri(2,5),p=nz(-9,9),c=nz(-9,9),v=nz(-9,9),l=pick(['c','d','e']),h=v+p;return vul(m(k)+' · ('+l+(p<0?' − ':' + ')+Math.abs(p)+') + '+m(c),l,v,k*h+c,'Eerst de haakjes: '+ex(m(v)+(p<0?' − ':' + ')+Math.abs(p)+' = '+m(h))+'. Dan '+ex(m(k)+' · '+m(h)+' = '+m(k*h))+', dan + '+m(c)+'.');},
+haak2:function(){var a=ri(2,9),b=ri(2,6),c=ri(2,9),v=nz(-7,9),h=c-v;return vul(a+' − '+b+' · ('+c+' − d)','d',v,a-b*h,'Haakjes: '+ex(c+' − '+m(v)+' = '+m(h))+'. Dan '+ex(b+' · '+m(h)+' = '+m(b*h))+'. Dan '+ex(a+' − '+m(b*h)+' = '+m(a-b*h))+'.');},
+deel:function(){var v=nz(-9,9),d=v+pick([-6,-4,-3,-2,2,3,4,6]);if(d===0){d=v+5;}var q=nz(-6,6),k=d-v,boven=q*d,c=boven-2*v;return vul(st('2c'+(c<0?' − ':' + ')+Math.abs(c),'c'+(k<0?' − ':' + ')+Math.abs(k)),'c',v,q,'Boven: '+ex(m(boven))+'. Onder: '+ex(m(d))+'. Delen: '+ex(m(boven)+' : '+m(d)+' = '+m(q))+'.');},
+kwart:function(){var v=pick([0.75,0.5,0.25,1.5]),a=pick([4,8,12]),b=ri(1,9);return N('Bereken '+ex(a+'f − '+b)+' voor '+ex('f = '+({0.75:st(3,4),0.5:st(1,2),0.25:st(1,4),1.5:'1'+st(1,2)})[v]),a*v-b,ex(a+' · '+m(v)+' = '+m(a*v))+', dan '+ex(m(a*v)+' − '+b+' = '+m(a*v-b))+'.');},
+beer:function(){var w=ri(3,20);return N('<span class="f">gewicht = 0,5 + 0,4 · w</span>w is het aantal weken. Hoeveel kg weegt de beer na '+w+' weken?',0.5+0.4*w,ex('0,4 · '+w+' = '+m(r2(0.4*w)))+', dan + 0,5 = '+m(r2(0.5+0.4*w))+'.','','kg');},
+vries:function(){var t=pick([-18,-12,-10,-8,-6,-4,-2,2,4]);return N('<span class="f">bewaartijd = 21 − 3,5T</span>T is de temperatuur in °C. Hoeveel dagen is de bewaartijd bij '+m(t)+' °C?',21-3.5*t,ex('21 − 3,5 · '+m(t)+' = '+m(r2(21-3.5*t)))+'.','','dagen');},
+ballon:function(){var x=pick([['500 meter',0.5],['1500 meter',1.5],['2500 meter',2.5],['4000 meter',4],['5000 meter',5]]);return N('<span class="f">temperatuur = 21 − 6h</span>h is de hoogte in <b>km</b>. Hoe warm is het op '+x[0]+' hoogte?',21-6*x[1],x[0]+' = '+m(x[1])+' km. '+ex('21 − 6 · '+m(x[1])+' = '+m(21-6*x[1]))+'.','','°C');},
+krekel:function(){var k=ri(1,9),n=40+7*k,t=Math.random()<0.5,f='<span class="f">temperatuur = '+st('n − 40','7')+' + 10</span>n is het aantal keer tjirpen per minuut. ';return t?N(f+'Hoeveel graden is het als een krekel '+n+' keer per minuut tjirpt?',k+10,ex(n+' − 40 = '+(n-40))+', '+ex((n-40)+' : 7 = '+k)+', '+ex(k+' + 10 = '+(k+10))+'.','','°C'):N(f+'Hoe vaak per minuut tjirpt een krekel als het '+(k+10)+' °C is?',n,'Reken terug: '+ex((k+10)+' − 10 = '+k)+', '+ex(k+' · 7 = '+(7*k))+', '+ex((7*k)+' + 40 = '+n)+'.','','keer');},
+parkeer:function(){var a=ri(26,60),b=72+2*(a-24),f='<span class="f">bedrag = 72 + 2 · (a − 24)</span>Dit geldt als je langer dan 24 uur parkeert; a is het aantal uren. ';return Math.random()<0.5?N(f+'Hoeveel euro betaal je voor '+a+' uur?',b,ex(a+' − 24 = '+(a-24))+', '+ex('2 · '+(a-24)+' = '+(2*(a-24)))+', '+ex('72 + '+(2*(a-24))+' = '+b)+'.','','euro'):N(f+'Iemand betaalt '+b+' euro. Hoeveel uur stond de auto er?',a,ex(b+' − 72 = '+(b-72))+', '+ex((b-72)+' : 2 = '+(a-24))+', '+ex((a-24)+' + 24 = '+a)+'.','','uur');},
+auto:function(){var n=ri(3,13),e=ri(3,9),f='<span class="f">bedrag = 40n + 150</span>n is het aantal dagen dat je een auto huurt. ';return Math.random()<0.5?N(f+'Iemand betaalt '+(40*n+150)+' euro. Hoeveel dagen is dat?',n,ex((40*n+150)+' − 150 = '+(40*n))+', '+ex((40*n)+' : 40 = '+n)+'.','','dagen'):N(f+'Wisse huurt '+e+' dagen langer dan Nagelkerke. Hoeveel euro betaalt hij meer?',40*e,'Het vaste bedrag betalen ze allebei. Verschil: '+ex(e+' · 40 = '+(40*e))+'.','','euro');}
+};
+
+/* ---------- 3.5 ---------- */
+function lijn(){var a=pick([2,4,5,10]),b=a*ri(1,4);return {a:a,b:b};}
+function lijnChart(b,a,x1,n){var top=b+a*x1,ys=top<=20?2:top<=40?4:top<=60?5:10;return chart({x0:0,x1:x1,xs:1,y0:0,y1:Math.ceil(top/ys)*ys,ys:ys,xl:'tijd in uren',yl:n||'bedrag in euro\'s',series:[{p:[[0,b],[x1,top]]}]});}
+var E={
+tabel:function(){var a=pick([5,10,30]),b=pick([10,20,40]),xs=[0,2,4,6,8],i=ri(1,4);var tab='<table class="tab"><tr><th>u</th>'+xs.map(function(x){return '<td>'+x+'</td>';}).join('')+'</tr><tr><th>kosten</th>'+xs.map(function(x,j){return '<td>'+(j===i?'?':b+a*x)+'</td>';}).join('')+'</tr></table>';return N('<span class="f">kosten = '+b+' + '+a+'u</span>Welk getal hoort op de plek van het vraagteken?',b+a*xs[i],ex(b+' + '+a+' · '+xs[i]+' = '+(b+a*xs[i]))+'.',tab,'euro');},
+water:function(){var mm=pick([2.5,3,4,5,6.5,7]);return N('<span class="f">hoogte = 5m + 10</span>Hoeveel cm hoog staat het water na '+m(mm)+' minuten?',5*mm+10,ex('5 · '+m(mm)+' + 10 = '+m(5*mm+10))+'.','','cm');},
+punt:function(){var a=ri(2,6),b=ri(1,12),x=ri(2,8),y=a*x+b;return MC('Welk punt ligt op de grafiek van <span class="ex">y = '+b+' + '+a+'x</span>?',pt(x,y),[pt(y,x),pt(x,a*x),pt(x,y+a),pt(x,b*x+a+1)],'Vul x in: '+ex(b+' + '+a+' · '+x+' = '+y)+'.');},
+begin:function(){var l=lijn();return N('Deze grafiek gaat over de huur van een boot. Hoeveel euro is het vaste bedrag (bij 0 uur)?',l.b,'Kijk waar de lijn begint, op de verticale as.',lijnChart(l.b,l.a,5),'euro');},
+peruur:function(){var l=lijn();return N('Deze grafiek gaat over de huur van een boot. Hoeveel euro betaal je per uur?',l.a,'Per uur naar rechts gaat de lijn '+l.a+' euro omhoog. Controle: '+ex(l.b+' + 5 · '+l.a+' = '+(l.b+5*l.a))+'.',lijnChart(l.b,l.a,5),'euro');},
+welkef:function(){var a=pick([2,4,5,10]),b;do{b=a*ri(1,4);}while(b===a);var g=function(x,y){return 'bedrag = '+x+' + '+y+'u';};return MC('Welke formule hoort bij deze grafiek?',g(b,a),[g(a,b),g(0,a),g(b,a*2),g(b+a,a)],'Het beginpunt ('+b+') is het vaste getal. De lijn stijgt '+a+' per uur.',lijnChart(b,a,5));},
+welkeg:function(){var G={a:mini('M10 46 L90 10','begint boven nul en stijgt'),b:mini('M10 66 L90 10','begint in nul en stijgt'),c:mini('M10 12 L90 62','begint hoog en daalt'),d:mini('M10 36 L92 36','horizontaal')};var k=pick(['a','b','c']),a=ri(2,6),b=ri(5,20),f={a:'y = '+b+' + '+a+'x',b:'y = '+a+'x',c:'y = '+(a*b)+' − '+a+'x'}[k];return MC('Welke grafiek past bij <span class="ex">'+f+'</span>?',G[k],Object.keys(G).filter(function(x){return x!==k;}).map(function(x){return G[x];}),'Het losse getal is het beginpunt. Plus voor x: stijgend. Min voor x: dalend.');},
+gelijk:function(){var t=ri(2,6),a2=pick([1,2,3]),a1=a2+pick([1,2]),l2=a2*t+ri(3,8)*1,l1=l2+(a1-a2)*t;var f='Twee kaarsen worden tegelijk aangestoken. Kaars I: <span class="ex">lengte = '+l1+' − '+a1+'u</span>. Kaars II: <span class="ex">lengte = '+l2+' − '+a2+'u</span>. ';return N(f+'Na hoeveel uur zijn ze even lang?',t,'Probeer u = '+t+': '+ex(l1+' − '+a1+' · '+t+' = '+(l1-a1*t))+' en '+ex(l2+' − '+a2+' · '+t+' = '+(l2-a2*t))+'.','','uur');},
+teller:function(){var t=ri(2,8),b2=pick([60,72,80]),a2=20,a1=18,b1=b2+2*t;return N('Jos: <span class="ex">kilometerstand = '+b1+' + '+a1+'t</span>. Simone: <span class="ex">kilometerstand = '+b2+' + '+a2+'t</span>. Na hoeveel uur fietsen staat er hetzelfde op de teller?',t,'Simone haalt elk uur 2 km in en begint '+(b1-b2)+' km achter: '+ex((b1-b2)+' : 2 = '+t)+'.','','uur');},
+op:function(){var a=pick([2,3,4,5]),n=ri(3,9);return N('<span class="f">lengte = '+(a*n)+' − '+a+'u</span>u is het aantal branduren. Na hoeveel uur is de kaars opgebrand?',n,'Opgebrand is lengte 0: '+ex((a*n)+' : '+a+' = '+n)+' uur.','','uur');},
+welkeas:function(){var q=pick([['data = 5 − 0,5a','a (tijd in uren)','horizontale',],['kosten = 40 + 30u','kosten in euro\'s','verticale'],['temperatuur = 30d + 10','d (diepte in km)','horizontale'],['hoogte = 5m + 10','hoogte in cm','verticale']]);return MC('Je tekent de grafiek bij <span class="ex">'+q[0]+'</span>. Bij welke as hoort <b>'+q[1]+'</b>?','de '+q[2]+' as',['de horizontale as','de verticale as'],'De letter die je invult (bovenste rij van de tabel) komt horizontaal, de uitkomst verticaal.');}
+};
+/* ---------- in de stijl van de leerdoelentest en gemengde opgaven ---------- */
+function lijst(){var n=nz(-5,5),b=nz(-5,5),c,d,e,f;do{c=nz(-6,6);}while(Math.abs(c)===Math.abs(n));d=nz(-5,5);
+  var xA=ri(1,6),yA=-ri(3,6),xB=-ri(1,6),h=ri(1,3);
+  return [['A',xA,yA],['B',xB,h+0.5],['C',xB,-2],['D',ri(2,6),0],['E',0,ri(4,6)]];}
+function alle(l){return l.map(function(p){return p[0]+pt(p[1],p[2]);}).join(', ');}
+var Lt={
+schuin:function(){var x=ri(-1,2),y=ri(0,2),a=ri(2,4),b=ri(1,a-1);var C=[x+2,y],D=[C[0]-a,C[1]+b],B=[C[0]-b,C[1]-a],A2=[D[0]-b,D[1]-a],w=pick([['A',A2],['B',B]]);
+  return P('ABCD is een vierkant met C'+pt(C[0],C[1])+' en D'+pt(D[0],D[1])+'. A en B liggen lager dan C en D. Wat zijn de coördinaten van '+w[0]+'?',w[1][0],w[1][1],'Van D naar C ga je '+a+' opzij en '+b+' omlaag. Een kwartslag gedraaid: van C naar B ga je '+b+' naar links en '+a+' omlaag (en net zo van D naar A). Dus '+w[0]+pt(w[1][0],w[1][1])+'.',grid([[C[0],C[1],'C'],[D[0],D[1],'D']],6));},
+punten:function(){var l=lijst(),q=pick([['Welk punt ligt op de y-as?','E','Op de y-as is x = 0.'],['Welk punt ligt op de x-as?','D','Op de x-as is y = 0.'],['Welk punt is geen roosterpunt?','B','Een half is geen geheel getal.'],['Van welk punt is de y-coördinaat −2?','C','De y-coördinaat is het tweede getal.'],['Welk punt heeft dezelfde x-coördinaat als B?','C','De x-coördinaat is het eerste getal.']]);
+  return MC('<span class="f">'+alle(l)+'</span>'+q[0],q[1],shuffle(['A','B','C','D','E'].filter(function(x){return x!==q[1];})),q[2]);},
+vanuit:function(){var x=ri(-3,6),y=ri(-5,3),a=ri(1,6),b=ri(1,6);return P('Vanuit A'+pt(x,y)+' ga je '+a+' naar links en '+b+' naar beneden. Je komt in Q. Wat zijn de coördinaten van Q?',x-a,y-b,ex(m(x)+' − '+a+' = '+m(x-a))+' en '+ex(m(y)+' − '+b+' = '+m(y-b))+'.');},
+assen:function(){var v=pick([60,80]),stop=pick([0.5,1]);
+  var ruben=[[0,0],[1.5,v*1.5],[2,v*1.5],[2.5,160],[4,0]];if(v===60){ruben=[[0,0],[1.5,90],[2,90],[3,160],[4,0]];}else{ruben=[[0,0],[1.5,120],[2,120],[2.5,160],[4,0]];}
+  var joris=[[0,160],[1,60],[1.5,60],[2,0],[2+stop,0],[4,160]];
+  var svg=chart({x0:0,x1:4,xs:0.5,y0:0,y1:160,ys:20,xl:'tijd in uren',yl:'km tot Assen',xf:function(t){return t%1?'':8+t;},series:[{p:joris,n:'Joris'},{p:ruben,n:'Ruben'}]});
+  return pick([function(){return N('Hoe snel reed Ruben (oranje) in het eerste stuk, in km per uur?',v,'In 1,5 uur gaat hij '+(v*1.5)+' km: '+ex((v*1.5)+' : 1,5 = '+v)+'.',svg,'km/u');},function(){return N('Hoeveel minuten blijft Joris in Assen (afstand 0)?',stop*60,'Het vlakke stuk onderaan duurt '+m(stop)+' uur = '+(stop*60)+' minuten.',svg,'minuten');},function(){return N('Hoeveel km zijn Joris en Ruben om 8:00 uur van elkaar verwijderd?',160,'Om 8 uur is Joris op 160 km en Ruben op 0 km van Assen.',svg,'km');}])();},
+kitten:function(){var v=[ri(80,120)],i;var d=shuffle([43,61,77,87,94,102,126,114]).slice(0,6);for(i=0;i<6;i++){v.push(v[i]+d[i]);}
+  var tab='<table class="tab"><tr><th>week</th>'+v.map(function(_,i){return '<td>'+i+'</td>';}).join('')+'</tr><tr><th>gram</th>'+v.map(function(x){return '<td>'+x+'</td>';}).join('')+'</tr></table>';
+  if(Math.random()<0.5){return N('Met hoeveel gram is de kitten in de vierde week gegroeid?',d[3],'De vierde week is van week 3 tot week 4: '+ex(v[4]+' − '+v[3]+' = '+d[3])+'.',tab,'gram');}
+  var best=Math.max.apply(null,d),w=d.indexOf(best)+1;return N('In welke week was de toename het grootst? Typ het nummer van de week (week 1 is van 0 tot 1).',w,'De grootste toename is '+best+' gram, in week '+w+'.',tab);},
+wind:function(){var G={wind:mini('M10 66 L14 44 L56 44 L62 18 L92 18','laag, daarna hoger'),ijs:mini('M10 66 L16 28 L42 28 L48 66 L60 66 L66 28 L92 28','gelijk, stil, weer gelijk'),recht:mini('M10 66 L92 14','steeds sneller'),omlaag:mini('M10 66 L14 18 L56 18 L62 44 L92 44','hoog, daarna lager')};
+  var q=pick([['wind','Ryan fietst eerst met wind tegen, op het laatst heeft hij wind mee.'],['ijs','Jasmijn fietst met constante snelheid, maar stopt halverwege om een ijsje te eten.']]);
+  return MC(q[1]+' Welke globale grafiek van de <b>snelheid</b> past erbij?',G[q[0]],Object.keys(G).filter(function(k){return k!==q[0];}).map(function(k){return G[k];}),'Verticaal staat de snelheid. Stilstaan is snelheid 0; sneller fietsen is een hogere lijn.');},
+haven:function(){var o=ri(12,40),e=ri(3,8),f='<span class="f">kosten = 50 + 10 · oppervlakte</span>Jaarlijkse kosten van een ligplaats in euro\'s, oppervlakte in m². ';
+  return pick([function(){return N(f+'Wat kost een boot van '+o+' m² per jaar?',50+10*o,ex('50 + 10 · '+o+' = '+(50+10*o))+'.','','euro');},function(){return N(f+'Floor betaalt '+(50+10*o)+' euro. Hoeveel m² is haar boot?',o,ex((50+10*o)+' − 50 = '+(10*o))+', '+ex((10*o)+' : 10 = '+o)+'.','','m²');},function(){return N(f+'De boot van Blok is '+e+' m² groter dan die van Mast. Hoeveel euro betaalt Blok meer?',10*e,'De 50 betalen ze allebei: '+ex(e+' · 10 = '+(10*e))+'.','','euro');}])();},
+aquarium:function(){var t=pick([100,200,400,600]),f='<span class="f">waterhoogte = 300 − 0,25 · t</span>De hoogte is in mm, t is het aantal seconden dat het water wegstroomt. ';
+  return pick([function(){return N(f+'Hoeveel <b>cm</b> hoog stond het water aan het begin?',30,'Bij t = 0 is het 300 mm = 30 cm.','','cm');},function(){return N(f+'Hoeveel mm hoog staat het water na '+t+' seconden?',300-0.25*t,ex('300 − 0,25 · '+t+' = '+m(300-0.25*t))+'.','','mm');},function(){return N(f+'Met hoeveel mm daalt het water per <b>minuut</b>?',15,'Per seconde 0,25 mm, een minuut is 60 seconden: '+ex('0,25 · 60 = 15')+'.','','mm');},function(){return N(f+'Na hoeveel <b>minuten</b> is een kwart van het water weg?',5,'Een kwart van 300 mm is 75 mm. '+ex('75 : 0,25 = 300')+' seconden = 5 minuten.','','minuten');}])();},
+uitdr1:function(){return pick([function(){var v=-ri(2,8),a=ri(2,9),b=ri(2,9);return vul(a+'a − '+b,'a',v,a*v-b,ex(a+' · '+m(v)+' = '+m(a*v))+', dan − '+b+' = '+m(a*v-b)+'.');},function(){var v=ri(2,8),a=ri(2,9),b=ri(2,9);return vul(a+' − '+b+'b','b',v,a-b*v,ex(b+' · '+v+' = '+(b*v))+', dan '+ex(a+' − '+(b*v)+' = '+m(a-b*v))+'.');},function(){var c=pick([-2,-3,-6,-9]),n=18;return vul(n+' : c','c',c,n/c,ex(n+' : '+m(c)+' = '+m(n/c))+'.');}])();},
+uitdr2:function(){return pick([function(){var d=ri(6,10),k=ri(2,8),a=ri(2,9),h=5-d;return vul(a+' − '+k+' · (5 − d)','d',d,a-k*h,'Haakjes: '+ex('5 − '+d+' = '+m(h))+'. Dan '+ex(k+' · '+m(h)+' = '+m(k*h))+', dus '+ex(a+' − '+m(k*h)+' = '+m(a-k*h))+'.');},function(){var f=ri(3,9),k=ri(2,4),h=5-f;return vul('2f − '+k+' · (5 − f)','f',f,2*f-k*h,'Haakjes: '+ex('5 − '+f+' = '+m(h))+'. Dan '+ex((2*f)+' − '+m(k*h)+' = '+m(2*f-k*h))+'.');}])();},
+taxi:function(){var k=pick([3,4,5,12,15]),a=pick([2,3]),b=ri(3,8);return N('<span class="f">ritprijs = '+b+' + '+a+'k</span>k is het aantal km. Welk getal hoort in de tabel bij k = '+k+'?',b+a*k,ex(b+' + '+a+' · '+k+' = '+(b+a*k))+'.','','euro');}
+};
+var G={
+cirkel:function(){var x=ri(-3,3),y=ri(-2,2),d=pick([[5,0],[-5,0],[0,5],[0,-5],[3,4],[-3,4],[4,-3],[-4,-3]]);
+  if(Math.random()<0.5){return N('Een cirkel heeft middelpunt M'+pt(x,y)+' en straal 5. Wat is de x-coördinaat van het punt op de cirkel dat het meest naar rechts ligt?',x+5,'5 naar rechts vanaf M: '+ex(m(x)+' + 5 = '+m(x+5))+'.');}
+  return N('Een cirkel heeft middelpunt M'+pt(x,y)+' en straal 5. Wat is de y-coördinaat van het laagste punt van de cirkel?',y-5,'5 omlaag vanaf M: '+ex(m(y)+' − 5 = '+m(y-5))+'.');},
+somnul:function(){var k=ri(1,6),x=ri(-6,6);return Math.random()<0.5?P('Van een roosterpunt is de x-coördinaat '+m(x)+'. De som van x en y is 0. Welk punt is het?',x,-x,'x + y = 0, dus y is het tegengestelde van x.'):P('Van een roosterpunt is de y-coördinaat '+m(x)+'. De x-coördinaat is '+k+' kleiner dan de y-coördinaat. Welk punt is het?',x-k,x,ex('x = '+m(x)+' − '+k+' = '+m(x-k))+'.');},
+race:function(){var tA=ri(8,9)*2*10,piekB=pick([180,190]),A2=pick([50,60]),B2=A2+pick([20,30]),maxA=pick([200,210]);
+  var svg=chart({x0:0,x1:5,xs:1,y0:0,y1:220,ys:20,xl:'afstand in km',yl:'km per uur',series:[{p:[[0,0],[0.5,150],[1.5,150],[2,A2],[2.5,150],[3.5,maxA],[4.5,170],[5,170]],n:'auto A'},{p:[[0,0],[0.5,piekB],[1.5,piekB],[2,B2],[3,140],[3.5,170],[5,170]],n:'auto B'}]});
+  return pick([function(){return N('Wat is de maximale snelheid van auto A?',maxA,'Het hoogste punt van lijn A.',svg,'km/u');},function(){return N('Op hoeveel km van de start zit de scherpe bocht?',2,'Daar remmen beide auto\'s hard: 2 km.',svg,'km');},function(){return MC('Kun je uit deze grafiek aflezen wie er gewonnen heeft?','Nee, er staat geen tijd op een as',['Ja, auto A, want die haalt de hoogste snelheid','Ja, auto B, want die start het snelst','Nee, omdat het circuit 5 km is'],'Horizontaal staat de afstand, niet de tijd.',svg);}])();},
+kaars:function(){var G2={recht:mini('M10 12 L90 66','gelijkmatig omlaag'),snel:mini('M10 12 Q62 16 90 66','steeds sneller omlaag'),traag:mini('M10 12 Q34 62 92 66','steeds langzamer omlaag'),op:mini('M10 66 L90 12','omhoog')};
+  var q=pick([['recht','een rechte, ronde kaars (overal even dik)'],['traag','een kegelvormige kaars met de punt boven'],['snel','een kaars die boven heel breed is en naar onderen smaller wordt']]);
+  return MC('Je steekt aan: '+q[1]+'. Welke globale grafiek van de <b>hoogte</b> van de kaars past erbij?',G2[q[0]],Object.keys(G2).filter(function(k){return k!==q[0];}).map(function(k){return G2[k];}),'Dun stuk: brandt snel op. Dik stuk: de hoogte neemt langzaam af.');},
+cooper:function(){var R=[100,210,325,458,613],Li=[130,250,364,479,588,690];var tab='<table class="tab"><tr><th>meter</th><td>400</td><td>800</td><td>1200</td><td>1600</td><td>2000</td></tr><tr><th>Rachel (s)</th>'+R.map(function(x){return '<td>'+x+'</td>';}).join('')+'</tr><tr><th>Lisanne (s)</th>'+Li.slice(0,5).map(function(x){return '<td>'+x+'</td>';}).join('')+'</tr></table>';var i=ri(1,4),wie=pick([['Rachel',R],['Lisanne',Li]]);
+  return N('Hoeveel seconden deed '+wie[0]+' over de 400 meter van '+(i*400)+' tot '+((i+1)*400)+' meter?',wie[1][i]-wie[1][i-1],ex(wie[1][i]+' − '+wie[1][i-1]+' = '+(wie[1][i]-wie[1][i-1]))+' seconden.',tab,'s');},
+beltegoed:function(){var f='<span class="f">beltegoed = 4000 − 10a</span>Het beltegoed is in <b>centen</b>, a is het aantal minuten bellen. ';
+  return pick([function(){return N(f+'Hoeveel <b>euro</b> is het beltegoed bij aankoop?',40,'4000 cent = 40 euro.','','euro');},function(){return N(f+'Na hoeveel minuten is het tegoed op?',400,ex('4000 : 10 = 400')+' minuten (6 uur en 40 minuten).','','minuten');},function(){return N(f+'Hoeveel <b>euro</b> kost een gesprek van een kwartier?',1.5,'15 minuten · 10 cent = 150 cent = € 1,50.','','euro');},function(){return N(f+'Ze kan nog anderhalf uur bellen. Hoeveel <b>euro</b> tegoed heeft ze?',9,'90 minuten · 10 cent = 900 cent = € 9.','','euro');}])();},
+donna:function(){var u=ri(3,8),w=2.5+4*u,f='<span class="f">inkomsten = 2,50 + 4 · t</span>Donna werkt in een pizzeria, t is de tijd in uren. ';
+  return pick([function(){return N(f+'Ze verdient '+eur(w)+'. Hoeveel uur werkte ze?',u,ex(m(w)+' − 2,50 = '+(4*u))+', '+ex((4*u)+' : 4 = '+u)+'.','','uur');},function(){return N(f+'Op vier zaterdagen werkt ze elk '+u+' uur. Hoeveel verdient ze samen?',4*w,'Per zaterdag '+m(w)+', en '+ex('4 · '+m(w)+' = '+m(4*w))+'.','','euro');},function(){return MC(f+'Haar reiskosten gaan 25 cent omhoog en haar uurloon 50 cent. Wat is de nieuwe formule?','inkomsten = 2,75 + 4,50 · t',['inkomsten = 3 + 4,25 · t','inkomsten = 27,50 + 54 · t','inkomsten = 4,50 + 2,75 · t'],'Vast: 2,50 + 0,25. Per uur: 4 + 0,50.');}])();},
+min6d:function(){var v=pick([10,16,0,-5,-2,12]);return vul('8 − 6d','d',v,8-6*v,ex('6 · '+m(v)+' = '+m(6*v))+', dan '+ex('8 − '+m(6*v)+' = '+m(8-6*v))+'.');},
+olie:function(){var u=pick([12,20,30,45]),f='<span class="f">hoogte = 300 − 5u</span>De hoogte van de olie in een lamp in mm, u is het aantal branduren. ';return Math.random()<0.5?N(f+'Na hoeveel uur is de olie op?',60,ex('300 : 5 = 60')+' uur.','','uur'):N(f+'Hoe hoog staat de olie na '+u+' uur?',300-5*u,ex('300 − 5 · '+u+' = '+(300-5*u))+'.','','mm');}
+};
+var SETS={p31:A,p32:B,p33:Cc,p34:D,p35:E};
+function draw(set,n){var keys=[],out=[],names=Object.keys(set);while(keys.length<n){keys=keys.concat(shuffle(names));}keys.slice(0,n).forEach(function(k){var q=set[k]();q.kind=k;out.push(q);});return out;}
+function make(mode){
+  if(mode==='toets'){return shuffle([A,B,Cc,D,E].reduce(function(o,s){return o.concat(draw(s,3));},[]));}
+  if(mode==='ldt'){return ['schuin','punten','vanuit','assen','kitten','wind','haven','aquarium','uitdr1','uitdr2','taxi'].map(function(k){var q=Lt[k]();q.kind=k;return q;}).concat(draw(A,1),draw(E,1));}
+  if(mode==='gem'){return draw(Object.assign({teller:E.teller,punten:Lt.punten,axb:D.axb,haak2:D.haak2},G),12);}
+  return draw(SETS[mode],10);
+}
+function start(mode,qs){S.mode=mode;S.qs=qs||make(mode);S.i=0;S.score=0;S.done=false;S.answered=false;S.ok=false;S.wrong=[];S.pick=null;render();window.scrollTo(0,0);}
+
+/* ---------- schermen ---------- */
+function home(){
+  app.innerHTML='<a class="link" href="/school/#havo/wiskunde">← Alle oefentoetsen</a><h1>Grafieken en formules</h1><p class="sub">Deel 2 · Hoofdstuk 3</p><div class="menu">'
+  +[['toets','Oefentoets hoofdstuk 3','15 vragen door elkaar, 3 per paragraaf.'],['ldt','Leerdoelentest','13 vragen zoals in het boek, van 3.1 naar 3.5.'],['gem','Gemengde opgaven','12 vragen door elkaar, iets pittiger.'],['p31','3.1 Assenstelsels','Coördinaten, roosterpunten, vierkanten.'],['p32','3.2 Grafieken','Aflezen, tabellen en globale grafieken.'],['p33','3.3 Woordformules','Invullen, terugrekenen en zelf kiezen.'],['p34','3.4 Formules met letters','7a, −8b, haakjes en formules uit verhalen.'],['p35','3.5 Grafiek bij een formule','Van formule naar tabel en grafiek.'],['formules','Regels op een rij','Eerst even doorlezen.']]
+  .map(function(x){return '<button class="mode" data-act="mode" data-v="'+x[0]+'"><b>'+x[1]+'</b><span>'+x[2]+'</span></button>';}).join('')+'</div>';
+}
+function formules(){
+  app.innerHTML='<div class="top"><button class="link" data-act="back">← Menu</button></div><h1>Op een rij</h1><div class="card">'
+  +'<h3 style="margin-top:0">3.1 Assenstelsels</h3><ul class="pts"><li>x-as is horizontaal, y-as verticaal, O(0, 0) is de oorsprong.</li><li>A(3, 1): eerst 3 naar rechts, dan 1 omhoog. Min is naar links of omlaag.</li><li>Roosterpunt: beide coördinaten zijn gehele getallen.</li><li>Op de x-as is y = 0, op de y-as is x = 0.</li></ul>'
+  +'<h3>3.2 Grafieken</h3><ul class="pts"><li>Kijk eerst wat bij de assen staat.</li><li>Bovenste rij van de tabel: horizontale as. Onderste rij: verticale as.</li><li>Stijgend = omhoog, dalend = omlaag, constant = horizontaal.</li><li>Afstandgrafiek: horizontaal = stilstaan. Snelheidsgrafiek: stilstaan is snelheid 0.</li><li>Snelheid in km per uur = km gedeeld door uren.</li></ul>'
+  +'<h3>3.3 Woordformules</h3><ul class="pts"><li>Los getal = begin of vast bedrag. Getal bij "aantal" = bedrag per keer.</li><li>Eerst vermenigvuldigen, dan optellen of aftrekken.</li><li>Terugrekenen: eerst het vaste getal eraf, dan delen.</li></ul>'
+  +'<h3>3.4 Formules met letters</h3><ul class="pts"><li>7a betekent 7 · a.</li><li>Haakjes eerst, dan · en :, dan + en −.</li><li>Let op: − − wordt +.</li></ul>'
+  +'<h3>3.5 Grafiek bij een formule</h3><ul class="pts"><li>Maak eerst een tabel.</li><li>Teken de assen met getallen en namen, zet de titel erboven.</li><li>Teken de punten en dan de grafiek.</li></ul></div>'
+  +'<button class="primary" data-act="mode" data-v="toets">Nu oefenen</button>';
+}
+function answerUI(q){
+  var dis=S.answered?' disabled':'',h='';
+  if(q.type==='mc'){
+    h+='<div class="opts">';
+    q.opts.forEach(function(t,i){var c='ans';if(S.answered&&i===q.answer){c+=' right';}else if(S.answered&&S.pick===i&&!S.ok){c+=' wrong';}h+='<button class="'+c+'" data-act="ans" data-v="'+i+'"'+dis+'>'+t+'</button>';});
+    return h+'</div>';
+  }
+  var ic=S.answered?(S.ok?'right':'wrong'):'';
+  function veld(id,i,lab){return (S.answered?'':'<button class="key" data-act="min" data-v="'+id+'" aria-label="Minteken aan of uit">−</button>')+'<input id="'+id+'" class="'+ic+'" type="text" inputmode="decimal" autocomplete="off" placeholder="'+lab+'" aria-label="'+lab+'"'+dis+(S.answered?' value="'+(q.type==='point'?S.pick[i]:S.pick)+'"':'')+'>';}
+  if(q.type==='point'){h+='<div class="numrow"><span class="unit">x =</span>'+veld('num',0,'x')+'</div><div class="numrow"><span class="unit">y =</span>'+veld('num2',1,'y')+'</div>';}
+  else{h+='<div class="numrow">'+veld('num',0,'Jouw antwoord')+'<span class="unit">'+q.unit+'</span></div>';}
+  if(!S.answered){h+='<button class="primary" data-act="check">Controleer</button><p class="small" id="hint">Negatief? Tik op de knop −. Een half typ je als 0,5.</p>';}
+  return h;
+}
+function feedback(q){
+  if(!S.answered){return '';}
+  var body=q.explain;
+  if(!S.ok&&q.type!=='mc'){body='Goed antwoord: '+ex(q.type==='point'?pt(q.ans[0],q.ans[1]):m(q.ans))+' '+q.unit+'<br>'+body;}
+  return '<div class="fb '+(S.ok?'ok':'bad')+'"><b>'+(S.ok?'Goed!':'Niet goed.')+'</b>'+body+'</div><button class="primary" data-act="next">'+(S.i+1>=S.qs.length?'Bekijk resultaat':'Volgende vraag')+'</button>';
+}
+function question(){
+  var q=S.qs[S.i];
+  app.innerHTML='<div class="top"><button class="link" data-act="back">← Menu</button><span>Vraag '+(S.i+1)+' van '+S.qs.length+'</span><span>Goed: '+S.score+'</span></div>'
+  +'<div class="bar"><i style="width:'+(S.i/S.qs.length*100)+'%"></i></div><div class="card"><h2>'+q.prompt+'</h2>'+(q.svg||'')+answerUI(q)+feedback(q)+'</div>';
+}
+function finish(){
+  var n=S.qs.length,t=S.score>=n?'Alles goed. Top!':S.score>=Math.ceil(n*0.8)?'Bijna perfect.':S.score>=Math.ceil(n*0.6)?'Goed bezig, nog even oefenen.':'Blijf oefenen, het komt vanzelf.';
+  app.innerHTML='<div class="card"><h2>Klaar</h2><div class="big">'+S.score+' van '+n+'</div><p>'+t+'</p>'
+  +(S.wrong.length?'<button class="primary" data-act="retry">Alleen de foute vragen opnieuw ('+S.wrong.length+')</button>':'')
+  +'<button class="'+(S.wrong.length?'ghost':'primary')+'" data-act="again">Nieuwe ronde</button><button class="ghost" data-act="back">Terug naar menu</button></div>';
+}
+function render(){if(!S.mode){home();}else if(S.mode==='formules'){formules();}else if(S.done){finish();}else{question();}}
+function done(ok,val){var q=S.qs[S.i];S.answered=true;S.ok=ok;S.pick=val;if(ok){S.score++;}else{S.wrong.push(q);}render();}
+/* leest 5, -2,5 en 3/4 */
+function parse(raw){
+  var s=raw.trim().replace(/[−–—]/g,'-').replace(/,/g,'.').replace(/^-\s+/,'-');
+  var x=s.match(/^(-?\d+)\/(\d+)$/);
+  if(x){return +x[2]?+x[1]/+x[2]:null;}
+  return /^-?(\d+\.?\d*|\.\d+)$/.test(s)?+s:null;
+}
+function check(){
+  var q=S.qs[S.i],n=document.getElementById('num'),n2=document.getElementById('num2');if(!n||S.answered){return;}
+  var h=document.getElementById('hint'),p=parse(n.value),p2=q.type==='point'?parse(n2.value):0;
+  if(p===null||p2===null){h.textContent=q.type==='point'?'Vul x en y allebei in.':'Vul een getal in, bijvoorbeeld -12.';return;}
+  if(q.type==='point'){done(Math.abs(p-q.ans[0])<1e-9&&Math.abs(p2-q.ans[1])<1e-9,[n.value.trim(),n2.value.trim()]);}
+  else{done(Math.abs(p-q.ans)<1e-9,n.value.trim());}
+}
+app.addEventListener('click',function(e){
+  var b=e.target.closest('[data-act]');if(!b||b.disabled){return;}
+  var act=b.getAttribute('data-act'),v=b.getAttribute('data-v'),q=S.qs[S.i],n=document.getElementById('num');
+  if(act==='mode'){if(v==='formules'){S.mode='formules';render();window.scrollTo(0,0);}else{start(v);}}
+  else if(act==='back'){S.mode=null;render();window.scrollTo(0,0);}
+  else if(act==='ans'){if(S.answered){return;}var i=parseInt(v,10);done(i===q.answer,i);}
+  else if(act==='min'){n=document.getElementById(v);n.value=/^\s*[-−]/.test(n.value)?n.value.replace(/^\s*[-−]\s*/,''):'-'+n.value;n.focus();}
+  else if(act==='check'){check();}
+  else if(act==='next'){S.i++;S.answered=false;S.ok=false;S.pick=null;if(S.i>=S.qs.length){S.done=true;}render();window.scrollTo(0,0);}
+  else if(act==='retry'){start(S.mode,shuffle(S.wrong));}
+  else if(act==='again'){start(S.mode);}
+});
+app.addEventListener('keydown',function(e){if(e.key==='Enter'&&/^num/.test(e.target.id)){e.preventDefault();check();}});
+render();
+})();
+</script>
+</body>
+</html>

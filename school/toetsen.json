@@ -8,12 +8,17 @@
         {
           "id": "wiskunde",
           "titel": "Wiskunde",
-          "omschrijving": "Hoofdstuk 2 Getallen en bewerkingen.",
+          "omschrijving": "Hoofdstuk 2 Getallen en bewerkingen en hoofdstuk 3 Grafieken en formules.",
           "toetsen": [
             {
               "titel": "Deel 1: Negatieve getallen 2.3 t/m 2.5",
               "omschrijving": "Optellen, aftrekken, vermenigvuldigen, delen en negatieve breuken. Rondes van 10 of 12 vragen met uitleg.",
               "href": "/school/toetsen/havo-wiskunde-negatieve-getallen/"
+            },
+            {
+              "titel": "Deel 2: Grafieken en formules, hoofdstuk 3",
+              "omschrijving": "Assenstelsels, grafieken en formules (3.1 t/m 3.5). Met leerdoelentest, gemengde opgaven en uitleg.",
+              "href": "/school/toetsen/havo-wiskunde-grafieken-en-formules/"
             }
           ]
         },
